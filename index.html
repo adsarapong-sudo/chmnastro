@@ -701,7 +701,7 @@ function renderHome(){
 <div class="chips">${unk?'':`<span class="chip">ลัคนา <b>${SIGNS[lagS]}</b></span>`}<span class="chip">จันทร์ <b>${SIGNS[moonS]}</b></span><span class="chip">อาทิตย์ <b>${SIGNS[sg(N.pl[0].L)]}</b></span><span class="chip">ดาวเจ้าเรือน <b>${ld} ${lp.n}</b></span><span class="chip">วันเกิดทางโหร <b>${bd[0]}</b></span></div>
 ${unk?'<p class="warn">ไม่ทราบเวลาเกิด จึงใช้ราศีจันทร์แทนลัคนา คำทำนายรายด้านจะแม่นน้อยลง</p>':''}
 <p class="ovt">${ov}</p>
-<div class="radar"><svg viewBox="0 0 300 300" role="img" aria-label="กราฟเรดาร์ 7 ด้าน">${radar(R)}</svg><div class="bars">${R.map(a=>`<a class="bar" href="#areas" style="--c:${a.c}"><span>${a.t}</span><i><span style="width:${a.s100}%"></span></i><em><b>${a.s100}</b> ${LVL[a.tier]}</em></a>`).join('')}</div></div>
+<div class="radar"><div style="display:grid;gap:8px;justify-items:center"><svg viewBox="0 0 300 300" role="img" aria-label="กราฟเรดาร์ 7 ด้าน">${radar(R)}</svg><button type="button" class="ghost" data-story="overview" style="min-height:40px;padding:6px 16px;font-size:14px">แชร์ผังนี้ลง Instagram Story</button></div><div class="bars">${R.map(a=>`<a class="bar" href="#areas" style="--c:${a.c}"><span>${a.t}</span><i><span style="width:${a.s100}%"></span></i><em><b>${a.s100}</b> ${LVL[a.tier]}</em></a>`).join('')}</div></div>
 <button type="button" class="go" data-story="overview">แชร์ดวงลง Instagram Story</button>
 <button type="button" class="ghost" id="copy">คัดลอกสรุปดวงไปแชร์</button>`;
  $('ring').style.setProperty('--p',pct);
@@ -978,14 +978,20 @@ async function makeStory(kind,opt={}){
  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#ffd3e2');g.addColorStop(.55,'#ffe9d2');g.addColorStop(1,'#cfeaff');x.fillStyle=g;x.fillRect(0,0,W,H);
  x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=3;[[900,260,260],[150,1700,220]].forEach(([a,b,r])=>{x.beginPath();x.arc(a,b,r,0,7);x.stroke()});
  const lg=document.querySelector('header .logo');if(lg){try{const im=await svgImg(lg.outerHTML,150,150);x.drawImage(im,90,110,150,150)}catch(err){}}
- x.fillStyle=INK;x.font=`600 84px ${M}`;x.fillText('ChmnAstro',270,205);x.fillStyle=MUT;x.font=`500 36px ${F}`;x.fillText('ดูดวงไทย · สีมงคล · แต่งตัวเสริมดวง',272,255);
+ x.fillStyle=INK;x.font=`600 84px ${M}`;x.fillText('ChmnAstro',270,192);x.fillStyle=MUT;x.font=`600 26px ${F}`;if('letterSpacing' in x)x.letterSpacing='4px';x.fillText('THAI ASTROLOGY · LUCKY COLORS · STYLE',274,250);if('letterSpacing' in x)x.letterSpacing='0px';
  rr(x,60,320,W-120,1330,48);x.fillStyle='rgba(255,255,255,.82)';x.fill();
  let y=420;const L=110;
  if(kind==='overview'){
   x.fillStyle=INK;x.font=`600 60px ${M}`;x.fillText('ภาพรวมดวงของฉัน',L,y);y+=70;x.fillStyle=MUT;x.font=`500 38px ${F}`;x.fillText(`ลัคนาราศี${SIGNS[S.refS]} · จันทร์ราศี${SIGNS[S.moonS]} · เกิดวัน${TDAY[S.tk.boriwan]}`,L,y);
-  y+=60;x.beginPath();x.arc(W/2,y+150,140,0,7);x.fillStyle='#fdeef4';x.fill();x.lineWidth=26;x.strokeStyle='#eee3ec';x.beginPath();x.arc(W/2,y+150,140,0,7);x.stroke();x.strokeStyle='#c2366b';x.lineCap='round';x.beginPath();x.arc(W/2,y+150,140,-Math.PI/2,-Math.PI/2+Math.PI*2*S.pct/100);x.stroke();
-  x.fillStyle='#c2366b';x.font=`600 120px ${M}`;x.textAlign='center';x.fillText(S.pct,W/2,y+190);x.font=`500 32px ${F}`;x.fillStyle=MUT;x.fillText('คะแนนภาพรวม',W/2,y+335);x.textAlign='left';
-  y+=400;for(const a of S.R){x.fillStyle=INK;x.font=`600 40px ${F}`;x.fillText(a.t,L,y+14);rr(x,330,y-16,500,34,17);x.fillStyle='#efe7ef';x.fill();rr(x,330,y-16,Math.max(34,500*a.s100/100),34,17);x.fillStyle=a.c;x.fill();x.fillStyle=INK;x.font=`700 40px ${F}`;x.fillText(a.s100,860,y+14);y+=82}
+  y+=40;rr(x,L,y,W-2*L,120,30);x.fillStyle='#fdeef4';x.fill();x.fillStyle=MUT;x.font=`500 34px ${F}`;x.fillText('คะแนนภาพรวม',L+36,y+72);x.fillStyle='#c2366b';x.font=`600 92px ${M}`;x.textAlign='right';x.fillText(S.pct,W-L-110,y+92);x.font=`500 34px ${F}`;x.fillStyle=MUT;x.fillText('/100',W-L-30,y+88);x.textAlign='left';
+  const cx=W/2,cy=y+520,Rr=270,n=S.R.length,ang=i=>(-90+i*360/n)*Math.PI/180,pt=(i,v)=>[cx+Math.cos(ang(i))*Rr*v,cy+Math.sin(ang(i))*Rr*v];
+  x.strokeStyle='rgba(42,31,45,.13)';x.lineWidth=2;for(const lv of [.2,.4,.6,.8,1]){x.beginPath();for(let i=0;i<n;i++){const [a,b]=pt(i,lv);i?x.lineTo(a,b):x.moveTo(a,b)}x.closePath();x.stroke()}
+  for(let i=0;i<n;i++){const [a,b]=pt(i,1);x.beginPath();x.moveTo(cx,cy);x.lineTo(a,b);x.stroke()}
+  x.beginPath();S.R.forEach((r,i)=>{const [a,b]=pt(i,Math.max(.06,r.s100/100));i?x.lineTo(a,b):x.moveTo(a,b)});x.closePath();x.fillStyle='rgba(194,54,107,.22)';x.fill();x.strokeStyle='#d9578b';x.lineWidth=6;x.lineJoin='round';x.stroke();
+  S.R.forEach((r,i)=>{const [a,b]=pt(i,Math.max(.06,r.s100/100));x.beginPath();x.arc(a,b,15,0,7);x.fillStyle=r.c;x.fill();x.lineWidth=4;x.strokeStyle='#fff';x.stroke();
+   const [la,lb]=pt(i,1.2),ca=Math.cos(ang(i));x.font=`600 36px ${F}`;const lab=r.t+' ',w1=x.measureText(lab).width;x.font=`700 38px ${F}`;const w2=x.measureText(String(r.s100)).width,tot=w1+w2;const sx=Math.abs(ca)<.2?la-tot/2:ca>0?la:la-tot;x.textAlign='left';x.fillStyle=INK;x.font=`600 36px ${F}`;x.fillText(lab,sx,lb+12);x.fillStyle=r.c;x.font=`700 38px ${F}`;x.fillText(String(r.s100),sx+w1,lb+12);
+  });x.textAlign='left';
+  y=cy+Rr+130;
   y+=10;x.fillStyle=MUT;x.font=`500 34px ${F}`;x.fillText('สีมงคลประจำตัว',L,y);y+=30;[['si','เงิน'],['det','งาน'],['montri','ผู้ใหญ่']].forEach(([r,l],i)=>{const cc=TCOL[S.tk[r]];const X=L+i*290;rr(x,X,y,70,70,18);x.fillStyle=cc[1];x.fill();x.fillStyle=INK;x.font=`600 36px ${F}`;x.fillText(cc[0],X+86,y+34);x.fillStyle=MUT;x.font=`500 28px ${F}`;x.fillText(l,X+86,y+68)});
  }else if(kind==='day'){
   const d=opt.d||todayP(),tk=dayTk(d);x.fillStyle=INK;x.font=`600 64px ${M}`;x.fillText(`สีมงคลวัน${TDAY[d]}`,L,y);y+=64;x.fillStyle=MUT;x.font=`500 36px ${F}`;x.fillText('ตามทักษาประจำวัน',L,y);y+=70;
@@ -1302,14 +1308,14 @@ const SEG=typeof Intl!=='undefined'&&Intl.Segmenter?new Intl.Segmenter('th',{gra
 const COMP=new Set(('ส่วนตัว ตัวเอง ใจเย็น ใจร้อน ใจอ่อน ใจดี ผู้ใหญ่ ครอบครัว สุขภาพ สุขภาพจิต ข้างขึ้น ข้างแรม ข้างขึ้นข้างแรม เดินทาง บรรยากาศ ตัดสินใจ ดวงจันทร์ ดวงอาทิตย์ คู่ครอง ทรัพย์สิน ที่ดิน เงินทอง รายได้ รายจ่าย รายรับ ใช้จ่าย พี่น้อง อย่างไร ทำไม อะไร แรงจูงใจ ลงมือ ทำงาน ที่ทำงาน หัวหน้า สัปดาห์ ชั่วโมง เป้าหมาย ผลลัพธ์ อุปสรรค เลขมงคล สีมงคล ดาวเคราะห์ วงโคจร ขอบฟ้า สุริยุปราคา จันทรุปราคา น้ำขึ้นน้ำลง สายด่วน พักผ่อน ออกกำลังกาย จุดแข็ง จุดอ่อน จุดบอด จุดเด่น จุดสนใจ จุดร่วม จุดตัด มือถือ เบอร์โทร ทะเบียนรถ ผู้บังคับบัญชา ครูบาอาจารย์ ผู้อุปถัมภ์ อุปถัมภ์ เสน่ห์ ภาพลักษณ์ บุคลิก บุคลิกภาพ สัญชาตญาณ จิตวิทยา โหราศาสตร์ ดาราศาสตร์ วิทยาศาสตร์ นักจิตวิทยา นักศึกษา ทั้งหมด บ่อยที่สุด มากที่สุด ที่สุด ต่อเนื่อง สม่ำเสมอ อัตโนมัติ ประจำวัน ประจำตัว ประจำดาว ประจำปี ค่าใช้จ่าย เงินเดือน ขึ้นเงินเดือน เครื่องประดับ ท่อนล่าง ศุภเคราะห์ บาปเคราะห์ กาลกิณี ดาวจร ดวงกำเนิด ดวงจร ลัคนา เจ้าเรือน ตรงไปตรงมา ค่อยเป็นค่อยไป ไม่ได้ ไม่ใช่ ได้ผล แต่ละ ทุกคน ทุกวัน ทุกเดือน วันนี้ พรุ่งนี้ คืนนี้ เดือนนี้ ปีนี้ ช่วงนี้ ตอนนี้ ตั้งแต่ เพราะว่า เพื่อน เพื่อนสนิท คนรัก คนใกล้ตัว คนรอบตัว คนรอบข้าง ภูมิใจ สบายใจ เข้าใจ ไว้ใจ หนักใจ เหนื่อยใจ เห็นใจ จริงใจ ตั้งใจ').split(' '));
 const TPRE=new Set(['ความ','การ','นัก','ผู้','ช่าง','เจ้า','น่า','ขี้','ไม่','อย่าง','แห่ง']);
 const TH=/[฀-๿]/;
-function chunks(ph){if(!SEG)return [ph];const w=[...SEG.segment(ph)].map(s=>s.segment);let ch=true;
+function chunks(ph){if(!SEG)return [ph];let w;try{w=[...SEG.segment(ph)].map(s=>s.segment)}catch(e){return [ph]}if(w.join('')!==ph)return [ph];let ch=true;
  while(ch){ch=false;for(let i=0;i<w.length-1;i++){const j=w[i]+w[i+1];if(COMP.has(j)||(TPRE.has(w[i])&&TH.test(w[i+1]))){w.splice(i,2,j);ch=true;break}}}
- return w}
+ return w.join('')===ph?w:[ph]}
 function TW(root){if(!root)return;const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||!TH.test(n.data))return NodeFilter.FILTER_REJECT;if(p.closest('script,style,svg,select,option,textarea,.nw,.tw'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT}});
  const ns=[];while(tw.nextNode())ns.push(tw.currentNode);
  for(const n of ns){const frag=document.createDocumentFragment();const parts=n.data.split(/(\s+)/);
   for(const part of parts){if(!part)continue;if(/^\s+$/.test(part)||!TH.test(part)){frag.append(part);continue}
-   const cs=part.length<=16?[part]:chunks(part);cs.forEach((c,i)=>{const s=document.createElement('span');s.className='nw';s.textContent=c;frag.append(s);if(i<cs.length-1)frag.append(document.createElement('wbr'))})}
+   let cs=part.length<=16?[part]:chunks(part);if(cs.join('')!==part)cs=[part];cs.forEach((c,i)=>{const s=document.createElement('span');s.className='nw';s.textContent=c;frag.append(s);if(i<cs.length-1)frag.append(document.createElement('wbr'))})}
   const w=document.createElement('span');w.className='tw';w.append(frag);n.replaceWith(w)}}
 
 // ---------- ช่วงดาวย้าย ----------
