@@ -979,20 +979,20 @@ async function makeStory(kind,opt={}){
  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#ffd3e2');g.addColorStop(.55,'#ffe9d2');g.addColorStop(1,'#cfeaff');x.fillStyle=g;x.fillRect(0,0,W,H);
  x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=3;[[900,260,260],[150,1700,220]].forEach(([a,b,r])=>{x.beginPath();x.arc(a,b,r,0,7);x.stroke()});
  const lg=document.querySelector('header .logo');if(lg){try{const im=await svgImg(lg.outerHTML,150,150);x.drawImage(im,90,110,150,150)}catch(err){}}
- x.fillStyle=INK;x.font=`600 84px ${M}`;x.fillText('ChmnAstro',270,192);x.fillStyle=MUT;x.font=`600 26px ${F}`;if('letterSpacing' in x)x.letterSpacing='4px';x.fillText('THAI ASTROLOGY · LUCKY COLORS · STYLE',274,250);if('letterSpacing' in x)x.letterSpacing='0px';
+ x.fillStyle=INK;fitText(x,'ChmnAstro',W-270-90,84,600,M);x.fillText('ChmnAstro',270,192);x.fillStyle=MUT;if('letterSpacing' in x)x.letterSpacing='3px';fitText(x,'THAI ASTROLOGY · LUCKY COLORS · STYLE',W-274-90,26,600,F);x.fillText('THAI ASTROLOGY · LUCKY COLORS · STYLE',274,250);if('letterSpacing' in x)x.letterSpacing='0px';
  rr(x,60,320,W-120,1330,48);x.fillStyle='rgba(255,255,255,.82)';x.fill();
  let y=420;const L=110;
  if(kind==='overview'){
-  x.fillStyle=INK;x.font=`600 60px ${M}`;x.fillText('ภาพรวมดวงของฉัน',L,y);y+=70;x.fillStyle=MUT;x.font=`500 38px ${F}`;x.fillText(`ลัคนาราศี${SIGNS[S.refS]} · จันทร์ราศี${SIGNS[S.moonS]} · เกิดวัน${TDAY[S.tk.boriwan]}`,L,y);
+  x.fillStyle=INK;x.font=`600 60px ${M}`;x.fillText('ภาพรวมดวงของฉัน',L,y);y+=70;x.fillStyle=MUT;{const s=`ลัคนาราศี${SIGNS[S.refS]} · จันทร์ราศี${SIGNS[S.moonS]} · เกิดวัน${TDAY[S.tk.boriwan]}`;fitText(x,s,W-2*L,38,500,F);x.fillText(s,L,y)}
   y+=40;rr(x,L,y,W-2*L,120,30);x.fillStyle='#fdeef4';x.fill();x.fillStyle=MUT;x.font=`500 34px ${F}`;x.fillText('คะแนนภาพรวม',L+36,y+72);x.fillStyle='#c2366b';x.font=`600 92px ${M}`;x.textAlign='right';x.fillText(S.pct,W-L-110,y+92);x.font=`500 34px ${F}`;x.fillStyle=MUT;x.fillText('/100',W-L-30,y+88);x.textAlign='left';
-  const cx=W/2,cy=y+520,Rr=270,n=S.R.length,ang=i=>(-90+i*360/n)*Math.PI/180,pt=(i,v)=>[cx+Math.cos(ang(i))*Rr*v,cy+Math.sin(ang(i))*Rr*v];
+  const cx=W/2,cy=y+500,Rr=235,n=S.R.length,ang=i=>(-90+i*360/n)*Math.PI/180,pt=(i,v)=>[cx+Math.cos(ang(i))*Rr*v,cy+Math.sin(ang(i))*Rr*v];
   x.strokeStyle='rgba(42,31,45,.13)';x.lineWidth=2;for(const lv of [.2,.4,.6,.8,1]){x.beginPath();for(let i=0;i<n;i++){const [a,b]=pt(i,lv);i?x.lineTo(a,b):x.moveTo(a,b)}x.closePath();x.stroke()}
   for(let i=0;i<n;i++){const [a,b]=pt(i,1);x.beginPath();x.moveTo(cx,cy);x.lineTo(a,b);x.stroke()}
   x.beginPath();S.R.forEach((r,i)=>{const [a,b]=pt(i,Math.max(.06,r.s100/100));i?x.lineTo(a,b):x.moveTo(a,b)});x.closePath();x.fillStyle='rgba(194,54,107,.22)';x.fill();x.strokeStyle='#d9578b';x.lineWidth=6;x.lineJoin='round';x.stroke();
   S.R.forEach((r,i)=>{const [a,b]=pt(i,Math.max(.06,r.s100/100));x.beginPath();x.arc(a,b,15,0,7);x.fillStyle=r.c;x.fill();x.lineWidth=4;x.strokeStyle='#fff';x.stroke();
-   const [la,lb]=pt(i,1.2),ca=Math.cos(ang(i));x.font=`600 36px ${F}`;const lab=r.t+' ',w1=x.measureText(lab).width;x.font=`700 38px ${F}`;const w2=x.measureText(String(r.s100)).width,tot=w1+w2;const sx=Math.abs(ca)<.2?la-tot/2:ca>0?la:la-tot;x.textAlign='left';x.fillStyle=INK;x.font=`600 36px ${F}`;x.fillText(lab,sx,lb+12);x.fillStyle=r.c;x.font=`700 38px ${F}`;x.fillText(String(r.s100),sx+w1,lb+12);
+   const [la,lb]=pt(i,1.18),ca=Math.cos(ang(i));x.font=`600 36px ${F}`;const lab=r.t+' ',w1=x.measureText(lab).width;x.font=`700 38px ${F}`;const w2=x.measureText(String(r.s100)).width,tot=w1+w2;const sx=Math.min(Math.max(Math.abs(ca)<.2?la-tot/2:ca>0?la:la-tot,L-10),W-L+10-tot);x.textAlign='left';x.fillStyle=INK;x.font=`600 36px ${F}`;x.fillText(lab,sx,lb+12);x.fillStyle=r.c;x.font=`700 38px ${F}`;x.fillText(String(r.s100),sx+w1,lb+12);
   });x.textAlign='left';
-  y=cy+Rr+130;
+  y=cy+Rr+150;
   y+=10;x.fillStyle=MUT;x.font=`500 34px ${F}`;x.fillText('สีมงคลประจำตัว',L,y);y+=30;[['si','เงิน'],['det','งาน'],['montri','ผู้ใหญ่']].forEach(([r,l],i)=>{const cc=TCOL[S.tk[r]];const X=L+i*290;rr(x,X,y,70,70,18);x.fillStyle=PST(cc[1]);x.fill();x.fillStyle=INK;x.font=`600 36px ${F}`;x.fillText(cc[0],X+86,y+34);x.fillStyle=MUT;x.font=`500 28px ${F}`;x.fillText(l,X+86,y+68)});
  }else if(kind==='day'){
   const d=opt.d||todayP(),tk=dayTk(d);x.fillStyle=INK;x.font=`600 64px ${M}`;x.fillText(`สีมงคลวัน${TDAY[d]}`,L,y);y+=64;x.fillStyle=MUT;x.font=`500 36px ${F}`;x.fillText('ตามทักษาประจำวัน',L,y);y+=70;
@@ -1000,7 +1000,7 @@ async function makeStory(kind,opt={}){
   for(const [r,l] of rows){const cc=TCOL[tk[r]];rr(x,L,y,150,150,36);x.fillStyle=PST(cc[1]);x.fill();x.fillStyle=INK;x.font=`600 56px ${M}`;x.fillText(cc[0],L+190,y+70);x.fillStyle=MUT;x.font=`500 38px ${F}`;x.fillText(l,L+190,y+122);y+=185}
   const kc=TCOL[tk.kalakini];rr(x,L,y,150,150,36);x.fillStyle=PST(kc[1]);x.fill();x.strokeStyle='#d7263d';x.lineWidth=10;x.beginPath();x.moveTo(L+20,y+130);x.lineTo(L+130,y+20);x.stroke();x.fillStyle=INK;x.font=`600 56px ${M}`;x.fillText('เลี่ยงสี'+kc[0],L+190,y+70);x.fillStyle=MUT;x.font=`500 38px ${F}`;x.fillText('กาลกิณีของวัน',L+190,y+122);
  }else{
-  const sc=drScore(),P=DRS.p;x.fillStyle=INK;x.font=`600 60px ${M}`;x.fillText('ชุดเสริมดวงของฉัน',L,y);y+=60;x.fillStyle=MUT;x.font=`500 36px ${F}`;x.fillText(OCC[DRS.occ][0]+(DRBASE!=='natal'?` · สีวัน${TDAY[DRBASE==='today'?todayP():+DRBASE]}`:''),L,y);
+  const sc=drScore(),P=DRS.p;x.fillStyle=INK;x.font=`600 60px ${M}`;x.fillText('ชุดเสริมดวงของฉัน',L,y);y+=60;x.fillStyle=MUT;fitText(x,OCC[DRS.occ][0],W-2*L,36,500,F);x.fillText(OCC[DRS.occ][0]+(DRBASE!=='natal'?` · สีวัน${TDAY[DRBASE==='today'?todayP():+DRBASE]}`:''),L,y);
   try{const im=await svgImg(drFig(),460,966);x.drawImage(im,70,y+10,460,966)}catch(err){}
   let yy=y+80;const X=560;
   [['ความแมท',sc.m],['ความเป็นมงคล',sc.l]].forEach(([l,v])=>{rr(x,X,yy,400,140,28);x.fillStyle='#fdeef4';x.fill();x.fillStyle=MUT;x.font=`500 32px ${F}`;x.fillText(l,X+28,yy+48);x.fillStyle='#c2366b';x.font=`600 66px ${M}`;x.fillText(v,X+28,yy+118);yy+=165});
