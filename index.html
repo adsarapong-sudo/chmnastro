@@ -1323,13 +1323,16 @@ function showPlanet(k,w){
 }
 
 function trAny(d,h,g){if(GOODH[d])return trText(d,h,g);const D=HDOM[h];return BEN.includes(d)?`ช่วงสั้น ๆ มีข่าวดีและคนช่วยด้าน${D}`:`ช่วงสั้น ๆ ด้าน${D}ต้องระมัดระวัง`}
+function stdTags(d,L){return stdList(d,L).map(x=>`<span class="tag ${(STDW[x]||0)>0?'g':(STDW[x]||0)<0?'b':'n'}">${x}</span>`).join(' ')}
+function stdLine(p){const l=stdList(p.d,p.L);if(!l.length)return '';const v=stdScore(p.d,p.L);return `${p.n}ได้ตำแหน่ง${l.join(' ')} ${v>=1?`ดาวมีกำลังดี ผลด้าน${HDOM[(sg(p.L)-S.refS+12)%12]}จึงออกมาเด่นและเป็นไปในทางดี`:v<=-1?`ดาวอ่อนกำลัง ผลด้าน${HDOM[(sg(p.L)-S.refS+12)%12]}มักไม่เต็มที่ ต้องใช้ความพยายามมากกว่าปกติ`:'กำลังปานกลาง'}`}
 function groupMeaning(i){const h=(i-S.refS+12)%12,nat=S.N.pl.filter(p=>sg(p.L)===i),tr=S.T.pl.filter(p=>sg(p.L)===i);
  if(!nat.length&&!tr.length)return '';let sc=0;const L=[];const nm=ps=>ps.map(p=>p.n).join(' ');
  if(nat.length){const doms=[...new Set(nat.flatMap(p=>ruled(p.d)).filter(x=>x!==h))];
-  nat.forEach(p=>{if(BEN.includes(p.d))sc+=1;else sc+=[2,5,10].includes(h)?1:-1});
+  nat.forEach(p=>{if(BEN.includes(p.d))sc+=1;else sc+=[2,5,10].includes(h)?1:-1;sc+=Math.max(-1.5,Math.min(1.5,stdScore(p.d,p.L)))});
   L.push(`ดาวกำเนิด ${nm(nat)} อยู่ในภพ${HOUSES[h]} ด้าน${HDOM[h]}จึงสำคัญต่อชีวิต${doms.length?` และผูกกับเรื่อง${doms.map(x=>HDOM[x]).join(' และ')} เพราะดาวเหล่านี้เป็นเจ้าเรือนภพ${doms.map(x=>HOUSES[x]).join(' ')}`:''}`);
   const rels=[];for(let a=0;a<nat.length;a++)for(let b=a+1;b<nat.length;b++){const rs=relOf(TD.indexOf(nat[a].d),TD.indexOf(nat[b].d));rs.forEach(r=>{sc+=r==='satru'?-1:1;rels.push(`${nat[a].n}กับ${nat[b].n}เป็น${RELN[r][0]}`)})}
-  if(rels.length)L.push(rels.join(' · '))}
+  if(rels.length)L.push(rels.join(' · '));
+  const sl=nat.map(stdLine).filter(Boolean);if(sl.length)L.push('มาตรฐานดาว: '+sl.join(' · '))}
  if(tr.length){tr.forEach(p=>{const g=GOODH[p.d]?GOODH[p.d].includes(h):BEN.includes(p.d);sc+=g?1:-1;L.push(`${p.n}จร: ${trAny(p.d,h,g)}`)});
   const hits=[];tr.forEach(t=>nat.forEach(n=>{const rs=relOf(TD.indexOf(t.d),TD.indexOf(n.d));if(t.d===n.d)hits.push(`${t.n}จรทับ${n.n}กำเนิด ดาวกลับมาที่เดิม เป็นจังหวะทบทวนเรื่อง${HDOM[h]}`);rs.forEach(r=>{sc+=r==='satru'?-1:1;hits.push(`${t.n}จรทับ${n.n}กำเนิด เป็น${RELN[r][0]} ${r==='satru'?'มักมีแรงปะทะในเรื่องนี้':'ช่วยหนุนเรื่องนี้'}`)})}));
   if(hits.length)L.push(hits.join(' · '))}
@@ -1341,7 +1344,7 @@ function showSign(i){
  const btn=(p,w)=>`<button type="button" class="pbtn" data-k="${p.d}" data-w="${w}" style="color:${PC[p.d]}">${p.d} ${p.n}${w==='t'?' จร':''}</button>`;
  openDlg(`ราศี${SIGNS[i]} · ภพ${HOUSES[h]}`,ELC[i%4],
   groupMeaning(i)+blk('ภพนี้คือเรื่อง',HDOM[h])+blk('ราศี',`${SKEY[i]} · ธาตุ${ELN[i%4]} · ${QN[i%3]}`)+
-  blk('เจ้าเรือน',`ดาว${lp.n} ไปอยู่ภพ${HOUSES[lh]} เรื่อง${HDOM[h]}จึงเชื่อมกับ${HDOM[lh]}`)+
+  blk('เจ้าเรือน',`${lh===h?`ดาว${lp.n} อยู่ในภพนี้เอง เรื่อง${HDOM[h]}จึงมีเจ้าของดูแลเต็มที่`:`ดาว${lp.n} ไปอยู่ภพ${HOUSES[lh]} เรื่อง${HDOM[h]}จึงเชื่อมกับ${HDOM[lh]}`}${stdList(lp.d,lp.L).length?` · เจ้าเรือนได้ตำแหน่ง ${stdTags(lp.d,lp.L)} ${stdScore(lp.d,lp.L)>=1?'ด้านนี้จึงมีพลังหนุนดี':stdScore(lp.d,lp.L)<=-1?'ด้านนี้จึงต้องใช้ความพยายามมากขึ้น':''}`:''}`)+
   (nat.length>1?conjCard({s:i,ps:nat}).replace('class="card cj"','class="blk"'):'')+`<div class="blk"><b>ดาวในช่องนี้ (แตะเพื่อดูความหมาย)</b><p>${[...nat.map(p=>btn(p,'n')),...tr.map(p=>btn(p,'t'))].join(' ')||'ไม่มีดาว'}</p></div>`);
 }
 document.addEventListener('click',e=>{if(!S)return;const r=e.target.closest('tr[data-k],.pbtn,.pbtn2,button.sch[data-k]');if(r){showPlanet(r.dataset.k,r.dataset.w);return}const c=e.target.closest('.cell[data-s],.wedge[data-s]');if(c)showSign(+c.dataset.s)});
@@ -1362,10 +1365,10 @@ const ruled=d=>[...Array(12).keys()].filter(s=>LORD[s]===d).map(s=>(s-S.refS+12)
 function cjKey(a,b){return PORD.indexOf(a)<PORD.indexOf(b)?a+b:b+a}
 function conjGroups(pl){const by={};pl.forEach(p=>{const s=sg(p.L);(by[s]=by[s]||[]).push(p)});return Object.entries(by).filter(([s,ps])=>ps.length>1).map(([s,ps])=>({s:+s,ps}))}
 function conjCard(gp){const h=(gp.s-S.refS+12)%12,ps=gp.ps;
- const lord=ps.map(p=>{const r=ruled(p.d);return `<b style="color:${PC[p.d]}">${p.d} ${p.n}</b> ${r.length?'เป็นเจ้าเรือนภพ'+r.map(x=>HOUSES[x]).join(' และภพ'):'ไม่ได้เป็นเจ้าเรือนภพใด (ดาวพิเศษ)'}`}).join('<br>');
- const pairs=[];for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length;j++){const a=ps[i],b=ps[j],k=cjKey(a.d,b.d),ra=ruled(a.d),rb=ruled(b.d);const nb=[a,b].filter(x=>BEN.includes(x.d)).length;
+ const lord=ps.map(p=>{const r=ruled(p.d);return `<b style="color:${PC[p.d]}">${p.d} ${p.n}</b> ${stdTags(p.d,p.L)} ${r.length?'เป็นเจ้าเรือนภพ'+r.map(x=>HOUSES[x]).join(' และภพ'):'ไม่ได้เป็นเจ้าเรือนภพใด (ดาวพิเศษ)'}`}).join('<br>');
+ const pairs=[];for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length;j++){const a=ps[i],b=ps[j],k=cjKey(a.d,b.d),ra=ruled(a.d),rb=ruled(b.d);const sa=stdScore(a.d,a.L),sb=stdScore(b.d,b.L),nb=Math.max(0,Math.min(2,[a,b].filter(x=>BEN.includes(x.d)).length+(sa+sb>=2?1:sa+sb<=-2?-1:0)));
   let link=ra.length&&rb.length?`เรื่อง${ra.map(x=>HDOM[x]).join(' และ')} (จากดาว${a.n}) มาเชื่อมกับเรื่อง${rb.map(x=>HDOM[x]).join(' และ')} (จากดาว${b.n}) แล้วแสดงผลผ่านเรื่อง${HDOM[h]}`:`ผลของดาว${(ra.length?a:b).n}ถูกปรุงด้วยพลังพิเศษของดาว${(ra.length?b:a).n} แสดงผลผ่านเรื่อง${HDOM[h]}`;
-  const crs=relOf(TD.indexOf(a.d),TD.indexOf(b.d));pairs.push(`<p><b>${a.n}กุม${b.n}</b> <span class="tag ${nb===2?'g':nb===1?'n':'b'}">${nb===2?'เสริมกัน':nb===1?'ดีปนท้าทาย':'ต้องระวัง'}</span> ${relTags(crs)} ${CJ[k]||'พลังสองดาวผสมกัน ต้องดูจังหวะการใช้'}</p><p class="small">${link}</p>`)}
+  const crs=relOf(TD.indexOf(a.d),TD.indexOf(b.d));pairs.push(`<p><b>${a.n}กุม${b.n}</b> <span class="tag ${nb===2?'g':nb===1?'n':'b'}">${nb===2?'เสริมกัน':nb===1?'ดีปนท้าทาย':'ต้องระวัง'}</span> ${relTags(crs)} ${CJ[k]||'พลังสองดาวผสมกัน ต้องดูจังหวะการใช้'}</p><p class="small">${link}</p>${sa||sb?`<p class="small" style="margin-top:2px">${[[a,sa],[b,sb]].filter(z=>z[1]).map(([x,v])=>`${x.n}${v>=1?'มีกำลังจากมาตรฐานดาว ช่วยดึงผลดีของคู่นี้ออกมา':v<=-1?'อ่อนกำลังตามมาตรฐานดาว ด้านที่ท้าทายของคู่นี้จะเห็นชัดขึ้น':'มีมาตรฐานดาวแต่กำลังปานกลาง'}`).join(' · ')}</p>`:''}`)}
  return `<div class="card cj" style="--c:${ELC[gp.s%4]}"><h3>ดาวกุมในราศี${SIGNS[gp.s]} · ภพ${HOUSES[h]}</h3><p>${lord}</p>${pairs.join('')}</div>`}
 function renderConj(){const gs=conjGroups(S.N.pl);$('conj').innerHTML=gs.length?`<h3 style="font-size:20px;margin:6px 0 0">ดาวกุม (ดาวอยู่ราศีเดียวกัน)</h3><p class="small" style="margin:0">อ่านจากธรรมชาติของดาวคู่นั้น และเรื่องที่ดาวแต่ละดวงเป็นเจ้าเรือน แตะช่องในผังเพื่อดูรายละเอียดราศี</p>`+gs.map(conjCard).join(''):'<p class="small">ดวงนี้ไม่มีดาวกุมกัน</p>';TW($('conj'))}
 
