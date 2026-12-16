@@ -57,6 +57,10 @@ nav.tabs div{display:flex;overflow-x:auto;max-width:1180px;margin:0 auto;padding
 nav.tabs a{flex:none;display:grid;justify-items:center;gap:1px;text-decoration:none;color:var(--mut);font-size:13px;padding:8px 10px;border-radius:14px;min-width:68px;gap:4px}
 nav.tabs a span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-family:Mitr,sans-serif;font-size:15px;color:var(--pt);background:var(--pf)}
 nav.tabs a.on{color:var(--ink);background:var(--soft);font-weight:600}
+#totop{position:fixed;right:14px;bottom:calc(108px + env(safe-area-inset-bottom));z-index:25;width:48px;height:48px;min-height:0;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:#ec6f9b;color:#fff;box-shadow:0 6px 18px rgb(160 50 90/.28);cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
+#totop.show{opacity:1;transform:none;pointer-events:auto}
+@media(min-width:900px){#totop{bottom:24px;right:24px}}
+@media print{#totop{display:none}}
 @media(min-width:900px){nav.tabs{position:sticky;top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line)}body{padding-bottom:0}}
 </style>
 <header><svg class="stars" viewBox="0 0 200 200" aria-hidden="true"><g fill="#fff"><circle cx="100" cy="100" r="60" fill="none" stroke="#fff" stroke-width="2"/><circle cx="100" cy="100" r="88" fill="none" stroke="#fff" stroke-width="1"/><path d="M100 8l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M170 60l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M40 150l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g></svg>
@@ -87,6 +91,7 @@ nav.tabs a.on{color:var(--ink);background:var(--soft);font-weight:600}
   <circle cx="74" cy="31" r="2" fill="#e0a92a"/>
 </svg><h1>ChmnAstro</h1></div><p><span class="nw">ผูกดวงแบบสุริยยาตร์</span> <span class="nw">อ่านดวงละเอียดรายด้าน</span> <span class="nw">ดูช่วงดาวย้าย</span> <span class="nw">เลขและสีมงคล</span> <span class="nw">พร้อมคำแนะนำที่ทำได้จริง</span></p></div></header>
 <nav class="tabs" aria-label="หน้า"><div id="nav"></div></nav>
+<button type="button" id="totop" aria-label="กลับขึ้นด้านบน" title="กลับขึ้นด้านบน"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
 <main class="wrap">
 
@@ -192,7 +197,25 @@ details.more[open]{display:grid;gap:10px}
 .when b{color:var(--pt)}
 .whyd summary{cursor:pointer;font-size:14px;color:var(--mut)}
 .why{font-size:14.5px;color:var(--mut)}
+.hpr{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin:0 0 6px;scrollbar-width:none}.hpr::-webkit-scrollbar{display:none}
+.hpr button{flex:0 0 auto;width:auto;border:1.5px solid color-mix(in srgb,#ec6f9b 55%,transparent);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:15px;min-height:40px;cursor:pointer}
+.hpr button.on{background:#ec6f9b;border-color:#ec6f9b;color:#fff;font-weight:600}
+.hnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 12px}.hnav button{flex:0 0 48px;width:48px;padding:0;border:0;background:var(--soft);color:var(--ink);border-radius:12px;min-width:44px;min-height:40px;font:inherit;font-size:18px;cursor:pointer}.hnav button:disabled{opacity:.35}.hnav b{flex:1;font-size:16px;text-align:center}
+.hsum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;border-top:6px solid var(--c)}
+.hsc{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0);position:relative}.hsc::before{content:'';position:absolute;inset:9px;border-radius:50%;background:var(--card)}.hsc>div{position:relative;text-align:center;line-height:1.05}.hsc b{font-size:28px}.hsc small{display:block;font-size:12px;color:var(--mut)}
+.har{display:grid;gap:12px}.har .r{display:grid;grid-template-columns:76px minmax(0,1fr) 34px;gap:10px;align-items:center}.har .r>b{font-size:15px}.har .r .sbar{max-width:none;margin:0;height:10px}.har .r>span:last-child{font-size:14px;text-align:end;color:var(--mut)}.har p{margin:-6px 0 2px 86px;font-size:14.5px;color:var(--mut)}
+.hst{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(38px,1fr);gap:6px;overflow-x:auto;padding:4px 0 8px;align-items:end}
+.hst button{width:auto;min-height:0;display:grid;justify-items:center;gap:3px;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;padding:0}.hst i{display:block;width:70%;min-height:6px;border-radius:8px 8px 4px 4px;background:var(--c)}.hst small{font-size:11.5px;color:var(--mut);white-space:nowrap}.hst b{font-size:13px}.hst .bx{height:84px;display:flex;align-items:flex-end;justify-content:center;width:100%}
+.hev{display:grid;gap:8px}.hev .blk{border-inline-start:4px solid var(--c)}
+.hdo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+@media (max-width:420px){.har .r{grid-template-columns:64px minmax(0,1fr) 30px}.har p{margin-left:0}}
 </style>
+<section class="page" data-page="horo">
+<h2 style="font-size:clamp(24px,4vw,32px)">ดวงรายช่วง</h2>
+<p class="sub">ดวงรายวันถึงราย 6 เดือน คำนวณจากดาวจรจริงเทียบกับดวงกำเนิดของคุณ</p>
+<div id="hstat" class="card"><b>กำลังคำนวณดาวจร…</b><div class="prog"><span id="hprog"></span></div></div>
+<div id="hout" hidden><div class="hpr" id="hpr" role="tablist"></div><div class="hnav"><button type="button" id="hprev" aria-label="ช่วงก่อนหน้า">‹</button><b id="hrng"></b><button type="button" id="hnext" aria-label="ช่วงถัดไป">›</button></div><div id="hbody"></div></div>
+</section>
 <section class="page" data-page="areas">
 <h2 style="font-size:clamp(24px,4vw,32px)">คำทำนายรายด้าน</h2>
 <p class="sub">อ่านจากภพ เจ้าเรือน ดาวที่สถิต และดาวจรในปีนี้ พร้อมช่วงเวลาที่ดีของแต่ละด้าน</p>
@@ -519,7 +542,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const TD='๐๑๒๓๔๕๖๗๘๙',thn=n=>String(n).replace(/\d/g,c=>TD[c]);
 const SIGNS=['เมษ','พฤษภ','เมถุน','กรกฎ','สิงห์','กันย์','ตุลย์','พิจิก','ธนู','มังกร','กุมภ์','มีน'];
 const HOUSES=['ตนุ','กดุมภะ','สหัชชะ','พันธุ','ปุตตะ','อริ','ปัตนิ','มรณะ','ศุภะ','กัมมะ','ลาภะ','วินาศ'];
-const HDOM=['ตัวตน สุขภาพ และภาพลักษณ์','เงินทองและทรัพย์สิน','พี่น้อง เพื่อน และการติดต่อสื่อสาร','บ้าน ครอบครัว และที่ดิน','บุตร ความคิดสร้างสรรค์ และการลงทุน','คู่แข่ง ลูกน้อง และโรคภัย','คู่ครองและหุ้นส่วน','การเปลี่ยนแปลงและเรื่องที่ต้องกังวล','โชค ผู้ใหญ่ และการเดินทางไกล','การงาน ตำแหน่ง และชื่อเสียง','ลาภผลและความสำเร็จ','รายจ่าย เรื่องลับ และการไปต่างแดน'];
+const HDOM=['ตัวตน สุขภาพ และภาพลักษณ์','เงินทองและทรัพย์สิน','พี่น้อง เพื่อน และการติดต่อสื่อสาร','บ้าน ครอบครัว และที่ดิน','บุตร ความคิดสร้างสรรค์ และการลงทุน','คู่แข่ง ลูกน้อง และโรคภัย','คู่ครองและหุ้นส่วน','การเปลี่ยนแปลงและความกังวลใจ','โชค ผู้ใหญ่ และการเดินทางไกล','การงาน ตำแหน่ง และชื่อเสียง','ลาภผลและความสำเร็จ','รายจ่าย เรื่องลับ และการไปต่างแดน'];
 const NAK=['อัศวินี','ภรณี','กฤติกา','โรหิณี','มฤคศิร','อารทรา','ปุนัพสุ','ปุษยะ','อาศเลษา','มาฆะ','ปุพพผลคุนี','อุตตรผลคุนี','หัสตะ','จิตรา','สวาตี','วิสาขา','อนุราธ','เชษฐา','มูลา','ปุพพาสาฬหะ','อุตตราสาฬหะ','สาวนะ','ธนิษฐา','สตภิสชะ','ปุพพภัททะ','อุตตรภัททะ','เรวดี'];
 const MONTHS=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
 const TMON=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
@@ -588,10 +611,16 @@ const TODAYT={boriwan:'เหมาะกับงานที่ต้องอ
 // ดาวจร
 const GOODH={'๑':[2,5,9,10],'๓':[2,5,10],'๕':[1,4,6,8,10],'๗':[2,5,10],'๘':[2,5,10],'๙':[2,5,10],'๐':[2,5,10]};
 const WT={'๑':[.5,-.3],'๓':[1,-1],'๕':[2,-.5],'๗':[1.5,-2],'๘':[1.5,-1.5],'๙':[.5,-.5],'๐':[.5,-.5]};
-function trText(d,h,g){const D=HDOM[h];
+function trText(d,h,g,v){const D=HDOM[h];
  if(d==='๗'&&h===0)return 'เสาร์จรทับลัคนา ช่วงนี้มีความรับผิดชอบมากและเหนื่อยง่าย ควรดูแลสุขภาพ และไม่ตัดสินใจเรื่องใหญ่ด้วยอารมณ์';
- const T={'๕':[`ให้คุณเรื่อง${D} ผู้ใหญ่ช่วยเหลือ มีโอกาสดีเข้ามา`,`ผลดีเรื่อง${D}ยังไม่เด่น ใช้ช่วงนี้วางรากฐานและเรียนรู้`],'๗':[`งานหนักแต่ได้ผลยั่งยืนเรื่อง${D} ความอดทนจะออกดอกผล`,`เรื่อง${D}มีภาระและความล่าช้า ต้องใจเย็นและวางแผนรัดกุม`],'๘':[`กล้าคิดกล้าทำ ได้โอกาสใหม่ด้าน${D} และเอาชนะคู่แข่งได้`,`ระวังความหลงผิด การถูกชักจูง หรือการใช้จ่ายเกินตัวในเรื่อง${D}`],'๙':[`มีความเปลี่ยนแปลงฉับพลันที่ให้ผลดีด้าน${D} สัญชาตญาณแม่น`,`เรื่อง${D}อาจพลิกผันกะทันหัน ควรมีแผนสำรอง`],'๐':[`มีเรื่องใหม่และไม่คาดฝันที่เปิดทางด้าน${D}`,`เรื่อง${D}เปลี่ยนแปลงแบบตั้งตัวไม่ทัน ยืดหยุ่นไว้`],'๓':[`มีแรงผลักดัน เรื่อง${D}คืบหน้าเร็ว`,`ระวังอารมณ์ร้อน การปะทะ และอุบัติเหตุในเรื่อง${D}`],'๑':[`เรื่อง${D}เป็นจุดสนใจและได้รับการยอมรับ`,`เรื่อง${D}เป็นจุดสนใจ ควรใช้ความหนักแน่น`]};
- return T[d][g?0:1];}
+ const T={'๕':[[`ให้คุณด้าน${D} ผู้ใหญ่ช่วยเหลือ มีโอกาสดีเข้ามา`,`ด้าน${D}มีคนหนุนหลัง ขอความช่วยเหลือแล้วมักได้ผล`,`ด้าน${D}ขยายตัวได้ดี เหมาะต่อยอดหรือเรียนรู้เพิ่ม`],[`ผลดีด้าน${D}ยังไม่เด่น ใช้จังหวะนี้วางรากฐานและเรียนรู้`,`ด้าน${D}โตช้ากว่าที่หวัง ค่อย ๆ สะสมไปก่อน`,`อย่าเร่งผลด้าน${D} ตั้งเป้าเล็กและทำให้ต่อเนื่อง`]],
+ '๗':[[`งานหนักแต่ได้ผลยั่งยืนด้าน${D} ความอดทนจะออกดอกผล`,`ด้าน${D}ค่อยเป็นค่อยไปแต่มั่นคง สิ่งที่ลงแรงไว้อยู่ได้นาน`,`วินัยคือจุดแข็งตอนนี้ ด้าน${D}เห็นผลเมื่อทำสม่ำเสมอ`],[`ด้าน${D}มีภาระและความล่าช้า ต้องใจเย็นและวางแผนรัดกุม`,`ด้าน${D}มีอุปสรรคให้ฝ่า แบ่งงานเป็นขั้นเล็ก ๆ จะเบาลง`,`ความเหนื่อยด้าน${D}เพิ่มขึ้น อย่าแบกคนเดียว ขอแรงคนรอบตัว`]],
+ '๘':[[`กล้าคิดกล้าทำ ได้โอกาสใหม่ด้าน${D} และเอาชนะคู่แข่งได้`,`ไอเดียนอกกรอบช่วยด้าน${D}ได้ผลเกินคาด`,`ด้าน${D}มีช่องทางใหม่ ลองสิ่งที่ไม่เคยทำได้`],[`ระวังความหลงผิด การถูกชักจูง และการใช้จ่ายเกินตัวด้าน${D}`,`ด้าน${D}มีสิ่งล่อใจ ตรวจข้อมูลให้ครบก่อนตัดสินใจ`,`อย่าเชื่อคำชักชวนง่าย ๆ ด้าน${D} โดยเฉพาะที่เกี่ยวกับเงิน`]],
+ '๙':[[`มีความเปลี่ยนแปลงฉับพลันที่ให้ผลดีด้าน${D} สัญชาตญาณแม่น`,`ลางสังหรณ์ด้าน${D}ใช้ได้ดี ฟังเสียงในใจบ้าง`,`สิ่งที่ค้างคาด้าน${D}คลี่คลายแบบไม่คาดคิด`],[`ด้าน${D}อาจพลิกผันกะทันหัน ควรมีแผนสำรอง`,`ด้าน${D}มีเหตุเหนือความคาดหมาย เตรียมทางเลือกไว้`,`ด้าน${D}ไม่แน่นอน อย่าเดิมพันหมดหน้าตัก`]],
+ '๐':[[`มีสิ่งใหม่ที่ไม่คาดฝันเปิดทางด้าน${D}`,`ด้าน${D}มีโอกาสแปลกใหม่ ลองเปิดใจรับ`,`การเปลี่ยนแปลงด้าน${D}กลับกลายเป็นผลดี`],[`ด้าน${D}เปลี่ยนแปลงแบบตั้งตัวไม่ทัน ยืดหยุ่นไว้`,`ด้าน${D}มีแรงสั่นคลอน ปรับแผนให้ไวขึ้น`,`ด้าน${D}มีเหตุกะทันหัน ตั้งสติแล้วค่อย ๆ แก้`]],
+ '๓':[[`มีแรงผลักดัน ด้าน${D}คืบหน้าเร็ว`,`ด้าน${D}ต้องการความกล้า ลงมือก่อนได้เปรียบ`,`พลังเต็มเปี่ยม ด้าน${D}เดินหน้าได้ไว`],[`ระวังอารมณ์ร้อน การปะทะ และอุบัติเหตุด้าน${D}`,`ด้าน${D}มีแรงเสียดทาน นับหนึ่งถึงสิบก่อนตอบโต้`,`ใจร้อนด้าน${D}อาจเสียของ ชะลอจังหวะลงนิด`]],
+ '๑':[[`ด้าน${D}เป็นจุดสนใจและได้รับการยอมรับ`,`ผลงานด้าน${D}มีคนเห็น`,`ด้าน${D}เด่นขึ้น เหมาะแสดงฝีมือ`],[`ด้าน${D}เป็นจุดสนใจ ควรใช้ความหนักแน่น`,`ด้าน${D}มีแรงกดดัน รักษาท่าทีให้นิ่ง`,`อย่าให้อัตตานำด้าน${D}`]]};
+ const L=T[d][g?0:1];return L[(v||0)%L.length];}
 const SCAN=['๓','๕','๗','๘','๙','๐'];
 const PK=Object.fromEntries(P.map(p=>[p.d,p.k]));
 const pName=d=>P.find(p=>p.d===d).n;
@@ -615,14 +644,15 @@ const KEY='thai-horo-v3',FIELDS=['name','d','m','y','bt','prov'];
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){FIELDS.forEach(k=>{if(s[k]!=null)$(k).value=s[k]});fillAmp(s.amp);$('unk').checked=!!s.unk;$('bt').disabled=!!s.unk;$('sample').hidden=true}}catch(e){}
 
 // nav
-const PAGES=[['home','ภาพรวม','ด','#ec6f9b'],['learn','เข้าใจศัพท์','ศ','#8f7ad8'],['areas','รายด้าน','๗','#f08a5d'],['time','ช่วงดาวย้าย','จ','#5b8def'],['sci','วิทย์และใจ','ว','#3fbf95'],['luck','มงคล','ม','#e0b23c'],['dress','แต่งตัว','ต','#b8653d'],['self','รู้จักตัวเอง','ต','#9b7be8'],['love','ดวงคู่','ค','#f27fa5'],['chart','ผังดวง','ผ','#4fb8b0']];
-const NAVI={learn:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7h8M8 11h6"/>',dress:'<path d="M8 3l4 2 4-2 5 4-3 4-2-1v11H8V10l-2 1-3-4z"/>',home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',areas:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',time:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M7 14h3M7 17h6"/>',sci:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="M17 3l.7 1.6L19.3 5l-1.6.7L17 7.3l-.7-1.6L14.7 5l1.6-.4z"/>',luck:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',self:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/>',love:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',chart:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>'};
+const PAGES=[['home','ภาพรวม','ด','#ec6f9b'],['horo','ดวงรายช่วง','ช','#f27fa5'],['learn','เข้าใจศัพท์','ศ','#8f7ad8'],['areas','รายด้าน','๗','#f08a5d'],['time','ช่วงดาวย้าย','จ','#5b8def'],['sci','วิทย์และใจ','ว','#3fbf95'],['luck','มงคล','ม','#e0b23c'],['dress','แต่งตัว','ต','#b8653d'],['self','รู้จักตัวเอง','ต','#9b7be8'],['love','ดวงคู่','ค','#f27fa5'],['chart','ผังดวง','ผ','#4fb8b0']];
+const NAVI={horo:'<path d="M3 18h18M7 18a5 5 0 0 1 10 0"/><path d="M12 6v3M5.6 9.6l2 2M18.4 9.6l-2 2M3 14h2M19 14h2"/>',learn:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7h8M8 11h6"/>',dress:'<path d="M8 3l4 2 4-2 5 4-3 4-2-1v11H8V10l-2 1-3-4z"/>',home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',areas:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',time:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M7 14h3M7 17h6"/>',sci:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="M17 3l.7 1.6L19.3 5l-1.6.7L17 7.3l-.7-1.6L14.7 5l1.6-.4z"/>',luck:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',self:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/>',love:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',chart:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>'};
 $('nav').innerHTML=PAGES.map(p=>`<a href="#${p[0]}" data-p="${p[0]}" style="--c:${p[3]}"><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NAVI[p[0]]}</svg></span>${p[1]}</a>`).join('');
 function route(){const h=(location.hash||'#home').slice(1);const pg=PAGES.some(p=>p[0]===h)?h:'home';
  document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.dataset.page===pg));
  document.querySelectorAll('#nav a').forEach(a=>{a.classList.toggle('on',a.dataset.p===pg);if(a.dataset.p===pg)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- if(pg==='time')startScan();}
+ if(pg==='time'||pg==='horo')startScan();}
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
+{const tb=document.getElementById('totop');let tk=0;const upd=()=>{tk=0;tb.classList.toggle('show',window.scrollY>600)};window.addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(upd)},{passive:true});tb.addEventListener('click',()=>{window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});upd()}
 
 // engine
 let A;
@@ -709,7 +739,7 @@ function run(){
  const tk=N.H.taksa,bp=tk.boriwan,bd=BDAY[bp]||BDAY[1];
  S={N,T,R,refS,refName,moonS,lagS,unk,name,y,mo,d,bh,bm,prov,ampN,tk,bd};
  renderHome();renderAreas();renderLuck();renderDress();DRS=null;drRender();renderSelf();renderChart();renderLearn();renderSci();loadRQ();renderRQ();
- if(SCANNED)renderTime();
+ if(SCANNED){renderTime();renderHoro()}
  TW(document.querySelector('main'));
  try{const s={};FIELDS.forEach(k=>s[k]=$(k).value);s.amp=ampN;s.unk=unk;localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}
 }
@@ -1127,7 +1157,7 @@ function renderLearn(){const el=$('learnc');if(!el||!S)return;const pl=S.N.pl.fi
 <p><b>3. ภพหรือเรือน</b> คือเรื่องในชีวิต 12 เรื่อง นับจากลัคนาเป็นเรือนที่ 1 วนไปตามราศี เช่น เรือนที่ 10 คือการงาน</p>
 <p><b>4. ดาว</b> คือผู้เล่นแต่ละตัว ดาวไปอยู่เรือนไหนก็ส่งผลกับเรื่องนั้น และดาวจะแรงหรืออ่อนขึ้นกับตำแหน่ง ดูหัวข้อมาตรฐานดาวด้านล่าง</p></div>
 <div class="card"><h3>มาตรฐานดาว คือดาวแรงหรืออ่อนแค่ไหน</h3><p class="small">จุดยิ่งเยอะ ดาวยิ่งแสดงด้านดีได้มาก ส่วนด้านที่ดาวดูแลดูได้จากหัวข้อดาวในหน้าผังดวง</p>
-<div class="stdg">${STD.map(([n,sh,ex,lv,c])=>`<div class="blk"><div class="stdh"><b>${n}</b>${meter(lv)}</div><p class="small" style="margin:2px 0 6px"><b>${sh}</b></p><p>${ex}</p><details class="stdt"><summary class="small">ดาวแต่ละดวงได้ตำแหน่งนี้ที่ราศีไหน</summary><p class="small" style="margin:6px 0 0">${['๑','๒','๓','๔','๕','๖','๗','๘'].map(d=>`${P.find(x=>x.d===d).n} ${STDPOS[n](d)}`).join(' · ')}</p></details></div>`).join('')}</div></div>
+<div class="stdg">${STD.map(([n,sh,ex,lv,c])=>`<div class="blk"><div class="stdh"><b>${n}</b>${meter(lv)}</div><p class="small" style="margin:2px 0 6px"><b>${sh}</b></p><p>${ex}</p><details class="stdt"><summary class="small">ราศีที่ได้ตำแหน่ง${n}</summary><p class="small" style="margin:6px 0 0">${['๑','๒','๓','๔','๕','๖','๗','๘'].map(d=>`${P.find(x=>x.d===d).n} ${STDPOS[n](d)}`).join(' · ')}</p></details></div>`).join('')}</div></div>
 <div class="card"><h3>ดาวในดวงของคุณอยู่ตำแหน่งไหน</h3><div class="scroll"><table class="lt"><thead><tr><th>ดาว</th><th>ราศี</th><th>เรือน</th><th>มาตรฐาน</th></tr></thead><tbody>${mine}</tbody></table></div>
 <p class="small">"ปกติ" คือไม่ได้อยู่ตำแหน่งพิเศษ ดาวให้ผลตามธรรมชาติของมันเอง ตารางนี้คำนวณครบทุกตำแหน่งของดาว ๑–๘ ดาวดวงเดียวอาจได้หลายตำแหน่งพร้อมกัน เช่น เกษตรและมหาจักร มหาอุจจ์นับเมื่อดาวอยู่ห่างองศามหาอุจจ์ไม่เกิน 1 องศา</p></div>
 <div class="card"><h3>12 เรือน (ภพ) คือ 12 เรื่องในชีวิต</h3><div class="scroll"><table class="lt"><thead><tr><th>เรือน</th><th>ชื่อ</th><th>เรื่องที่ดู</th><th>ของคุณ</th></tr></thead><tbody>${HOUSES.map((h,i)=>`<tr><td>${i+1}</td><td><b>${h}</b></td><td>${HOUSE_EX[i]}</td><td>${SIGNS[(S.refS+i)%12]}</td></tr>`).join('')}</tbody></table></div></div>
@@ -1243,12 +1273,12 @@ function showPlanet(k,w){
   blk('นวางค์',`ราศี${nav(p.L)} ใช้ดูคุณภาพเบื้องลึกของดาวดวงนี้`));
 }
 
-function trAny(d,h,g){if(GOODH[d])return trText(d,h,g);const D=HDOM[h];return BEN.includes(d)?`ช่วงสั้น ๆ มีเรื่องดีและความช่วยเหลือเรื่อง${D}`:`ช่วงสั้น ๆ เรื่อง${D}ต้องใช้ความระมัดระวัง`}
+function trAny(d,h,g){if(GOODH[d])return trText(d,h,g);const D=HDOM[h];return BEN.includes(d)?`ช่วงสั้น ๆ มีข่าวดีและคนช่วยด้าน${D}`:`ช่วงสั้น ๆ ด้าน${D}ต้องระมัดระวัง`}
 function groupMeaning(i){const h=(i-S.refS+12)%12,nat=S.N.pl.filter(p=>sg(p.L)===i),tr=S.T.pl.filter(p=>sg(p.L)===i);
  if(!nat.length&&!tr.length)return '';let sc=0;const L=[];const nm=ps=>ps.map(p=>p.n).join(' ');
  if(nat.length){const doms=[...new Set(nat.flatMap(p=>ruled(p.d)).filter(x=>x!==h))];
   nat.forEach(p=>{if(BEN.includes(p.d))sc+=1;else sc+=[2,5,10].includes(h)?1:-1});
-  L.push(`ดาวกำเนิด ${nm(nat)} อยู่ในภพ${HOUSES[h]} เรื่อง${HDOM[h]}จึงเป็นเรื่องสำคัญของชีวิต${doms.length?` และผูกกับเรื่อง${doms.map(x=>HDOM[x]).join(' และ')} เพราะดาวเหล่านี้เป็นเจ้าเรือนภพ${doms.map(x=>HOUSES[x]).join(' ')}`:''}`);
+  L.push(`ดาวกำเนิด ${nm(nat)} อยู่ในภพ${HOUSES[h]} ด้าน${HDOM[h]}จึงสำคัญต่อชีวิต${doms.length?` และผูกกับเรื่อง${doms.map(x=>HDOM[x]).join(' และ')} เพราะดาวเหล่านี้เป็นเจ้าเรือนภพ${doms.map(x=>HOUSES[x]).join(' ')}`:''}`);
   const rels=[];for(let a=0;a<nat.length;a++)for(let b=a+1;b<nat.length;b++){const rs=relOf(TD.indexOf(nat[a].d),TD.indexOf(nat[b].d));rs.forEach(r=>{sc+=r==='satru'?-1:1;rels.push(`${nat[a].n}กับ${nat[b].n}เป็น${RELN[r][0]}`)})}
   if(rels.length)L.push(rels.join(' · '))}
  if(tr.length){tr.forEach(p=>{const g=GOODH[p.d]?GOODH[p.d].includes(h):BEN.includes(p.d);sc+=g?1:-1;L.push(`${p.n}จร: ${trAny(p.d,h,g)}`)});
@@ -1506,12 +1536,13 @@ async function startScan(){
    // หากภายใน step มีการย้ายกลับ จะถูกจับในรอบถัดไปเพราะเทียบกับ prev ใหม่
   }
   prev=cur;
-  if(++i%12===0){$('tprog').style.width=Math.round((n-a)/(b-a)*100)+'%';await new Promise(r=>setTimeout(r,0))}
+  if(++i%12===0){$('tprog').style.width=$('hprog').style.width=Math.round((n-a)/(b-a)*100)+'%';await new Promise(r=>setTimeout(r,0))}
  }
  }catch(e){$('tstat').innerHTML='<b>คำนวณวันดาวย้ายไม่สำเร็จ</b> '+esc(e.message);SCANNING=false;return}
  TODAYN=today;SCANNED=true;SCANNING=false;
  $('tstat').hidden=true;$('tout').hidden=false;
- renderTime();fillWhen();TW($('tout'));TW($('areas'));
+ $('hstat').hidden=true;$('hout').hidden=false;
+ renderTime();fillWhen();renderHoro();TW($('tout'));TW($('areas'));
 }
 function periods(p){const out=[];let cur={s:START[p].s,from:null};for(const c of CH[p]){out.push({...cur,to:c.n-1});cur={s:c.s,from:c.n}}out.push({...cur,to:null});return out}
 const prange=(f,t)=>`${f==null?'ก่อนหน้านี้':tdate(...fromN(f))} – ${t==null?'หลังจากนี้':tdate(...fromN(t))}`;
@@ -1529,8 +1560,8 @@ function renderTime(){
  const cuts=new Set([today]);SCAN.forEach(p=>CH[p].forEach(c=>{if(c.n>today&&c.n<end)cuts.add(c.n)}));
  const cs=[...cuts].sort((a,b)=>a-b);
  const segs=cs.map((n,i)=>{const to=(cs[i+1]??end)-1;const {sc,items}=segScore(n);const mv=SCAN.map(p=>CH[p].find(c=>c.n===n)?p:null).filter(Boolean);return {n,to,sc,items,mv}});
- $('tl').innerHTML=segs.map(s=>{const t=sc5(s.sc);const top=[...s.items].sort((a,b)=>Math.abs(b.w)-Math.abs(a.w)).slice(0,3);
-  return `<div class="seg" style="--c:${SCOL[t]}"><span class="dot"></span><div><h3>${tdate(...fromN(s.n))} – ${tdate(...fromN(s.to))}<span class="tag ${t>=3?'g':t<=1?'b':'n'}">${s1(s.sc)} · ${SLBL[t]}</span></h3>${s.mv.length?`<p class="small" style="margin:2px 0 0">${s.n===today?'ช่วงปัจจุบัน':'เริ่มเมื่อ'+s.mv.map(p=>`${pName(p)}ย้ายเข้าราศี${SIGNS[signOn(p,s.n)]}`).join(' ')}</p>`:s.n===today?'<p class="small" style="margin:2px 0 0">ช่วงปัจจุบัน</p>':''}<div class="sbar"><span style="width:${(t+1)*20}%"></span></div><ul>${top.map(it=>`<li><b style="color:${PC[it.p]}">${pName(it.p)}จรภพ${HOUSES[it.h]}</b> ${trText(it.p,it.h,it.g)}</li>`).join('')}</ul></div></div>`}).join('');
+ const seen=new Set();$('tl').innerHTML=segs.map((s,si)=>{const t=sc5(s.sc);const top=[...s.items].sort((a,b)=>(s.mv.includes(b.p)-s.mv.includes(a.p))||Math.abs(b.w)-Math.abs(a.w)).slice(0,3);
+  return `<div class="seg" style="--c:${SCOL[t]}"><span class="dot"></span><div><h3>${tdate(...fromN(s.n))} – ${tdate(...fromN(s.to))}<span class="tag ${t>=3?'g':t<=1?'b':'n'}">${s1(s.sc)} · ${SLBL[t]}</span></h3>${s.mv.length?`<p class="small" style="margin:2px 0 0">${s.n===today?'ช่วงปัจจุบัน':'เริ่มเมื่อ'+s.mv.map(p=>`${pName(p)}ย้ายเข้าราศี${SIGNS[signOn(p,s.n)]}`).join(' ')}</p>`:s.n===today?'<p class="small" style="margin:2px 0 0">ช่วงปัจจุบัน</p>':''}<div class="sbar"><span style="width:${(t+1)*20}%"></span></div>${(()=>{const nw=[],od=[];for(const it of top){const kk=it.p+it.h;(seen.has(kk)?od:nw).push(it);seen.add(kk)}return (nw.length?`<ul>${nw.map(it=>`<li><b style="color:${PC[it.p]}">${pName(it.p)}จรภพ${HOUSES[it.h]}</b> ${trText(it.p,it.h,it.g,si)}</li>`).join('')}</ul>`:'')+(od.length?`<p class="small" style="margin:4px 0 0">ยังให้ผลต่อเนื่อง: ${od.map(it=>`${pName(it.p)} (ภพ${HOUSES[it.h]})`).join(' · ')}</p>`:'')})()}</div></div>`}).join('');
 
  // energy chart + heatmap
  WK=[];for(let n=today;n<end;n+=3)WK.push({n,sc:segScore(n).sc});
@@ -1539,13 +1570,13 @@ function renderTime(){
  for(let k=0;k<12;k++){const a=dnum(my,mm2,1),b=dnum(mm2===12?my+1:my,mm2===12?1:mm2+1,1)-1;let s=0,c=0,best=null,worst=null;for(let n=Math.max(a,today);n<=b;n+=5){const r=segScore(n);s+=r.sc;c++;for(const it of r.items){if(!best||it.w>best.w)best=it;if(!worst||it.w<worst.w)worst=it}}months.push({my,mm:mm2,sc:c?s/c:0,best,worst});if(++mm2>12){mm2=1;my++}}
  $('hm').innerHTML=months.map((m,i)=>{const t=sc5(m.sc);return `<button type="button" data-mi="${i}" style="--c:${SCOL[t]}"><small>${s1(m.sc)} · ${SLBL[t]}</small><b>${MONTHS[m.mm-1]}</b><span class="small">${m.my+543}</span></button>`}).join('');
  $('hm').onclick=e=>{const b=e.target.closest('button[data-mi]');if(!b)return;const m=months[+b.dataset.mi],t=sc5(m.sc);
-  openDlg(`${MONTHS[m.mm-1]} ${m.my+543}`,SCOL[t],blk('ภาพรวมเดือนนี้',`${s1(m.sc)}/100 · ${SLBL[t]}`,1)+(m.best?blk('เรื่องเด่น',`${pName(m.best.p)}จรภพ${HOUSES[m.best.h]} ${trText(m.best.p,m.best.h,m.best.g)}`):'')+(m.worst&&m.worst.w<0?blk('เรื่องที่ต้องระวัง',`${pName(m.worst.p)}จรภพ${HOUSES[m.worst.h]} ${trText(m.worst.p,m.worst.h,m.worst.g)}`):'')+blk('ลองทำเดือนนี้',t>=3?'เดือนนี้เหมาะเริ่มเรื่องใหม่ ยื่นขอสิ่งที่ต้องการ หรือนัดเจรจาสำคัญ':t<=1?'เดือนนี้เน้นรักษาฐาน ตรวจเอกสารให้รอบคอบ และเลื่อนการตัดสินใจใหญ่ถ้าทำได้':'เดือนนี้ทำงานตามแผนเดิม และเก็บแรงไว้ใช้ในเดือนที่ดาวส่งเสริม'))};
+  openDlg(`${MONTHS[m.mm-1]} ${m.my+543}`,SCOL[t],blk('ภาพรวมเดือนนี้',`${s1(m.sc)}/100 · ${SLBL[t]}`,1)+(m.best?blk('เรื่องเด่น',`${pName(m.best.p)}จรภพ${HOUSES[m.best.h]} ${trText(m.best.p,m.best.h,m.best.g,+b.dataset.mi)}`):'')+(m.worst&&m.worst.w<0?blk('เรื่องที่ต้องระวัง',`${pName(m.worst.p)}จรภพ${HOUSES[m.worst.h]} ${trText(m.worst.p,m.worst.h,m.worst.g,+b.dataset.mi+1)}`):'')+blk('ลองทำเดือนนี้',t>=3?'เดือนนี้เหมาะเริ่มเรื่องใหม่ ยื่นขอสิ่งที่ต้องการ หรือนัดเจรจาสำคัญ':t<=1?'เดือนนี้เน้นรักษาฐาน ตรวจเอกสารให้รอบคอบ และเลื่อนการตัดสินใจใหญ่ถ้าทำได้':'เดือนนี้ทำงานตามแผนเดิม และเก็บแรงไว้ใช้ในเดือนที่ดาวส่งเสริม'))};
  // quarters
  const nb=fromN(today);let qy=nb[0],qm=Math.floor((nb[1]-1)/3)*3+1;const qs=[];
  for(let k=0;k<4;k++){const qa=dnum(qy,qm,1);let [ny,nm]=qm+3>12?[qy+1,qm-9]:[qy,qm+3];const qb=dnum(ny,nm,1)-1;
   let tot=0,w=0,best=null,worst=null;for(let n=Math.max(qa,today);n<=qb;n+=7){const {sc,items}=segScore(n);tot+=sc;w++;for(const it of items){if(!best||it.w>best.w)best=it;if(!worst||it.w<worst.w)worst=it}}
   qs.push({qy,qm,sc:w?tot/w:0,best,worst});qy=ny;qm=nm}
- $('qs').innerHTML=qs.map(q=>{const t=sc5(q.sc);return `<div class="card q" style="--c:${SCOL[t]}"><small class="small">${TMON[q.qm-1]}–${TMON[q.qm+1]} ${q.qy+543}</small><span class="sc">${s1(q.sc)}</span><b>${SLBL[t]}</b><p><b>เด่น:</b> ${q.best?`${pName(q.best.p)}จรภพ${HOUSES[q.best.h]} ${trText(q.best.p,q.best.h,q.best.g)}`:''}</p><p><b>ระวัง:</b> ${q.worst&&q.worst.w<0?`${pName(q.worst.p)}จรภพ${HOUSES[q.worst.h]} ${trText(q.worst.p,q.worst.h,q.worst.g)}`:'ไม่มีดาวร้ายเด่นในช่วงนี้'}</p></div>`}).join('');
+ $('qs').innerHTML=qs.map((q,qi)=>{const t=sc5(q.sc),pq=qs[qi-1],sameB=pq&&pq.best&&q.best&&pq.best.p===q.best.p&&pq.best.h===q.best.h,sameW=pq&&pq.worst&&q.worst&&pq.worst.p===q.worst.p&&pq.worst.h===q.worst.h;return `<div class="card q" style="--c:${SCOL[t]}"><small class="small">${TMON[q.qm-1]}–${TMON[q.qm+1]} ${q.qy+543}</small><span class="sc">${s1(q.sc)}</span><b>${SLBL[t]}</b><p><b>เด่น:</b> ${q.best?`${pName(q.best.p)}จรภพ${HOUSES[q.best.h]} ${sameB?'ต่อเนื่องจากไตรมาสก่อน':trText(q.best.p,q.best.h,q.best.g,qi)}`:''}</p><p><b>ระวัง:</b> ${q.worst&&q.worst.w<0?`${pName(q.worst.p)}จรภพ${HOUSES[q.worst.h]} ${sameW?'ต่อเนื่องจากไตรมาสก่อน':trText(q.worst.p,q.worst.h,q.worst.g,qi+1)}`:'ไม่มีดาวร้ายเด่นในไตรมาสนี้'}</p></div>`}).join('');
  // big planets
  $('pls').innerHTML=['๕','๗','๘','๙','๐','๓'].map(p=>{const ps=periods(p).filter(x=>(x.to==null||x.to>=today-1)&&(x.from==null||x.from<=today+730)).slice(0,p==='๓'?6:4);
   return `<div class="card pl" style="--c:${PC[p]}"><h3><span class="pn2">${p}</span>${pName(p)}ย้ายราศี</h3>${ps.map(x=>{const h=(x.s-S.refS+12)%12,g=GOODH[p].includes(h),now=(x.from==null||x.from<=today)&&(x.to==null||x.to>=today);return `<div class="per${now?' now':''}"><span class="dt">${prange(x.from,x.to)}${now?' · ตอนนี้':''}</span><p><b>ราศี${SIGNS[x.s]} ภพ${HOUSES[h]}</b> <span class="tag ${g?'g':'b'}">${g?'ส่งเสริม':'ระวัง'}</span>${trStd(p,x.s).length?` <span class="tag n">${trStd(p,x.s).join(' · ')}</span>`:''} ${trText(p,h,g)}${trStd(p,x.s).length?` ดาวได้ตำแหน่ง${trStd(p,x.s).map(y=>`${y} (${STDSH[y]})`).join(' ')}`:''}</p></div>`}).join('')}</div>`}).join('');
@@ -1573,6 +1604,65 @@ function fillWhen(){
   const hits=[];for(const p of ['๕','๑']){for(const x of periods(p)){const f=x.from??today,t=x.to??today+400;if(t<today||f>today+400)continue;const h=(x.s-S.refS+12)%12;if(a.h.includes(h)||(p==='๕'&&[4,8].includes((h-a.h[0]+12)%12)))hits.push(`${pName(p)}จรภพ${HOUSES[h]} ${prange(Math.max(f,today),x.to)}`)}}
   el.innerHTML=`<b>ช่วงเวลาที่ดี</b> ${hits.length?hits.slice(0,3).join(' · '):'ไม่มีดาวดีจรเข้าภพนี้ในปีนี้ เน้นรักษาฐานเดิม'}`}
 }
+
+// ---------- ดวงรายช่วง ----------
+const HPER=[['d','รายวัน',1],['w','รายสัปดาห์',7],['h','ราย 15 วัน',15],['m','รายเดือน',30],['q','ราย 3 เดือน',91],['s','ราย 6 เดือน',182]];
+let HPK='d',HOFF=0;
+const RW={si:1.2,det:.9,montri:.9,boriwan:.3,ayu:.3,mula:.4,utsaha:.3,kalakini:-1.3};
+const MOONG=[0,2,5,6,9,10],MOONB=[7,11];
+const HAREA=[['work','การงาน',[9],'#f08a5d'],['money','การเงิน',[1,10],'#e0b23c'],['love','ความรัก',[6,4],'#ec6f9b'],['health','สุขภาพ',[0,5,7],'#3fbf95'],['luck','โชคลาภ',[8,10],'#f5a142']];
+const HAT={work:['งานต้องใช้ความอดทน ทำทีละเรื่องและเก็บหลักฐานงานไว้ให้ดี','งานเดินตามปกติ ตั้งเป้าเล็ก ๆ ที่ทำได้จริงจะเห็นผลชัด','งานเดินหน้าได้ดี เหมาะเสนอไอเดียและขอโอกาสใหม่'],
+money:['เงินออกง่าย ชะลอการซื้อของใหญ่และอย่าให้ใครยืม','การเงินทรงตัว แบ่งออมก่อนใช้จะสบายใจกว่า','เงินคล่องตัว มีช่องทางรายได้เสริม แต่ยังควรออมส่วนหนึ่ง'],
+love:['ความรู้สึกอ่อนไหว คุยกันด้วยเหตุผลและอย่าตัดสินจากอารมณ์ชั่ววูบ','ความรักเรียบ ๆ ใส่ใจเรื่องเล็ก ๆ จะช่วยให้ใกล้กันขึ้น','เสน่ห์ดี คนโสดมีโอกาสเจอคนถูกใจ คนมีคู่เข้าใจกันมากขึ้น'],
+health:['พักผ่อนให้พอ ระวังความเครียดและอุบัติเหตุจากความรีบ','สุขภาพทรงตัว รักษาเวลานอนและดื่มน้ำให้พอ','ร่างกายสดชื่น เหมาะเริ่มออกกำลังกายหรือปรับอาหาร'],
+luck:['โชคไม่เข้าข้าง อย่าเสี่ยงโชคและอย่าลงทุนตามคนอื่น','โชคปานกลาง ผลที่ได้มาจากความพยายามของตัวเองเป็นหลัก','มีผู้ใหญ่หรือคนรอบตัวช่วยเหลือ โชคจากการติดต่อผู้คน']};
+const HTIP=['ช่วงที่ดวงไม่เป็นใจ ให้ลดเป้าลงและดูแลใจตัวเองก่อน การผ่านช่วงยากมาได้คือการสร้างความแข็งแรงให้ตัวเอง','ใช้ช่วงนี้ทบทวนและเตรียมตัว อย่าฝืนตัดสินใจเรื่องใหญ่ตอนที่ยังลังเล','ช่วงสมดุล เหมาะทำเรื่องที่วางแผนไว้ให้ต่อเนื่อง ความสม่ำเสมอคือกุญแจ','ช่วงดี ลงมือทำเรื่องที่อยากทำ และเก็บโอกาสที่เข้ามาไว้ให้ได้มากที่สุด','ช่วงเด่นมาก กล้าเริ่มเรื่องใหม่ แต่ยังควรมีแผนสำรองไว้เสมอ'];
+const wdOf=n=>new Date(n*864e5).getUTCDay()+1;
+const roleOf=wd=>(ROLES.find(r=>S.tk[r[0]]===wd)||ROLES[0])[0];
+function moonL(n){return ((S.T.pl[1].L+13.1764*(n-TODAYN))%360+360)%360}
+function hDay(n,withMoon){const base=segScore(n),items=[...base.items];let sc=base.sc;
+ const ss=signOn('๑',n),sh=(ss-S.refS+12)%12,sg1=GOODH['๑'].includes(sh),sw=WT['๑'][sg1?0:1];sc+=sw;items.push({p:'๑',h:sh,g:sg1,w:sw,st:[]});
+ const wd=wdOf(n),role=roleOf(wd);let mh=null;
+ if(withMoon){mh=(sg(moonL(n))-S.refS+12)%12;sc+=MOONG.includes(mh)?.8:MOONB.includes(mh)?-.8:0;sc+=RW[role]}
+ return {n,sc,items,wd,role,mh}}
+function hArea(days,short){const o={};for(const [id,,hs] of HAREA){let t=0;for(const d of days){let v=0;for(const it of d.items){if(hs.includes(it.h))v+=it.w;else if(it.p==='๕'&&hs.some(h=>[4,8].includes((it.h-h+12)%12)))v+=.8}
+  if(short&&d.mh!=null&&hs.includes(d.mh))v+=MOONG.includes(d.mh)?.8:-.4;v+=d.sc*.25;t+=v}o[id]=t/days.length}return o}
+function hEvents(a,b){const ev=[];for(const p of (b-a>45?TRACK.filter(x=>x!=='๑'):TRACK))for(const c of CH[p])if(c.n>=a&&c.n<=b){const h=(c.s-S.refS+12)%12,g=GOODH[p].includes(h);ev.push({n:c.n,p,s:c.s,h,g})}return ev.sort((x,y)=>x.n-y.n)}
+function hDayHtml(d,noSc){const t=sc5(d.sc),dk=dayTk(d.wd),r=ROLES.find(x=>x[0]===d.role),c1=TCOL[dk.si],c2=TCOL[dk.det],k=TCOL[dk.kalakini];
+ return (noSc?'':blk(`วัน${TDAY[d.wd]}ที่ ${tdate(...fromN(d.n))}`,`${s1(d.sc)}/100 · ${SLBL[t]}`,1))+blk(`วัน${TDAY[d.wd]} เป็นวัน${r[1]}ของคุณ`,TODAYT[d.role])+(d.mh!=null?blk(`อารมณ์ของวัน · จันทร์จรภพ${HOUSES[d.mh]}`,`ใจจะจดจ่อกับ${HDOM[d.mh]}${MOONG.includes(d.mh)?' จังหวะดี ทำเรื่องนี้ได้ราบรื่น':MOONB.includes(d.mh)?' อารมณ์อ่อนไหวง่าย พักใจและอย่าตัดสินใจเร็ว':''}`):'')+blk('สีประจำวันนี้',`<span class="tdc" style="margin:0"><span><i style="background:${PST(c1[1])}"></i>เงิน ${c1[0]}</span><span><i style="background:${PST(c2[1])}"></i>งาน ${c2[0]}</span><span><i class="kx" style="background:${PST(k[1])}"></i>เลี่ยง ${k[0]}</span></span>`)}
+function renderHoro(){if(!SCANNED||!S||!$('hbody'))return;
+ const [k,lab,len]=HPER.find(x=>x[0]===HPK),short=len<=15,a=TODAYN+HOFF*len,b=a+len-1;
+ $('hpr').innerHTML=HPER.map(x=>`<button type="button" role="tab" aria-selected="${x[0]===HPK}" class="${x[0]===HPK?'on':''}" data-hp="${x[0]}">${x[1]}</button>`).join('');
+ const minO=Math.ceil(-90/len),maxO=Math.floor(540/len);$('hprev').disabled=HOFF<=minO;$('hnext').disabled=HOFF>=maxO;
+ const name=k==='d'?(HOFF===0?'วันนี้':HOFF===1?'พรุ่งนี้':HOFF===-1?'เมื่อวาน':''):HOFF===0?{w:'7 วันนี้',h:'15 วันนี้',m:'30 วันนี้',q:'3 เดือนนี้',s:'6 เดือนนี้'}[k]:'';
+ $('hrng').textContent=(name?name+' · ':'')+(len===1?tdate(...fromN(a)):`${tdate(...fromN(a))} – ${tdate(...fromN(b))}`);
+ const step=len<=30?1:len<=91?3:7,days=[];for(let n=a;n<=b;n+=step)days.push(hDay(n,short));
+ const avg=days.reduce((x,d)=>x+d.sc,0)/days.length,t=sc5(avg),col=SCOL[t],ar=hArea(days,short);
+ const all={};for(const d of days)for(const it of d.items){const key=it.p+'-'+it.h;(all[key]=all[key]||{...it,c:0}).c++}
+ const its=Object.values(all),best=its.filter(x=>x.w>0).sort((x,y)=>y.w*y.c-x.w*x.c)[0],worst=its.filter(x=>x.w<0).sort((x,y)=>x.w*x.c-y.w*y.c)[0];
+ const when=k==='d'?'วันนี้':'ช่วงนี้',sumTxt=t>=3?`ภาพรวม${when}ส่งเสริม`:t===2?`ภาพรวม${when}ทรงตัว`:`ภาพรวม${when}ต้องใช้ความระมัดระวัง`;
+ let h=`<div class="card hsum" style="--c:${col}"><div class="hsc" style="--c:${col};--p:${s1(avg)}"><div><b>${s1(avg)}</b><small>${SLBL[t]}</small></div></div><div><h3 style="margin:0">ดวง${lab}</h3><p style="margin:4px 0 0">${sumTxt}${best?` เด่นด้าน${HDOM[best.h]}`:''}${worst?` ส่วนด้านที่ต้องระวังคือ${HDOM[worst.h]}`:''}</p></div></div>`;
+ if(k==='d')h+=`<div class="card">${hDayHtml(days[0],1)}</div>`;
+ h+=`<div class="card"><h3>รายด้าน</h3><div class="har">${HAREA.map(([id,nm,,c])=>{const v=ar[id],p=s1(v),tt=v>=1?2:v>=-.6?1:0;return `<div class="r"><b>${nm}</b><div class="sbar"><span style="width:${p}%;background:${c}"></span></div><span>${p}</span></div><p>${HAT[id][tt]}</p>`}).join('')}</div></div>`;
+ if(k!=='d'){let bars;
+  if(len<=30)bars=days.map(d=>({n:d.n,sc:d.sc,lb:`${TDAY[d.wd].slice(0,2)}`,sub:fromN(d.n)[2]}));
+  else{bars=[];const w=len<=91?7:14;for(let n=a;n<=b;n+=w){const ds=days.filter(d=>d.n>=n&&d.n<n+w);if(!ds.length)continue;const [,mm,dd]=fromN(n);bars.push({n,sc:ds.reduce((x,d)=>x+d.sc,0)/ds.length,lb:TMON[mm-1],sub:dd,w})}}
+  const mx=Math.max(1,...bars.map(x=>Math.abs(x.sc+4)));
+  h+=`<div class="card"><h3>${len<=30?'แต่ละวัน':len<=91?'แต่ละสัปดาห์':'ทุก 2 สัปดาห์'}</h3><p class="small" style="margin:0 0 6px">แท่งสูงและสีเขียวคือช่วงที่ดวงดี แตะเพื่อดูรายละเอียด</p><div class="hst">${bars.map((x,i)=>{const tt=sc5(x.sc);return `<button type="button" data-hb="${i}" style="--c:${SCOL[tt]}"><b>${s1(x.sc)}</b><span class="bx"><i style="height:${Math.round(12+Math.max(0,x.sc+4)/mx*72)}px"></i></span><small>${x.lb}</small><small>${x.sub}</small></button>`}).join('')}</div></div>`;
+  if(len<=30){const sd=[...days].sort((x,y)=>y.sc-x.sc),gd=sd.slice(0,Math.min(3,Math.ceil(len/5))).filter(d=>sc5(d.sc)>=2),bd=sd.reverse().slice(0,Math.min(2,Math.ceil(len/7))).filter(d=>sc5(d.sc)<=2&&!gd.includes(d));
+   h+=`<div class="hdo"><div class="card"><h3 style="color:var(--good)">วันเด่น</h3>${gd.map(d=>`<p style="margin:4px 0"><b>วัน${TDAY[d.wd]}ที่ ${tdate(...fromN(d.n))}</b><br><span class="small">วัน${ROLES.find(r=>r[0]===d.role)[1]}ของคุณ · ${TODAYT[d.role]}</span></p>`).join('')||'<p class="small">ไม่มีวันที่เด่นชัด</p>'}</div><div class="card"><h3 style="color:var(--bad)">วันที่ควรระวัง</h3>${bd.map(d=>`<p style="margin:4px 0"><b>วัน${TDAY[d.wd]}ที่ ${tdate(...fromN(d.n))}</b><br><span class="small">${d.role==='kalakini'?'วันกาลกิณีของคุณ เลี่ยงเริ่มเรื่องใหญ่':d.mh!=null&&MOONB.includes(d.mh)?'จันทร์จรภพ'+HOUSES[d.mh]+' อารมณ์อ่อนไหวง่าย':'พลังดวงต่ำกว่าวันอื่น ทำงานประจำให้เสร็จก็พอ'}</span></p>`).join('')||'<p class="small">ไม่มีวันที่น่าห่วง</p>'}</div></div>`}
+  $('hbody').dataset.bars=JSON.stringify(bars.map(x=>[x.n,x.w||1]))}
+ const ev=hEvents(a,b);
+ if(ev.length)h+=`<div class="card"><h3>ดาวย้ายในช่วงนี้</h3><div class="hev">${ev.map(e=>`<div class="blk" style="--c:${PC[e.p]}"><b>${tdate(...fromN(e.n))} ${pName(e.p)}ย้ายเข้าราศี${SIGNS[e.s]}</b> <span class="tag ${e.g?'g':'b'}">${e.g?'ส่งเสริม':'ระวัง'}</span><p class="small" style="margin:2px 0 0">จรภพ${HOUSES[e.h]} ${e.p==='๑'?`ใส่ใจด้าน${HDOM[e.h]}เป็นพิเศษ`:trText(e.p,e.h,e.g,e.n)}</p></div>`).join('')}</div></div>`;
+ else if(len>=30)h+=`<div class="card"><h3>ดาวย้ายในช่วงนี้</h3><p class="small" style="margin:0">ไม่มีดาวสำคัญย้ายราศี ผลของดาวจรจะต่อเนื่องตลอดช่วง</p></div>`;
+ h+=`<div class="hdo">${best?`<div class="card"><h3 style="color:var(--good)">เรื่องที่ควรทำ</h3><p style="margin:0">${pName(best.p)}จรภพ${HOUSES[best.h]} ${best.p==='๑'?`เด่นด้าน${HDOM[best.h]}`:trText(best.p,best.h,true,HOFF+1)}</p></div>`:''}${worst?`<div class="card"><h3 style="color:var(--bad)">เรื่องที่ควรระวัง</h3><p style="margin:0">${pName(worst.p)}จรภพ${HOUSES[worst.h]} ${worst.p==='๑'?`ระวังด้าน${HDOM[worst.h]}`:trText(worst.p,worst.h,false,HOFF+2)}</p></div>`:''}</div>`;
+ h+=`<p class="tip" style="--c:${col}"><b>คำแนะนำ</b> ${HTIP[t]}</p>`;
+ $('hbody').innerHTML=h;TW($('hbody'))}
+document.getElementById('hpr').addEventListener('click',e=>{const b=e.target.closest('[data-hp]');if(!b)return;HPK=b.dataset.hp;HOFF=0;renderHoro()});
+document.getElementById('hprev').onclick=()=>{HOFF--;renderHoro()};document.getElementById('hnext').onclick=()=>{HOFF++;renderHoro()};
+document.getElementById('hbody').addEventListener('click',e=>{const b=e.target.closest('[data-hb]');if(!b)return;const bars=JSON.parse($('hbody').dataset.bars||'[]'),[n,w]=bars[+b.dataset.hb];
+ if(w===1){const d=hDay(n,true);openDlg(`วัน${TDAY[d.wd]}ที่ ${tdate(...fromN(n))}`,SCOL[sc5(d.sc)],hDayHtml(d))}
+ else{const ds=[];for(let i=0;i<w;i++)ds.push(hDay(n+i,false));const av=ds.reduce((x,d)=>x+d.sc,0)/w,ev=hEvents(n,n+w-1);openDlg(`${tdate(...fromN(n))} – ${tdate(...fromN(n+w-1))}`,SCOL[sc5(av)],blk('คะแนนช่วงนี้',`${s1(av)}/100 · ${SLBL[sc5(av)]}`,1)+(ev.length?ev.map(e=>blk(`${tdate(...fromN(e.n))} ${pName(e.p)}ย้ายเข้าราศี${SIGNS[e.s]}`,`จรภพ${HOUSES[e.h]} · ${e.g?'ส่งเสริม':'ระวัง'}`)).join(''):blk('ดาวย้าย','ไม่มีดาวสำคัญย้ายราศีในช่วงนี้')))}});
 
 // ---------- ดวงคู่ ----------
 const EL=['ไฟ','ดิน','ลม','น้ำ'];
