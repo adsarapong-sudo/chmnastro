@@ -1071,7 +1071,7 @@ function renderDayCol(){const el=$('daycol');if(!el||!S)return;const tp=todayP()
  <button type="button" class="go" data-story="day" data-sd="${d}">แชร์สีมงคลวัน${TDAY[d]}ลง Instagram Story</button>
  <button type="button" class="ghost" data-dcdress="${d===tp?'today':d}">แต่งตัวด้วยสีวัน${TDAY[d]}ในห้องแต่งตัว</button>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-dcd]');if(b){DCSEL=+b.dataset.dcd;renderDayCol();return}
- const g=e.target.closest('[data-dcdress]');if(g&&S){DRBASE=g.dataset.dcdress;if(!DRS)drInit('det');drAuto();location.hash='#dress';setTimeout(()=>{drRender();const f=document.querySelector('#dr');f&&f.scrollIntoView({block:'start'})},80)}});
+ const g=e.target.closest('[data-dcdress]');if(g&&S){if(dlg.open&&dlg.contains(g))dlg.close();DRBASE=g.dataset.dcdress;if(!DRS)drInit('det');drAuto();location.hash='#dress';setTimeout(()=>{drRender();const f=document.querySelector('#dr');f&&f.scrollIntoView({block:'start'})},80)}});
 
 // ---------- theme ----------
 const THM=['auto','light','dark'],THL={auto:['◐','อัตโนมัติ'],light:['☀','สว่าง'],dark:['☾','มืด']};
@@ -1737,7 +1737,7 @@ function hArea(days,short){const o={};for(const [id,,hs] of HAREA){let t=0;for(c
   if(short&&d.mh!=null&&hs.includes(d.mh))v+=MOONG.includes(d.mh)?.8:-.4;v+=d.sc*.25;t+=v}o[id]=t/days.length}return o}
 function hEvents(a,b){const ev=[];for(const p of (b-a>45?TRACK.filter(x=>x!=='๑'):TRACK))for(const c of CH[p])if(c.n>=a&&c.n<=b){const h=(c.s-S.refS+12)%12,g=GOODH[p].includes(h);ev.push({n:c.n,p,s:c.s,h,g})}return ev.sort((x,y)=>x.n-y.n)}
 function hDayHtml(d,noSc){const t=sc5(d.sc),dk=dayTk(d.wd),r=ROLES.find(x=>x[0]===d.role),c1=TCOL[dk.si],c2=TCOL[dk.det],k=TCOL[dk.kalakini];
- return (noSc?'':blk(`วัน${TDAY[d.wd]}ที่ ${tdate(...fromN(d.n))}`,`${s1(d.sc)}/100 · ${SLBL[t]}`,1))+blk(`วัน${TDAY[d.wd]} เป็นวัน${r[1]}ของคุณ`,TODAYT[d.role])+(d.mh!=null?blk(`อารมณ์ของวัน · จันทร์จรภพ${HOUSES[d.mh]}`,`ใจจะจดจ่อกับ${HDOM[d.mh]}${MOONG.includes(d.mh)?' จังหวะดี ทำเรื่องนี้ได้ราบรื่น':MOONB.includes(d.mh)?' อารมณ์อ่อนไหวง่าย พักใจและอย่าตัดสินใจเร็ว':''}`):'')+blk('สีประจำวันนี้',`<span class="tdc" style="margin:0"><span><i style="background:${PST(c1[1])}"></i>เงิน ${c1[0]}</span><span><i style="background:${PST(c2[1])}"></i>งาน ${c2[0]}</span><span><i class="kx" style="background:${PST(k[1])}"></i>เลี่ยง ${k[0]}</span></span>`)}
+ return (noSc?'':blk(`วัน${TDAY[d.wd]}ที่ ${tdate(...fromN(d.n))}`,`${s1(d.sc)}/100 · ${SLBL[t]}`,1))+blk(`วัน${TDAY[d.wd]} เป็นวัน${r[1]}ของคุณ`,TODAYT[d.role])+(d.mh!=null?blk(`อารมณ์ของวัน · จันทร์จรภพ${HOUSES[d.mh]}`,`ใจจะจดจ่อกับ${HDOM[d.mh]}${MOONG.includes(d.mh)?' จังหวะดี ทำเรื่องนี้ได้ราบรื่น':MOONB.includes(d.mh)?' อารมณ์อ่อนไหวง่าย พักใจและอย่าตัดสินใจเร็ว':''}`):'')+blk('สีประจำวันนี้',`<span class="tdc" style="margin:0"><span><i style="background:${PST(c1[1])}"></i>เงิน ${c1[0]}</span><span><i style="background:${PST(c2[1])}"></i>งาน ${c2[0]}</span><span><i class="kx" style="background:${PST(k[1])}"></i>เลี่ยง ${k[0]}</span></span><button type="button" class="go" data-dcdress="${d.n===TODAYN?'today':d.wd}" style="margin-top:10px;width:100%">แต่งตัวด้วยสีมงคลวัน${TDAY[d.wd]}</button>`)}
 function renderHoro(){if(!SCANNED||!S||!$('hbody'))return;
  const [k,lab,len]=HPER.find(x=>x[0]===HPK),short=len<=15,a=TODAYN+HOFF*len,b=a+len-1;
  $('hpr').innerHTML=HPER.map(x=>`<button type="button" role="tab" aria-selected="${x[0]===HPK}" class="${x[0]===HPK?'on':''}" data-hp="${x[0]}">${x[1]}</button>`).join('');
@@ -1748,7 +1748,7 @@ function renderHoro(){if(!SCANNED||!S||!$('hbody'))return;
  const avg=days.reduce((x,d)=>x+d.sc,0)/days.length,t=sc5(avg),col=SCOL[t],ar=hArea(days,short);
  const all={};for(const d of days)for(const it of d.items){const key=it.p+'-'+it.h;(all[key]=all[key]||{...it,c:0}).c++}
  const its=Object.values(all),best=its.filter(x=>x.w>0).sort((x,y)=>y.w*y.c-x.w*x.c)[0],worst=its.filter(x=>x.w<0).sort((x,y)=>x.w*x.c-y.w*y.c)[0];
- const when=k==='d'?'วันนี้':'ช่วงนี้',sumTxt=t>=3?`ภาพรวม${when}ส่งเสริม`:t===2?`ภาพรวม${when}ทรงตัว`:`ภาพรวม${when}ต้องใช้ความระมัดระวัง`;
+ const when=k==='d'?(HOFF===0?'วันนี้':HOFF===1?'พรุ่งนี้':HOFF===-1?'เมื่อวาน':'วันนั้น'):'ช่วงนี้',sumTxt=t>=3?`ภาพรวม${when}ส่งเสริม`:t===2?`ภาพรวม${when}ทรงตัว`:`ภาพรวม${when}ต้องใช้ความระมัดระวัง`;
  let h=`<div class="card hsum" style="--c:${col}"><div class="hsc" style="--c:${col};--p:${s1(avg)}"><div><b>${s1(avg)}</b><small>${SLBL[t]}</small></div></div><div><h3 style="margin:0">ดวง${lab}</h3><p style="margin:4px 0 0">${sumTxt}${best?` เด่นด้าน${HDOM[best.h]}`:''}${worst?` ส่วนด้านที่ต้องระวังคือ${HDOM[worst.h]}`:''}</p></div></div>`;
  if(k==='d')h+=`<div class="card">${hDayHtml(days[0],1)}</div>`;
  h+=`<div class="card"><h3>รายด้าน</h3><svg viewBox="-30 0 360 300" style="width:100%;max-width:360px;display:block;margin:0 auto 10px" role="img" aria-label="กราฟเรดาร์รายด้าน">${radarV(HAREA.map(([id,nm,,c])=>({t:nm,v:s1(ar[id]),c})))}</svg><div class="har">${HAREA.map(([id,nm,,c])=>{const v=ar[id],p=s1(v),tt=v>=1?2:v>=-.6?1:0;return `<div class="r"><b>${nm}</b><div class="sbar"><span style="width:${p}%;background:${c}"></span></div><span>${p}</span></div><p>${HAT[id][tt]}</p>`}).join('')}</div></div>`;
