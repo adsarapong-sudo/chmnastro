@@ -209,6 +209,10 @@ details.more[open]{display:grid;gap:10px}
 .hev{display:grid;gap:8px}.hev .blk{border-inline-start:4px solid var(--c)}
 .hdo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
 @media (max-width:420px){.har .r{grid-template-columns:64px minmax(0,1fr) 30px}.har p{margin-left:0}}
+.lvd{display:grid;gap:12px}.lvd .r{display:grid;grid-template-columns:minmax(0,1fr) 30px;gap:4px 10px;align-items:center}.lvd .r>b{font-size:15px;grid-column:1/-1}.lvd .r .sbar{max-width:none;margin:0;height:10px}.lvd .r>span:last-child{font-size:14px;text-align:end;color:var(--mut)}.lvd p{margin:-4px 0 4px;font-size:14.5px;color:var(--mut)}
+.lvg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:12px 0}
+.plc{display:flex;flex-wrap:wrap;gap:6px}.plc>span{display:inline-grid;justify-items:center;min-width:44px;padding:6px 8px;border-radius:12px;background:var(--soft);font-size:12px;color:var(--mut)}.plc>span>b{font-family:Mitr,sans-serif;font-size:22px;color:var(--ink);font-weight:500}.plc>span.g{background:color-mix(in srgb,#4fb88a 18%,var(--card))}.plc>span.x{background:color-mix(in srgb,#f4a259 22%,var(--card))}
+.plx{display:flex;flex-wrap:wrap;gap:8px}.plx>span{font-family:Mitr,sans-serif;font-size:18px;padding:6px 12px;border-radius:10px;border:2px solid var(--ink);background:#fff;color:#222}
 </style>
 <section class="page" data-page="horo">
 <h2 style="font-size:clamp(24px,4vw,32px)">ดวงรายช่วง</h2>
@@ -383,6 +387,7 @@ h2.h{font-size:clamp(22px,3.6vw,28px);margin:6px 0 4px}
 <p class="sub">คำนวณจากทักษาตามวันเกิด (นับวันตามพระอาทิตย์ขึ้น) และสีประจำดาวแบบไทย</p>
 <div class="lk" id="lk"></div>
 <div class="card ph" style="--c:#e0b23c;margin-top:16px"><h3>ดูเบอร์มือถือ</h3><p>ใส่เบอร์ 10 หลัก ระบบจะอ่านคู่เลขจาก 7 หลักท้าย ผลรวมของเบอร์ และเทียบกับทักษาวันเกิดของคุณ</p><form id="phf" class="phf" autocomplete="off"><input id="phn" inputmode="tel" maxlength="13" placeholder="08x-xxx-xxxx" aria-label="เบอร์มือถือ"><button class="go" type="submit">ดูเบอร์</button></form><p class="small">คำนวณในเครื่องของคุณเท่านั้น ไม่บันทึกเบอร์ไว้ที่ไหน</p><div id="phr"></div></div>
+<div class="card ph" style="--c:#5b8def;margin-top:16px"><h3 style="color:#3f6fc9">ทำนายทะเบียนรถ</h3><p>ใส่ทะเบียนรถ เช่น 1กข 1234 ระบบจะคิดผลรวมตัวอักษรและตัวเลข อ่านคู่เลข แล้วเทียบกับดวงกำเนิดของคุณ</p><form id="plf" class="phf" autocomplete="off"><input id="pln" maxlength="12" placeholder="เช่น 1กข 1234" aria-label="ทะเบียนรถ"><button class="go" type="submit" style="background:#5b8def">ดูทะเบียน</button></form><p class="small">ไม่ต้องใส่ชื่อจังหวัด · คำนวณในเครื่องของคุณเท่านั้น</p><div id="plr"></div></div>
 <p class="small" style="margin-top:14px">สีและเลขมงคลเป็นความเชื่อเพื่อเสริมกำลังใจ ใช้ประกอบการแต่งตัวหรือเลือกสิ่งของได้ตามสบาย</p>
 </section>
 
@@ -1403,6 +1408,59 @@ function runPhone(){
  $('phring').style.setProperty('--p',total);animNum($('phpct'),total);TW(out);
 }
 $('phf').addEventListener('submit',e=>{e.preventDefault();if(S)runPhone()});
+// ---------- ทำนายทะเบียนรถ ----------
+const PLV={};[[1,'กดถทภ'],[2,'ขบปงช'],[3,'ตฑฒฆ'],[4,'คธรญษ'],[5,'ฉณฌนมหฮฎฬ'],[6,'จลวอ'],[7,'ซศส'],[8,'ยผฝพฟ'],[9,'ฏฐ']].forEach(([n,t])=>[...t].forEach(c=>PLV[c]=n));
+const PLG=[['g','คุ้มครอง เดินทางปลอดภัย',[15,49,51,55,59,94,95,99]],['g','เมตตา คนรักใคร่',[22,23,24,26,29,32,36,42,62,63,92]],['g','อำนาจ บารมี',[15,35,45,51,53,54,89,98,99]],['g','เงินไหลมา ค้าขายดี',[24,28,36,42,63,66,82]],['b','ระวังอุบัติเหตุ',[13,31,33,37,38,73,83]],['b','ระวังรอยขีดข่วน',[17,35,36,39,53,63,67,71,76,77,93]],['b','มีค่าซ่อมบ่อย',[1,2,3,6,10,13,20,30,31,33,60,67,76]],['b','ระบบไฟฟ้ามักมีปัญหา',[11,19,91]]];
+const PLR={1:'ความเป็นผู้นำ ชื่อเสียง และการได้รับความเคารพ',2:'โชคด้านการเงิน',3:'ความเจริญด้านการงานและการเงิน เหมาะใช้ค้าขาย',4:'โชคด้านการเจรจา',5:'ขับขี่ปลอดภัย มีสติ ตัดสินใจดี',6:'มีคนอุปถัมภ์ เป็นที่เอ็นดู',7:'โชคด้านการเดินทางและการเงิน',8:'ความมั่งคั่ง ธุรกิจรุ่งเรือง',9:'สิ่งศักดิ์สิทธิ์คุ้มครอง เดินทางปลอดภัย'};
+const plTags=n=>PLG.filter(g=>g[2].includes(n));
+const roleN=n=>{const r=ROLES.find(x=>S.tk[x[0]]===n);return r?r:null};
+function plParse(v){const t=(v||'').replace(/[\s\-]/g,'');const m=t.match(/^(\d?)([ก-ฮ]{1,3})(\d{1,4})$/);if(!m)return null;return {pre:m[1]?+m[1]:null,let:[...m[2]],num:[...m[3]].map(Number)}}
+function plScore(P,lagD,homeD){const tk=S.tk;let sc=50;const digs=[...(P.pre!=null?[P.pre]:[]),...P.num];
+ const lv=P.let.map(c=>({c,v:PLV[c]||0,r:roleN(LMAP[c])}));
+ const sum=lv.reduce((a,x)=>a+x.v,0)+digs.reduce((a,x)=>a+x,0),root=sum%9||9,tags=plTags(sum);
+ lv.forEach(x=>{if(x.r&&x.r[0]==='kalakini')sc-=12;else if(x.r&&['si','det','montri'].includes(x.r[0]))sc+=5});
+ digs.forEach(d=>{if(d===tk.kalakini)sc-=5;else if([tk.si,tk.det,tk.montri].includes(d))sc+=3});
+ const last=P.num[P.num.length-1];if(last===tk.kalakini)sc-=6;
+ const prs=[];for(let i=0;i<P.num.length-1;i++){const a=P.num[i],b=P.num[i+1],q=pairQ(a,b);sc+=q*3;const o=prs.find(x=>x.a===a&&x.b===b);if(o)o.c++;else prs.push({a,b,q,rs:relOf(a,b),c:1})}
+ tags.forEach(g=>sc+=g[0]==='g'?4:-5);
+ const rr=roleN(root);if(rr&&['si','det','montri'].includes(rr[0]))sc+=8;else if(rr&&rr[0]==='kalakini')sc-=10;
+ if(digs.includes(lagD))sc+=4;if(digs.includes(homeD)||lv.some(x=>x.v===homeD))sc+=4;
+ return {lv,digs,sum,root,tags,prs,last,rr,sc:Math.max(10,Math.min(98,Math.round(sc)))}}
+function plSuggest(lagD,homeD){const tk=S.tk,okR=['si','det','montri'];
+ const L=[...'กขคงจฉชซญดตถทธนบปผพฟภมยรลวศสหฬอฮ'].filter(c=>{const r=roleN(LMAP[c]);return r&&okR.includes(r[0])});
+ const D=[...new Set([tk.si,tk.det,tk.montri,lagD,homeD,9])].filter(x=>x>=1&&x<=9&&x!==tk.kalakini);const out=[],used=new Set();
+ for(const a of L)for(const b of L){if(out.length>=4)break;if(used.has(a))continue;for(const d1 of D)for(const d2 of D){if(out.length>=4||used.has(a))break;
+  if(d1===d2||pairQ(d1,d2)<1||pairQ(d2,d1)<1)continue;const pat=[[d1,d2,d2,d1],[d1,d2,d1,d2],[d1,d1,d2,d2],[d2,d1,d1,d2]][out.length%4],num=pat;if(out.some(o=>o.t.endsWith(num.join(''))))continue;const P={pre:1,let:[a,b],num},r=plScore(P,lagD,homeD);
+  if(r.tags.some(g=>g[0]==='b')||!r.tags.length||(r.rr&&r.rr[0]==='kalakini'))continue;
+  if(r.sc>=80){out.push({t:`1${a}${b} ${num.join('')}`,sum:r.sum,tag:r.tags[0][1]});used.add(a)}}}
+ return out}
+function runPlate(){const out=$('plr'),P=plParse($('pln').value);
+ if(!P){out.innerHTML='<p class="err">รูปแบบทะเบียนไม่ถูกต้อง ใส่ตัวเลขหน้า (ถ้ามี) ตัวอักษร 1–3 ตัว และตัวเลข 1–4 หลัก เช่น 1กข 1234 หรือ กข 99</p>';return}
+ const tk=S.tk,N=S.N,lagD=TD.indexOf(LORD[S.refS]),homeD=TD.indexOf(LORD[(S.refS+3)%12]);
+ const R=plScore(P,lagD,homeD),{lv,digs,sum,root,tags,prs,last,rr,sc}=R;
+ const mars=N.pl.find(q=>q.d==='๓'),ms=stdScore('๓',mars.L),mh=(sg(mars.L)-S.refS+12)%12,ven=N.pl.find(q=>q.d==='๖'),vh=(sg(ven.L)-S.refS+12)%12;
+ const kalL=lv.filter(x=>x.r&&x.r[0]==='kalakini'),goodL=lv.filter(x=>x.r&&['si','det','montri'].includes(x.r[0]));
+ const kalD=digs.filter(d=>d===tk.kalakini).length,gTags=tags.filter(g=>g[0]==='g'),bTags=tags.filter(g=>g[0]==='b');
+ const verdict=sc>=80?'ทะเบียนส่งเสริมดวงคุณมาก':sc>=65?'ทะเบียนดี ใช้ได้สบายใจ':sc>=50?'ทะเบียนกลาง ๆ มีทั้งจุดเด่นและจุดอ่อน':'ทะเบียนมีจุดที่ควรระวังตามความเชื่อ';
+ let ov=`${verdict} ผลรวมทั้งตัวอักษรและตัวเลขได้ ${sum}`+(gTags.length?` อยู่ในกลุ่ม${gTags.map(g=>g[1]).join(' และ')}`:'')+(bTags.length?`${gTags.length?' แต่ก็':' ซึ่ง'}อยู่ในกลุ่ม${bTags.map(g=>g[1]).join(' และ')}ด้วย`:'')+(tags.length?'':' ไม่อยู่ในกลุ่มผลรวมที่นิยมทั้งดีและร้าย')+` ลดรูปเหลือ ${root} หมายถึง${PLR[root]}`;
+ ov+=rr?` และเลข ${root} เป็นเลข${rr[1]}ในทักษาของคุณ${rr[0]==='kalakini'?' ตามความเชื่อถือว่าไม่ถูกโฉลก':['si','det','montri'].includes(rr[0])?' จึงยิ่งส่งเสริมเจ้าของ':''}`:'';
+ ov+=kalL.length?` ตัวอักษร ${kalL.map(x=>x.c).join(' ')} เป็นอักษรกาลกิณีของคุณ ซึ่งตามตำราไม่ควรมีในทะเบียน`:goodL.length?` ตัวอักษร ${goodL.map(x=>x.c).join(' ')} เป็นอักษร${[...new Set(goodL.map(x=>x.r[1]))].join(' ')}ของคุณ ช่วยเสริมดวงผู้ขับ`:' ตัวอักษรไม่มีอักษรกาลกิณีของคุณ';
+ ov+=digs.includes(homeD)||lv.some(x=>x.v===homeD)?` มีเลข ${homeD} ของดาว${DK[homeD][0]} ซึ่งเป็นเจ้าเรือนพันธุ (เรือนบ้านและยานพาหนะ) ในดวงคุณ ถือว่าเข้ากับรถดี`:` ยังไม่มีเลข ${homeD} ของดาว${DK[homeD][0]} เจ้าเรือนพันธุ (เรือนบ้านและยานพาหนะ) ในดวงคุณ`;
+ const marsT=ms>=1?`ดาวอังคาร (ความเร็ว ยานพาหนะ อุบัติเหตุ) ในดวงคุณมีกำลังดี ขับรถมั่นใจ แต่อย่าประมาทความเร็ว`:ms<=-1?`ดาวอังคาร (ความเร็ว ยานพาหนะ อุบัติเหตุ) ในดวงคุณอ่อนกำลัง ควรเลือกทะเบียนที่ไม่อยู่กลุ่มอุบัติเหตุ และพักให้พอก่อนขับทางไกล`:`ดาวอังคาร (ความเร็ว ยานพาหนะ อุบัติเหตุ) ในดวงคุณอยู่ภพ${HOUSES[mh]} กำลังปานกลาง`;
+ const venT=`ดาวศุกร์ ดาวแห่งยานพาหนะและความสบาย อยู่ภพ${HOUSES[vh]} ในดวงคุณ ${[0,3,9,10,4].includes(vh)?'รถจะเป็นของที่ให้ความสุขและเสริมภาพลักษณ์':'ควรเน้นรถที่ใช้งานคุ้มค่ามากกว่าความหรูหรา'}`;
+ const sg2=plSuggest(lagD,homeD),kl=LGRP.find(g=>g[0]===tk.kalakini),gl=LGRP.filter(g=>[tk.si,tk.det,tk.montri].includes(g[0]));
+ const col=x=>TCOL[x]?TCOL[x][0]:'';
+ out.innerHTML=`<div class="phs"><div class="ring" id="plring" style="background:conic-gradient(#8fb4f2,#5b8def calc(var(--p)*1%),var(--line) 0)"><div><b id="plpct">0</b><small>คะแนน</small></div></div><div><b style="font-family:Mitr,sans-serif;font-size:19px;font-weight:500">${verdict}</b><div class="plc" style="margin-top:6px">${P.pre!=null?`<span><b>${P.pre}</b>${P.pre}</span>`:''}${lv.map(x=>`<span class="${x.r&&x.r[0]==='kalakini'?'x':x.r&&['si','det','montri'].includes(x.r[0])?'g':''}"><b>${x.c}</b>${x.v} · ${x.r?x.r[1]:'-'}</span>`).join('')}${P.num.map(d=>`<span class="${d===tk.kalakini?'x':[tk.si,tk.det,tk.montri].includes(d)?'g':''}"><b>${d}</b>${d}</span>`).join('')}</div></div></div>
+<div class="blk big" style="--c:#5b8def"><b>คำทำนายภาพรวม (อิงดวงกำเนิด)</b><p>${ov}</p></div>
+<div class="blk${tags.length?' big':''}" style="--c:#5b8def"><b>ผลรวมทะเบียน ${sum}</b><p>${tags.length?tags.map(g=>`<span class="tag ${g[0]}">${g[1]}</span>`).join(' '):'ไม่อยู่ในกลุ่มผลรวมที่นิยม'} · ลดรูปเหลือ ${root}: ${PLR[root]}</p><p class="small" style="margin:4px 0 0">ค่าตัวอักษร ${lv.map(x=>`${x.c}=${x.v}`).join(' ')} รวมกับตัวเลข ${digs.join('+')}</p></div>
+${prs.length?`<div class="prs">${prs.map(x=>`<div class="pr" style="--c:${x.q>=2?'#4fb88a':x.q===1?'#7fd1ae':x.q===0?'#b8b8c8':'#f4a259'}"><b class="n">${x.a}${x.b}</b><div><p><b>${DK[x.a][0]} + ${DK[x.b][0]}</b>${x.c>1?` <span class="small">×${x.c}</span>`:''} <span class="tag ${x.q>=1?'g':x.q===0?'n':'b'}">${['ระวัง','ระวัง','กลาง','ดี','ดีมาก'][x.q+2]}</span> ${relTags(x.rs)}</p><p>${x.rs.length?`${DK[x.a][0]}กับ${DK[x.b][0]}เป็น${relText(x.rs)}`:x.a===x.b&&x.a>0?`เลขซ้ำ ทวีพลังของดาว${DK[x.a][0]}`:x.q>=1?`พลังด้าน${DK[x.a][1].split(' ')[0]}และ${DK[x.b][1].split(' ')[0]}`:'คู่เลขกลาง ๆ ผลขึ้นกับผู้ขับ'}</p></div></div>`).join('')}</div>`:''}
+<div class="blk"><b>ผู้ขับกับรถคันนี้</b><p>${marsT} ${venT}${last===tk.kalakini?` · เลขตัวท้ายเป็นเลขกาลกิณีของคุณ (${last}) ตามความเชื่อไม่ควรใช้`:''}</p></div>
+<div class="blk"><b>สีรถที่ถูกโฉลกกับคุณ</b><p>สีเสริมโชค ${col(tk.si)} · สีเสริมงาน ${col(tk.det)} · สีที่มีผู้ใหญ่หนุน ${col(tk.montri)} · ควรเลี่ยงสี${col(tk.kalakini)}</p></div>
+<div class="blk"><b>ถ้าจะเลือกทะเบียนใหม่</b><p>อักษรที่ส่งเสริมคุณ: ${gl.map(g=>[...g[1]].filter(c=>PLV[c]).join(' ')).join(' ')}<br>อักษรที่ควรเลี่ยง (กาลกิณี): ${kl?[...kl[1]].filter(c=>PLV[c]||c==='อ').join(' ')||'สระทั้งหมด':''}<br>เลขที่ควรมี: ${[...new Set([tk.si,tk.det,tk.montri,homeD])].join(' ')} · เลขที่ควรเลี่ยง: ${tk.kalakini}</p>${sg2.length?`<p class="small" style="margin:8px 0 4px">ตัวอย่างทะเบียนที่เข้ากับดวงคุณ</p><div class="plx">${sg2.map(x=>`<span title="ผลรวม ${x.sum} ${x.tag}">${x.t}</span>`).join('')}</div>`:''}</div>
+<p class="small">ค่าตัวอักษรใช้ตามตารางเลขศาสตร์ที่นิยม (ก ด ถ ท ภ = 1 เป็นต้น) สระและวรรณยุกต์ไม่นำมาคิด ส่วนอักษรกาลกิณีใช้ตามวรรคในทักษา คะแนนนี้เป็นความเชื่อเพื่อความสบายใจ ความปลอดภัยจริงขึ้นกับการขับขี่และการดูแลรถ</p>`;
+ $('plring').style.setProperty('--p',sc);animNum($('plpct'),sc);TW(out)}
+$('plf').addEventListener('submit',e=>{e.preventDefault();if(S)runPlate()});
+
 
 
 // ---------- คำถามชวนคิดแบบต่อยอด ----------
@@ -1665,6 +1723,14 @@ document.getElementById('hbody').addEventListener('click',e=>{const b=e.target.c
  else{const ds=[];for(let i=0;i<w;i++)ds.push(hDay(n+i,false));const av=ds.reduce((x,d)=>x+d.sc,0)/w,ev=hEvents(n,n+w-1);openDlg(`${tdate(...fromN(n))} – ${tdate(...fromN(n+w-1))}`,SCOL[sc5(av)],blk('คะแนนช่วงนี้',`${s1(av)}/100 · ${SLBL[sc5(av)]}`,1)+(ev.length?ev.map(e=>blk(`${tdate(...fromN(e.n))} ${pName(e.p)}ย้ายเข้าราศี${SIGNS[e.s]}`,`จรภพ${HOUSES[e.h]} · ${e.g?'ส่งเสริม':'ระวัง'}`)).join(''):blk('ดาวย้าย','ไม่มีดาวสำคัญย้ายราศีในช่วงนี้')))}});
 
 // ---------- ดวงคู่ ----------
+function loveMore(X,pn){const nm=esc(S.name),pp=esc(pn),tr=v=>v>=72?2:v>=52?1:0;
+ return `<h3>ความเข้ากันรายด้าน</h3><div class="card lvd" style="margin:8px 0">${X.dims.map(([id,t,v,src])=>`<div class="r"><b>${t}</b><div class="sbar"><span style="width:${v}%;background:${v>=72?'#4fb88a':v>=52?'#f2b84b':'#f4a259'}"></span></div><span>${v}</span></div><p>${X.DT[id][tr(v)]} <span class="small">· ดูจาก${src}</span></p>`).join('')}</div>
+<div class="lvg"><div class="card"><h3 style="color:var(--good)">จุดแข็งของคู่นี้</h3>${X.strong.map(d=>`<p style="margin:4px 0"><b>${d[1]}</b> ${d[2]}/100</p>`).join('')}<p class="small" style="margin:6px 0 0">ใช้จุดนี้เป็นฐานเวลามีปัญหา เช่น ${X.strong[0][0]==='talk'?'นั่งคุยกันตรง ๆ':X.strong[0][0]==='emo'?'ปลอบใจกันก่อนหาทางแก้':X.strong[0][0]==='pull'?'ทำกิจกรรมที่ชอบด้วยกัน':'วางแผนร่วมกัน'}</p></div>
+<div class="card"><h3 style="color:var(--bad)">เรื่องที่ต้องดูแล</h3>${X.weak.map(d=>`<p style="margin:4px 0"><b>${d[1]}</b> ${d[2]}/100<br><span class="small">${X.DTIP[d[0]]}</span></p>`).join('')}</div></div>
+<div class="lvg"><div class="card"><h3>สไตล์ความรักของแต่ละคน</h3><p style="margin:4px 0"><b>${nm}</b> จันทร์ธาตุ${EL[X.mE1]} ${X.ESTY[X.mE1]}</p><p style="margin:4px 0"><b>${pp}</b> จันทร์ธาตุ${EL[X.mE2]} ${X.ESTY[X.mE2]}</p><p class="small" style="margin:6px 0 0">${X.mE1===X.mE2?'ธาตุเดียวกัน เข้าใจวิธีแสดงความรักของกันง่าย':'ธาตุต่างกัน ลองแสดงความรักแบบที่อีกฝ่ายต้องการ ไม่ใช่แบบที่ตัวเองชอบ'}</p></div>
+<div class="card"><h3>บทบาทในความสัมพันธ์</h3><p style="margin:4px 0">${Math.abs(X.lead)<1?'ทั้งคู่มีพลังนำพอ ๆ กัน ตัดสินใจร่วมกันได้ แต่ต้องตกลงว่าใครดูแลเรื่องไหน':X.lead>0?`${nm} มีอาทิตย์และอังคารแข็งกว่า มักเป็นฝ่ายนำและตัดสินใจ ส่วน${pp}เป็นฝ่ายประคองและเติมเต็ม`:`${pp} มีอาทิตย์และอังคารแข็งกว่า มักเป็นฝ่ายนำ ส่วน${nm}เป็นฝ่ายประคองและเติมเต็ม`}</p><p class="small" style="margin:6px 0 0">ฝ่ายนำควรถามความเห็นอีกฝ่ายก่อนตัดสินใจเรื่องใหญ่</p></div></div>
+<div class="card" style="margin-bottom:12px"><h3>วันและสีสำหรับคู่นี้</h3><p style="margin:4px 0"><b>วันดีสำหรับนัดเดตหรือคุยเรื่องสำคัญ</b> ${X.goodDays.length?X.goodDays.map(w=>'วัน'+TDAY[w]).join(' '):'ไม่มีวันที่ดีพร้อมกันทั้งคู่ เลือกวันที่ไม่ใช่วันกาลกิณีของใครก็พอ'}</p><p style="margin:4px 0"><b>สีที่ถูกโฉลกทั้งคู่</b> ${X.cols.length?X.cols.map(w=>TCOL[w][0]).join(' '):'ไม่มีสีที่ตรงกัน ให้ต่างคนใส่สีมงคลของตัวเอง'}</p><p class="small" style="margin:6px 0 0">เลือกจากวันที่เป็นศรีหรือมนตรีของคนใดคนหนึ่ง และไม่เป็นกาลกิณีของใครเลย</p></div>`}
+
 const EL=['ไฟ','ดิน','ลม','น้ำ'];
 function runLove(){
  $('perr').textContent='';if(!S)return;
@@ -1687,12 +1753,36 @@ function runLove(){
  const brs=relOf(S.tk.boriwan,Q.H.taksa.boriwan);
  if(brs.length){const bad=brs.includes('satru');sc+=bad?(brs.length>1?-3:-8):8;(bad?neg:pos).push(`ดาวประจำวันเกิดของคุณ (${TPN[S.tk.boriwan]}) กับของ${esc(pn)} (${TPN[Q.H.taksa.boriwan]}) เป็น${relText(brs)}`)}else if(S.tk.boriwan===Q.H.taksa.boriwan){sc+=5;pos.push('เกิดวันเดียวกัน จังหวะชีวิตคล้ายกัน')}
  if(role){if(['si','montri','det'].includes(role[0])){sc+=10;pos.push(`วันเกิดของ${esc(pn)}เป็น${role[1]}ในทักษาของคุณ เป็นคนที่ส่งเสริมกัน`)}else if(role[0]==='kalakini'){sc-=10;neg.push(`วันเกิดของ${esc(pn)}เป็นกาลกิณีในทักษาของคุณ ต้องระวังเรื่องกระทบกระทั่ง`)}}
+ const RSV={0:75,1:55,2:78,3:42,4:90,5:38,6:62,7:38,8:90,9:42,10:78,11:55},sr=(x,y)=>RSV[((sg(y)-sg(x))%12+12)%12];
+ const A=i=>S.N.pl[i].L,B=i=>Q.pl[i].L,r1=S.refS,r2=a2,hb=(L,ref)=>(sg(L)-ref+12)%12;
+ const dims=[];
+ dims.push(['emo','อารมณ์และความรู้สึก',sr(A(1),B(1)),'จันทร์ของทั้งคู่']);
+ dims.push(['talk','การสื่อสาร',Math.round(sr(A(3),B(3))*.6+sr(A(3),B(1))*.2+sr(B(3),A(1))*.2),'พุธของทั้งคู่']);
+ dims.push(['pull','แรงดึงดูด',Math.round((sr(A(5),B(2))+sr(B(5),A(2)))/2*.7+sr(A(5),B(5))*.3),'ศุกร์กับอังคารของทั้งคู่']);
+ dims.push(['goal','ค่านิยมและเป้าหมาย',sr(A(0),B(0)),'อาทิตย์ของทั้งคู่']);
+ {let v=55;if([0,4,8].includes(hb(A(4),r2)))v+=12;if([0,4,8].includes(hb(B(4),r1)))v+=12;if(hb(A(6),sg(B(1)))===0)v-=10;if(hb(B(6),sg(A(1)))===0)v-=10;if([0,6].includes(hb(A(6),r2)))v-=6;if([0,6].includes(hb(B(6),r1)))v-=6;dims.push(['long','ความมั่นคงระยะยาว',Math.max(25,Math.min(95,v)),'พฤหัสกับเสาร์ของทั้งคู่'])}
+ {let v=52;for(const [L,ref] of [[A(4),r2],[A(5),r2],[B(4),r1],[B(5),r1]])if([1,10].includes(hb(L,ref)))v+=11;if([1,10].includes(hb(A(8),r2))||[1,10].includes(hb(B(8),r1)))v-=6;dims.push(['money','การเงินร่วมกัน',Math.max(25,Math.min(95,v)),'ดาวดีที่ตกเรือนเงินของอีกฝ่าย'])}
+ const DT={emo:[`อารมณ์คนละจังหวะ คนหนึ่งต้องการพื้นที่ อีกคนต้องการความใกล้ชิด ถามกันตรง ๆ ว่าตอนเครียดอยากให้อีกฝ่ายทำอะไร`,`อารมณ์เข้ากันได้ในระดับดี มีบางเรื่องที่รู้สึกไม่ตรงกัน แต่คุยแล้วเข้าใจ`,`อยู่ด้วยกันแล้วสบายใจ รับรู้ความรู้สึกของกันได้โดยไม่ต้องพูดเยอะ`],
+  talk:[`พูดเรื่องเดียวกันแต่เข้าใจคนละแบบ ก่อนสรุปให้ทวนสิ่งที่ได้ยิน และเลี่ยงคุยเรื่องสำคัญทางแชต`,`คุยกันรู้เรื่องเป็นส่วนใหญ่ จะยิ่งดีถ้าตกลงวิธีคุยเวลาเห็นต่าง`,`คุยกันถูกคอ ความคิดไปทางเดียวกัน วางแผนด้วยกันได้ราบรื่น`],
+  pull:[`แรงดึงดูดไม่ได้หวือหวา ความรักแบบนี้โตจากความผูกพันมากกว่าความตื่นเต้น ลองสร้างกิจกรรมใหม่ ๆ ร่วมกัน`,`มีเสน่ห์ต่อกันพอดี ๆ ความใส่ใจเล็ก ๆ น้อย ๆ ช่วยรักษาความหวานได้นาน`,`ดึงดูดกันชัดเจน มีเคมีตรงกัน แต่อย่าให้ความหลงใหลบังเรื่องที่ต้องคุยจริงจัง`],
+  goal:[`เป้าหมายชีวิตต่างกัน อาจขัดกันเรื่องลำดับความสำคัญ ลองเขียนเป้าหมาย 3 ปีของแต่ละคนแล้วหาจุดร่วม`,`เป้าหมายใกล้เคียงกัน ต่างกันบ้างในรายละเอียด ช่วยเติมมุมมองให้กันได้`,`มองชีวิตไปทางเดียวกัน ร่วมสร้างอนาคตได้ง่าย`],
+  long:[`ความสัมพันธ์มีบททดสอบระยะยาว ต้องอาศัยความอดทนและการแบ่งภาระให้ชัด`,`มีแนวโน้มไปได้ยาวถ้าทั้งคู่ลงแรงเท่ากัน`,`มีดาวหนุนเรื่องความผูกพัน คบกันนานแล้วยิ่งมั่นคง`],
+  money:[`มุมมองเรื่องเงินต่างกัน ควรแยกเงินส่วนตัวกับเงินกองกลางให้ชัดตั้งแต่ต้น`,`การเงินร่วมกันไปได้ ตั้งเป้าออมร่วมกันจะช่วยให้มั่นคงขึ้น`,`อยู่ด้วยกันแล้วเรื่องเงินดีขึ้น ช่วยกันสร้างฐานะได้`]};
+ const DTIP={emo:'ตั้งคำถามประจำวันง่าย ๆ ว่า "วันนี้เป็นยังไงบ้าง" แล้วฟังให้จบก่อนแนะนำ',talk:'ใช้หลัก "ฉันรู้สึก… เมื่อ… และอยากให้…" แทนการตำหนิ',pull:'นัดเดตแบบไม่มีโทรศัพท์เดือนละครั้ง และชมกันให้บ่อยขึ้น',goal:'คุยเรื่องแผนชีวิตทุกต้นปี ทั้งงาน ที่อยู่ และครอบครัว',long:'ตกลงกันให้ชัดว่าใครรับผิดชอบอะไร และทบทวนทุก 3 เดือน',money:'ตกลงสัดส่วนค่าใช้จ่ายและเงินออมร่วม แล้วคุยเรื่องเงินแบบเปิดเผย'};
+ const dAvg=dims.reduce((x,d)=>x+d[2],0)/dims.length;sc=Math.round(sc*.55+dAvg*.45);
+ const srt=[...dims].sort((x,y)=>y[2]-x[2]),strong=srt.slice(0,2),weak=srt.slice(-2).reverse();
+ const tk2=Q.H.taksa,okR=['si','det','montri','boriwan'],goodDays=[1,2,3,4,5,6,7].filter(w=>{const r1x=ROLES.find(r=>S.tk[r[0]]===w),r2x=ROLES.find(r=>tk2[r[0]]===w);return r1x&&r2x&&r1x[0]!=='kalakini'&&r2x[0]!=='kalakini'&&(['si','montri'].includes(r1x[0])||['si','montri'].includes(r2x[0]))});
+ const cols=[1,2,3,4,5,6,7].filter(w=>w!==S.tk.kalakini&&w!==tk2.kalakini&&[S.tk.si,S.tk.det,tk2.si,tk2.det].includes(w)).slice(0,3);
+ const mE1=sg(A(1))%4,mE2=sg(B(1))%4,ESTY=['ตรงไปตรงมา ชอบให้พูดสั้น ชัด และลงมือทันที','ชอบเหตุผลที่จับต้องได้และการกระทำมากกว่าคำพูด','ชอบคุยแลกเปลี่ยนความคิด ต้องการพื้นที่และอิสระ','ใช้ความรู้สึกนำ ต้องการความอ่อนโยนและการรับฟัง'];
+ const lead=(stdScore('๑',A(0))+stdScore('๓',A(2)))-(stdScore('๑',B(0))+stdScore('๓',B(2)));
+ const LOVEX={dims,DT,DTIP,strong,weak,goodDays,cols,mE1,mE2,ESTY,lead};
  sc=Math.max(15,Math.min(98,sc));
  const msg=sc>=80?'คู่ที่เกื้อหนุนกันมาก':sc>=65?'เข้ากันได้ดี':sc>=50?'เข้ากันได้ ถ้าปรับตัวเข้าหากัน':'ต่างกันพอสมควร ต้องใช้ความเข้าใจ';
  $('lv').innerHTML=`<div class="heart"><div class="ring" id="lring"><div><b id="lpct">0</b><small>เข้ากัน</small></div></div><div><h2 style="font-size:24px">${esc(S.name)} กับ ${esc(pn)}</h2><p style="margin:2px 0 0;color:var(--mut)">${msg}</p></div></div>
 <div class="chips"><span class="chip">${esc(S.name)} <b>${SIGNS[a1]}</b> · จันทร์ <b>${SIGNS[m1]}</b></span><span class="chip">${esc(pn)} <b>${SIGNS[a2]}</b> · จันทร์ <b>${SIGNS[m2]}</b></span></div>
 <h3 style="color:var(--good)">จุดที่เกื้อกูลกัน</h3><ul>${pos.map(x=>`<li>${x}</li>`).join('')||'<li>ต้องสร้างจุดร่วมด้วยกิจกรรมที่ทำด้วยกัน</li>'}</ul>
 <h3 style="color:var(--bad)">จุดที่ต้องปรับตัว</h3><ul>${neg.map(x=>`<li>${x}</li>`).join('')||'<li>ไม่มีจุดขัดแย้งเด่น แต่อย่ามองข้ามการสื่อสาร</li>'}</ul>
+${loveMore(LOVEX,pn)}
 <p class="tip" style="--c:#ec6f9b"><b>มุมมองเชิงจิตวิทยา</b> ความเข้ากันได้จริงขึ้นอยู่กับการสื่อสาร การเคารพความต่าง และการแก้ปัญหาร่วมกัน ลองนัดคุยกันสัปดาห์ละครั้งว่าอะไรทำให้อีกฝ่ายรู้สึกถูกรักและถูกเข้าใจ</p>
 ${unk?'<p class="small">ไม่ทราบเวลาเกิดของอีกฝ่าย จึงใช้ราศีจันทร์แทนลัคนา</p>':''}`;
  TW($('lv'));$('lring').style.setProperty('--p',sc);animNum($('lpct'),sc);
