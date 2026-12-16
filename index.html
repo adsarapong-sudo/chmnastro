@@ -19,7 +19,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fffaf7,#16131a);--card:light-dark(#ffffff,#211d26);--soft:light-dark(#f7f1fb,#2b2631);--ink:light-dark(#2a1f2d,#f5eef6);--mut:light-dark(#7a6a7c,#b9aabb);--line:light-dark(#efe5ef,#3a3241);--acc:light-dark(#c2366b,#ff9fc0);--acc2:light-dark(#3a6fd8,#a8c6ff);--good:light-dark(#1d8a62,#7fe0b5);--bad:light-dark(#c0601a,#ffc08a);--hot:linear-gradient(120deg,#ffd3e2,#ffe4c4 50%,#cfeaff);--dk:#2a1f2d}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(130px + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 h1,h2,h3{line-height:1.2;margin:0;font-family:Mitr,"IBM Plex Sans Thai",sans-serif;font-weight:600}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
 .scroll{overflow-x:auto}
@@ -53,9 +53,9 @@ header p{margin:4px 0 0;opacity:.95;max-width:56ch}
 .shimg{width:100%;max-width:300px;display:block;margin:0 auto 10px;border-radius:16px;box-shadow:0 6px 24px rgb(0 0 0/.18)}.shrow{display:grid;gap:8px}
 .draft{display:inline-block;background:#fff;font-weight:700;font-size:12px;border-radius:99px;padding:1px 10px;margin-bottom:6px}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
-nav.tabs div{display:flex;overflow-x:auto;max-width:1180px;margin:0 auto;padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:4px;scrollbar-width:none}
-nav.tabs a{flex:none;display:grid;justify-items:center;gap:1px;text-decoration:none;color:var(--mut);font-size:12.5px;padding:6px 10px;border-radius:12px;min-width:64px}
-nav.tabs a span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:Mitr,sans-serif;font-size:15px;color:var(--pt);background:var(--pf)}
+nav.tabs div{display:flex;overflow-x:auto;max-width:1180px;margin:0 auto;padding:10px 8px calc(16px + env(safe-area-inset-bottom));gap:4px;scrollbar-width:none}
+nav.tabs a{flex:none;display:grid;justify-items:center;gap:1px;text-decoration:none;color:var(--mut);font-size:13px;padding:8px 10px;border-radius:14px;min-width:68px;gap:4px}
+nav.tabs a span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-family:Mitr,sans-serif;font-size:15px;color:var(--pt);background:var(--pf)}
 nav.tabs a.on{color:var(--ink);background:var(--soft);font-weight:600}
 @media(min-width:900px){nav.tabs{position:sticky;top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line)}body{padding-bottom:0}}
 </style>
@@ -137,6 +137,7 @@ details.more[open]{display:grid;gap:10px}
 <div class="home">
 <form class="card" id="f" autocomplete="off">
 <h2>ข้อมูลเกิด</h2>
+<div class="prof"><label>ดวงที่บันทึกไว้<select id="profs"><option value="">— เลือกดวงที่บันทึกไว้ —</option></select></label><div class="row3"><button type="button" class="ghost" id="psave">บันทึกดวงนี้</button><button type="button" class="ghost" id="pdel">ลบดวงที่เลือก</button></div></div>
 <label>ชื่อหรือชื่อเล่น<input id="name" value="ตัวอย่าง"></label>
 <div class="row">
 <label>วันที่<select id="d"></select></label>
@@ -156,6 +157,7 @@ details.more[open]{display:grid;gap:10px}
 <button class="go" type="submit">ดูดวง</button>
 <p class="err" id="err" role="alert"></p>
 <p class="hint" id="sample">เปิดมาเป็นข้อมูลตัวอย่าง แก้แล้วกดดูดวงได้เลย</p>
+<p class="small privacy">🔒 ข้อมูลวันเวลาเกิดคำนวณและเก็บอยู่ในเครื่องของคุณเท่านั้น ไม่ได้ส่งไปเซิร์ฟเวอร์ ดวงที่บันทึกไว้ก็อยู่ในเบราว์เซอร์นี้</p>
 </form>
 <div style="display:grid;gap:16px">
 <section class="card ov" id="ov" aria-live="polite"></section>
@@ -266,7 +268,7 @@ h2.h{font-size:clamp(22px,3.6vw,28px);margin:6px 0 4px}
 @media(max-width:560px){.drg{grid-template-columns:minmax(0,1fr)}.drfig{justify-self:center}}
 .drfig{display:grid;gap:8px;justify-items:center;align-self:start;background:var(--soft);border-radius:18px;padding:12px}
 .drfig svg{width:140px;height:294px}
-.drs{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}.drs div{background:var(--card);border-radius:12px;padding:6px 8px;display:grid;text-align:center}.drs span{font-size:12px;color:var(--mut)}.drs b{font-family:Mitr,sans-serif;font-size:24px;font-weight:500;color:var(--acc)}
+.drs{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:6px;width:100%}.drs div{background:var(--card);border-radius:12px;padding:6px 8px;display:grid;text-align:center}.drs span{font-size:12px;color:var(--mut)}.drs b{font-family:Mitr,sans-serif;font-size:24px;font-weight:500;color:var(--acc)}
 .drlist{display:grid;gap:8px}
 .drr{display:grid;grid-template-columns:6.5em minmax(0,1fr) minmax(0,1.2fr);gap:6px;align-items:center}
 @media(max-width:420px){.drr{grid-template-columns:5.2em minmax(0,1fr)}.drr .drc,.drr>.small{grid-column:2}}
@@ -284,6 +286,13 @@ h2.h{font-size:clamp(22px,3.6vw,28px);margin:6px 0 4px}
 .dchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.dchips .chip{width:auto;flex:0 0 auto;display:inline-flex;align-items:center;border:1.5px solid color-mix(in srgb,var(--c) 60%,transparent);background:color-mix(in srgb,var(--c) 14%,var(--card));border-radius:999px;padding:5px 11px;font:inherit;font-size:14px;color:var(--ink);min-height:36px}.dchips .chip.on{background:color-mix(in srgb,var(--c) 42%,var(--card));border-color:var(--c);font-weight:600}
 .aopt{display:flex;gap:8px;align-items:center;width:100%}.aopt select{flex:1;min-height:40px}
 .drd{border:1px solid var(--line);border-radius:14px;padding:0 10px;margin:6px 0;background:var(--card)}.drd>summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:46px;cursor:pointer}.drd>summary::-webkit-details-marker{display:none}.drd>summary .small{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.drd>summary::after{content:'▾';opacity:.6;transition:transform .2s}.drd[open]>summary::after{transform:rotate(180deg)}.drd[open]{padding-bottom:8px}.sws{width:18px;height:18px;border-radius:6px;border:1px solid rgb(0 0 0/.2);flex:none}.drtools{display:flex;gap:8px;justify-content:flex-end}.drtools .ghost{min-height:36px;padding:4px 12px;font-size:14px}
+.gl{color:var(--mut,#7a6a7c);font-size:.86em;font-weight:400}
+.stdg{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}.stdh{display:flex;justify-content:space-between;align-items:center;gap:8px}.stdh b{font-size:18px;color:var(--ink);font-weight:700}.mtr{display:inline-flex;gap:3px}.mtr i{width:12px;height:12px;border-radius:4px;background:var(--line)}.mtr i.on{background:#8f7ad8}.lt{width:100%;border-collapse:collapse}.lt th,.lt td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}.gls{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}.gls dt{font-weight:700}.gls dd{margin:0;color:var(--mut)}
+.pcq{margin:10px 0}.pcq b{display:block;margin-bottom:6px;font-size:15px}.pcsw{display:flex;flex-wrap:wrap;gap:6px}.pcsw span{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);position:relative}.pcsw i{position:absolute;left:0;right:0;bottom:-16px;font-size:10px;font-style:normal;text-align:center;white-space:nowrap;overflow:hidden;color:var(--mut)}.pcsw{row-gap:20px;padding-bottom:14px}.pal button.pcok::after{content:'';position:absolute;top:4px;right:4px;width:9px;height:9px;border-radius:50%;background:#2fbf71;border:1.5px solid #fff}.pal button{position:relative}
+.stdc{white-space:normal;min-width:120px;font-size:13px;color:var(--ink)}.stdbox{margin:12px 0;padding:12px;border-radius:14px;background:var(--soft)}.stdchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.sch{border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:12px;padding:5px 10px;font-size:14px;background:var(--card)}.sch.g{box-shadow:inset 0 0 0 1px #2fbf7155}.sch.b{opacity:.85;border-style:dashed}
+.gstd{display:block;margin:2px 12px 10px;padding:3px 8px;border-radius:8px;background:var(--soft);font-size:12px;font-weight:600;color:var(--ink);line-height:1.35}button.sch{font:inherit;font-size:14px;color:var(--ink);cursor:pointer;text-align:left}
+.prof{display:grid;gap:8px;margin-bottom:6px;padding-bottom:10px;border-bottom:1px dashed var(--line)}.privacy{margin-top:8px}
+.tdc{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.tdc>span{display:inline-flex;align-items:center;gap:6px;background:rgb(255 255 255/.25);border-radius:99px;padding:4px 10px;font-size:14px}.tdc>span>i{display:block;align-self:center;flex:none;width:16px;height:16px;border-radius:6px;border:1px solid rgb(0 0 0/.15)}.tdc i.x{background-image:linear-gradient(135deg,transparent 45%,#d7263d 45% 55%,transparent 55%)!important}.gdl{display:grid;gap:8px;margin-top:10px}.nml{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.nmc{display:grid;justify-items:center;min-width:46px;padding:6px;border-radius:12px;border:1px solid var(--line);background:var(--card)}.nmc b{font-size:22px}.nmc small{font-size:11px;color:var(--mut)}.nmc.good{border-color:#2fbf71;background:color-mix(in srgb,#2fbf71 12%,var(--card))}.nmc.bad{border-color:#d7263d;background:color-mix(in srgb,#d7263d 12%,var(--card))}
 .palbox{width:100%;background:var(--card);border-radius:14px;padding:8px 10px;border:1px solid var(--line)}.palh{display:flex;justify-content:space-between;align-items:center}.palh .x{width:36px;min-height:36px;font-size:20px;padding:0}
 .pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;padding:8px;background:var(--soft);border-radius:14px}
 .pal button{min-height:52px;border-radius:12px;border:2px solid transparent;cursor:pointer;display:flex;align-items:flex-end;padding:0;overflow:hidden;position:relative}
@@ -403,6 +412,7 @@ h2.h{font-size:clamp(22px,3.6vw,28px);margin:6px 0 4px}
 <div class="love">
 <form class="card" id="pf" autocomplete="off">
 <h2>ข้อมูลเกิดของอีกฝ่าย</h2>
+<label>เลือกจากดวงที่บันทึกไว้<select id="pprofs"><option value="">— หรือกรอกเองด้านล่าง —</option></select></label>
 <label>ชื่อหรือชื่อเล่น<input id="pname" value="คนพิเศษ"></label>
 <div class="row">
 <label>วันที่<select id="pd"></select></label>
@@ -460,6 +470,7 @@ th{font-size:13px;color:var(--mut);font-weight:600}
 <div class="gal" id="gal"></div>
 <h2 style="font-size:clamp(24px,4vw,32px)">ผังดวงและสมผุส</h2>
 <p class="sub">ผังดวงกำเนิดพร้อมดาวจร และตารางสมผุสดาว</p>
+<div class="stdbox" id="stdchart"></div>
 <div class="det">
 <div><div class="rchart" id="chart"></div><div class="legend" id="legend"></div><div id="conj" class="conj"></div></div>
 <div class="card">
@@ -467,9 +478,15 @@ th{font-size:13px;color:var(--mut);font-weight:600}
 <h3 style="margin-top:18px">ดวงจร</h3><div class="scroll"><table id="tt"></table></div>
 </div>
 </div>
+<p class="note">ไม่คุ้นศัพท์? ดูคำอธิบายแบบง่ายที่แถบ <a href="#learn">เข้าใจศัพท์</a></p>
 <p class="note">คำนวณตามปฏิทินโหราศาสตร์ไทยสุริยยาตร์ ลัคนาอันโตนาทีสามัญนับจากสมผุสอาทิตย์อุทัย ใช้เวลาอาทิตย์ขึ้นจริงที่พิกัดกึ่งกลางอำเภอที่เกิด ดวงจรและวันดาวย้ายคำนวณที่กรุงเทพมหานคร (พ) คือดาวพักร์ ChmnAstro · ชุดคำนวณใช้ไลบรารีโอเพนซอร์ส thai-astrology (MIT) ข้อมูลเขตอำเภอจาก OCHA/HDX คำทำนายสร้างจากหลักโหราศาสตร์ไทยพื้นฐาน เป็นแนวทางทั่วไป ไม่ใช่คำพยากรณ์เฉพาะบุคคลโดยโหราจารย์</p>
 </section>
 
+<section class="page" data-page="learn">
+<h2 style="font-size:clamp(24px,4vw,32px)">เข้าใจศัพท์โหราศาสตร์</h2>
+<p class="sub">อธิบายแบบภาษาคนทั่วไป พร้อมดูว่าดาวในดวงของคุณอยู่ตำแหน่งไหน</p>
+<div id="learnc"></div>
+</section>
 </main>
 <style>
 dialog{border:0;border-radius:22px;padding:0;width:min(560px,94vw);max-height:86vh;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgb(40 20 50/.25)}
@@ -597,8 +614,8 @@ const KEY='thai-horo-v3',FIELDS=['name','d','m','y','bt','prov'];
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){FIELDS.forEach(k=>{if(s[k]!=null)$(k).value=s[k]});fillAmp(s.amp);$('unk').checked=!!s.unk;$('bt').disabled=!!s.unk;$('sample').hidden=true}}catch(e){}
 
 // nav
-const PAGES=[['home','ภาพรวม','ด','#ec6f9b'],['areas','รายด้าน','๗','#f08a5d'],['time','ช่วงดาวย้าย','จ','#5b8def'],['sci','วิทย์และใจ','ว','#3fbf95'],['luck','มงคล','ม','#e0b23c'],['dress','แต่งตัว','ต','#b8653d'],['self','รู้จักตัวเอง','ต','#9b7be8'],['love','ดวงคู่','ค','#f27fa5'],['chart','ผังดวง','ผ','#4fb8b0']];
-const NAVI={dress:'<path d="M8 3l4 2 4-2 5 4-3 4-2-1v11H8V10l-2 1-3-4z"/>',home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',areas:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',time:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M7 14h3M7 17h6"/>',sci:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="M17 3l.7 1.6L19.3 5l-1.6.7L17 7.3l-.7-1.6L14.7 5l1.6-.4z"/>',luck:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',self:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/>',love:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',chart:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>'};
+const PAGES=[['home','ภาพรวม','ด','#ec6f9b'],['learn','เข้าใจศัพท์','ศ','#8f7ad8'],['areas','รายด้าน','๗','#f08a5d'],['time','ช่วงดาวย้าย','จ','#5b8def'],['sci','วิทย์และใจ','ว','#3fbf95'],['luck','มงคล','ม','#e0b23c'],['dress','แต่งตัว','ต','#b8653d'],['self','รู้จักตัวเอง','ต','#9b7be8'],['love','ดวงคู่','ค','#f27fa5'],['chart','ผังดวง','ผ','#4fb8b0']];
+const NAVI={learn:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7h8M8 11h6"/>',dress:'<path d="M8 3l4 2 4-2 5 4-3 4-2-1v11H8V10l-2 1-3-4z"/>',home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',areas:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',time:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M7 14h3M7 17h6"/>',sci:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="M17 3l.7 1.6L19.3 5l-1.6.7L17 7.3l-.7-1.6L14.7 5l1.6-.4z"/>',luck:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',self:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/>',love:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',chart:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>'};
 $('nav').innerHTML=PAGES.map(p=>`<a href="#${p[0]}" data-p="${p[0]}" style="--c:${p[3]}"><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NAVI[p[0]]}</svg></span>${p[1]}</a>`).join('');
 function route(){const h=(location.hash||'#home').slice(1);const pg=PAGES.some(p=>p[0]===h)?h:'home';
  document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.dataset.page===pg));
@@ -633,25 +650,35 @@ const dm=L=>{const x=L%30;let d=Math.floor(x),m=Math.round((x-d)*60);if(m===60){
 const nav=L=>SIGNS[Math.floor(L*9/30)%12];
 const nak=L=>NAK[Math.floor(L/(360/27))];
 const dig=(d,s)=>UCH[d]===s?'u':KSET[d]&&KSET[d].includes(s)?'k':UCH[d]!=null&&(UCH[d]+6)%12===s?'n':KSET[d]&&KSET[d].includes((s+6)%12)?'p':'';
-const DIGT={u:' ซึ่งเป็นตำแหน่งอุจจ์ ดาวมีกำลังสูง',k:' ซึ่งเป็นตำแหน่งเกษตร ดาวมีกำลังดี',n:' ซึ่งเป็นตำแหน่งนิจ ดาวอ่อนกำลัง',p:' ซึ่งเป็นตำแหน่งประ ดาวอ่อนกำลัง','':''};
+const DIGT={u:' ซึ่งเป็นราศีที่ดาวแรงที่สุด (อุจจ์)',k:' ซึ่งเป็นราศีบ้านของดาวเอง (เกษตร) ดาวจึงมีกำลังดี',n:' ซึ่งเป็นราศีที่ดาวอ่อนแรงที่สุด (นิจ)',p:' ซึ่งเป็นราศีตรงข้ามบ้านของดาว (ประ) ดาวจึงอ่อนกำลัง','':''};
 const DIGS={u:2,k:2,n:-2,p:-2,'':0};
+const MCHK={'๑':3,'๒':0,'๓':5,'๔':4,'๕':7,'๖':8,'๗':1,'๘':9},RAJA={'๑':2,'๒':5,'๓':1,'๔':4,'๕':0,'๖':3,'๗':7,'๘':6},MAHAU={'๑':10,'๒':3,'๓':28,'๔':15,'๕':5,'๖':27,'๗':20};
+const MULA={'๑':4,'๒':1,'๓':0,'๔':5,'๕':8,'๖':6,'๗':10};
+const LAGK=s=>[0,1,4].includes(s)?'p':[3,9,11].includes(s)?'a':s===7?'k':'n';
+const UDOM={p:[['๑','๒','๓','๖'],[5,9]],n:[['๔','๕','๖','๗'],[0,2,3,6,10]],a:[['๓','๕','๗','๘'],[3,4,8]],k:[['๓','๘'],[2,6,8,11]]},KHAT={p:'๕',n:'๗',a:'๓',k:'๘'};
+let CURREF=0;
+const STDW={'มูลเกษตร':1,'อุดมเกณฑ์':1.5,'เรือนเกณฑ์':.5,'ฆาต':-1,'มหาอุจจ์':2.5,'อุจจ์':2,'เกษตร':2,'อุจจาวิลาส':1,'มหาจักร':1,'ราชาโชค':1,'อุจจาภิมุข':.5,'จุลจักร':.3,'เทวีโชค':-.3,'นิจ':-2,'ประ':-2};
+const STDSH={'มูลเกษตร':'ราศีที่ดาวทำงานได้ดีที่สุดในบ้านตัวเอง','อุดมเกณฑ์':'เรื่องที่ดาวดูแลจะมีมาก อุดมสมบูรณ์','เรือนเกณฑ์':'ดาวอยู่เรือนหลัก 1 4 7 10 ส่งผลชัด','ฆาต':'ดาวที่ให้โทษเฉพาะลัคนานี้ ต้องระวัง','มหาอุจจ์':'จุดที่ดาวแรงที่สุด','อุจจ์':'ราศีที่ดาวแรงที่สุด','เกษตร':'บ้านของดาวเอง','อุจจาวิลาส':'ดาวกำลังไต่ขึ้นสู่ยอด','มหาจักร':'ดาวโลดโผน แคล้วคลาด','ราชาโชค':'โชคแบบพระราชา ผู้ใหญ่เมตตา','อุจจาภิมุข':'ดาวเพิ่งลงจากยอด ยังให้คุณอยู่','จุลจักร':'ฝั่งตรงข้ามมหาจักร ให้คุณเล็กน้อย','เทวีโชค':'โอกาสมักมาช้า ต้องรอจังหวะ','นิจ':'ราศีที่ดาวอ่อนแรงที่สุด','ประ':'ราศีตรงข้ามบ้านของดาว'};
+function stdScore(d,L){const l=stdList(d,L);if(!l.length)return 0;const v=l.reduce((a,x)=>a+(STDW[x]||0),0);return Math.max(-2.5,Math.min(3,v))}
+function stdPhrase(d,L){const l=stdList(d,L);if(!l.length)return '';const it=l.map(x=>`${x} (${STDSH[x]})`);return ' ซึ่งได้ตำแหน่ง'+(it.length>1?it.slice(0,-1).join(' ')+' และ'+it[it.length-1]:it[0])+(stdScore(d,L)>=1?' ดาวจึงมีกำลังดี':stdScore(d,L)<=-1?' ดาวจึงอ่อนกำลัง':'')}
+
 const tdate=(y,m,d)=>`${d} ${TMON[m-1]} ${String(y+543).slice(-2)}`;
 
-function reading(N,refS){
+function reading(N,refS){CURREF=refS;
  const pd=d=>N.pl.find(p=>p.d===d),hs=s=>(s-refS+12)%12,inSign=s=>N.pl.filter(p=>sg(p.L)===s&&p.d!=='๐');
  return AREAS.map(a=>{
   let sc=0;const why=[];
   for(const h of a.h){
    const s=(refS+h)%12,ld=LORD[s],lp=pd(ld),ls=sg(lp.L),lh=hs(ls),g=dig(ld,ls);
-   let x=DIGS[g];if([0,3,4,6,8,9].includes(lh))x+=1;if([5,7,11].includes(lh))x-=1;
-   let w=`ภพ${HOUSES[h]} (${HDOM[h]}) ตกราศี${SIGNS[s]} เจ้าเรือนคือดาว${lp.n} ไปอยู่ภพ${HOUSES[lh]}${DIGT[g]} เรื่องนี้จึงผูกกับ${HDOM[lh]}`;
+   let x=stdScore(ld,lp.L);if([0,3,4,6,8,9].includes(lh))x+=1;if([5,7,11].includes(lh))x-=1;
+   let w=`ภพ${HOUSES[h]} (${HDOM[h]}) ตกราศี${SIGNS[s]} เจ้าเรือนคือดาว${lp.n} ไปอยู่ภพ${HOUSES[lh]}${stdPhrase(ld,lp.L)} เรื่องนี้จึงผูกกับ${HDOM[lh]}`;
    const ps=inSign(s);
    if(ps.length){const parts=ps.map(p=>{if(BEN.includes(p.d)){x+=1.5;return `ดาว${p.n}ช่วยเสริมด้าน${p.f}`}if([2,5,10].includes(h)){x+=1;return `ดาว${p.n}ให้พลังด้าน${p.f}ที่ใช้เอาชนะอุปสรรคได้`}x-=1;return `ดาว${p.n}นำเรื่อง${p.f}เข้ามา ต้องใช้อย่างระมัดระวัง`});w+=` ในภพนี้มี${parts.join(' ส่วน')}`}
    why.push(w);sc+=x;
   }
   sc/=a.h.length;
-  const kp=pd(a.k),kg=dig(a.k,sg(kp.L));sc+=DIGS[kg]/2;if([5,7,11].includes(hs(sg(kp.L))))sc-=.5;
-  if(kg)why.push(`ดาว${kp.n}ซึ่งเป็นดาวหลักของด้านนี้อยู่ราศี${SIGNS[sg(kp.L)]}${DIGT[kg]}`);
+  const kp=pd(a.k),kg=stdList(a.k,kp.L).length;sc+=stdScore(a.k,kp.L)/2;if([5,7,11].includes(hs(sg(kp.L))))sc-=.5;
+  if(kg)why.push(`ดาว${kp.n}ซึ่งเป็นดาวหลักของด้านนี้อยู่ราศี${SIGNS[sg(kp.L)]}${stdPhrase(a.k,kp.L)}`);
   const tier=sc<=-1.5?0:sc<0?1:sc<1.5?2:sc<3?3:4;const s100=Math.max(8,Math.min(97,Math.round(50+sc*12)));
   const tip=a.id==='health'?`ดูแลเป็นพิเศษเรื่อง${ORGAN[refS]} นอนให้พอ และตรวจสุขภาพประจำปี`:a.tip;
   return {...a,tier,why,tip,s100};
@@ -666,7 +693,7 @@ let S=null;
 function animNum(el,to){if(el)el.textContent=to}
 
 function run(){
- $('err').textContent='';
+ $('err').textContent='';try{saveLast()}catch(e){}
  const y=+$('y').value-543,mo=+$('m').value,d=+$('d').value+1,unk=$('unk').checked;
  const [bh,bm]=unk?[12,0]:($('bt').value||'12:00').split(':').map(Number);
  const prov=$('prov').value,ampN=$('amp').value,am=(AMP[prov]||[]).find(a=>a[0]===ampN);
@@ -680,7 +707,7 @@ function run(){
  const R=reading(N,refS);
  const tk=N.H.taksa,bp=tk.boriwan,bd=BDAY[bp]||BDAY[1];
  S={N,T,R,refS,refName,moonS,lagS,unk,name,y,mo,d,bh,bm,prov,ampN,tk,bd};
- renderHome();renderAreas();renderLuck();renderDress();DRS=null;drRender();renderSelf();renderChart();renderSci();loadRQ();renderRQ();
+ renderHome();renderAreas();renderLuck();renderDress();DRS=null;drRender();renderSelf();renderChart();renderLearn();renderSci();loadRQ();renderRQ();
  if(SCANNED)renderTime();
  TW(document.querySelector('main'));
  try{const s={};FIELDS.forEach(k=>s[k]=$(k).value);s.amp=ampN;s.unk=unk;localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}
@@ -693,16 +720,21 @@ function renderHome(){
  S.best=best;S.worst=worst;S.pct=pct;
  const ld=LORD[refS],lp=N.pl.find(p=>p.d===ld),lh=(sg(lp.L)-refS+12)%12,lg=dig(ld,sg(lp.L));
  const withLag=N.pl.filter(p=>sg(p.L)===refS&&p.d!=='๐');
- let ov=`${esc(name)}มี${refName}อยู่ราศี${SIGNS[refS]} โดยพื้นฐาน${LAG[refS]} เจ้าเรือน${refName}คือดาว${lp.n} ไปอยู่ภพ${HOUSES[lh]}${DIGT[lg]} ชีวิตจึงหมุนรอบเรื่อง${HDOM[lh]} `;
+ let ov=`${esc(name)}มี${refName}อยู่ราศี${SIGNS[refS]} โดยพื้นฐาน${LAG[refS]} เจ้าเรือน${refName}คือดาว${lp.n} ไปอยู่ภพ${HOUSES[lh]}${stdPhrase(ld,lp.L)} ชีวิตจึงหมุนรอบเรื่อง${HDOM[lh]} `;
  if(withLag.length)ov+=`มีดาว${withLag.map(p=>p.n).join(' ')}อยู่กับ${refName} ทำให้บุคลิกเด่นเรื่อง${withLag.map(p=>p.f.split(' ')[0]).join(' ')} `;
+ {const st=N.pl.filter(p=>UCH[p.d]!=null).map(p=>({p,l:stdList(p.d,p.L),v:stdScore(p.d,p.L)}));const up=st.filter(x=>x.v>=1).sort((a,b)=>b.v-a.v),dn=st.filter(x=>x.v<=-1);
+  if(up.length)ov+=`ดาวที่มีกำลังเด่นในดวงคือ${up.slice(0,3).map(x=>`ดาว${x.p.n} (${x.l.join(' ')})`).join(' ')} เรื่อง${up.slice(0,3).map(x=>x.p.f.split(' ')[0]).join(' ')}จึงเป็นทุนเดิมที่ใช้ได้ทันที `;
+  if(dn.length)ov+=`ส่วนดาว${dn.map(x=>`${x.p.n} (${x.l.join(' ')})`).join(' ')} อ่อนกำลัง เรื่อง${dn.map(x=>x.p.f.split(' ')[0]).join(' ')}ต้องใช้ความพยายามมากกว่าคนอื่น `}
  ov+=`ด้านจิตใจ จันทร์อยู่ราศี${SIGNS[moonS]} ${MOON[moonS]} และในฐานะคนเกิดวัน${bd[0]} ${bd[1]} จุดเด่นของดวงคือ${best.t} ส่วนด้านที่ควรใส่ใจมากกว่าคือ${worst.t}`;
  const wdi=new Date(Date.UTC(y,mo,d)).getUTCDay();
  $('ov').innerHTML=`<div class="ovh"><div class="ring" id="ring"><div><b id="pctn">0</b><small>ภาพรวม</small></div></div><div><h2>ดวงของ${esc(name)}</h2><p>เกิดวัน${DAYS[wdi]}ที่ ${d} ${MONTHS[mo]} ${y+543}${unk?'':` เวลา ${String(bh).padStart(2,'0')}.${String(bm).padStart(2,'0')} น.`} · ${esc(ampN)} ${esc(prov)}</p></div></div>
 <div class="chips">${unk?'':`<span class="chip">ลัคนา <b>${SIGNS[lagS]}</b></span>`}<span class="chip">จันทร์ <b>${SIGNS[moonS]}</b></span><span class="chip">อาทิตย์ <b>${SIGNS[sg(N.pl[0].L)]}</b></span><span class="chip">ดาวเจ้าเรือน <b>${ld} ${lp.n}</b></span><span class="chip">วันเกิดทางโหร <b>${bd[0]}</b></span></div>
 ${unk?'<p class="warn">ไม่ทราบเวลาเกิด จึงใช้ราศีจันทร์แทนลัคนา คำทำนายรายด้านจะแม่นน้อยลง</p>':''}
 <p class="ovt">${ov}</p>
+<div class="stdbox"><b>มาตรฐานดาวในดวงคุณ</b> <a href="#learn" class="small">ความหมาย</a><div class="stdchips">${N.pl.filter(p=>stdList(p.d,p.L).length).map(p=>{const v=stdScore(p.d,p.L);return `<span class="sch ${v>=1?'g':v<=-1?'b':''}" style="--c:${PC[p.d]}"><b>${p.d} ${p.n}</b> ${stdList(p.d,p.L).join(' · ')}</span>`}).join('')}</div></div>
 <div class="radar"><div style="display:grid;gap:8px;justify-items:center"><svg viewBox="0 0 300 300" role="img" aria-label="กราฟเรดาร์ 7 ด้าน">${radar(R)}</svg><button type="button" class="ghost" data-story="overview" style="min-height:40px;padding:6px 16px;font-size:14px">แชร์ผังนี้ลง Instagram Story</button></div><div class="bars">${R.map(a=>`<a class="bar" href="#areas" style="--c:${a.c}"><span>${a.t}</span><i><span style="width:${a.s100}%"></span></i><em><b>${a.s100}</b> ${LVL[a.tier]}</em></a>`).join('')}</div></div>
 <button type="button" class="go" data-story="overview">แชร์ดวงลง Instagram Story</button>
+<button type="button" class="ghost" id="mylink">ลิงก์ดวงของฉัน (เปิดแล้วเห็นดวงนี้ทันที)</button>
 <button type="button" class="ghost" id="copy">คัดลอกสรุปดวงไปแชร์</button>`;
  $('ring').style.setProperty('--p',pct);
  animNum($('pctn'),pct);
@@ -711,7 +743,12 @@ ${unk?'<p class="warn">ไม่ทราบเวลาเกิด จึง�
  const nb=nowBkk(),wd=nb.getUTCDay()+1,todayP=(wd===4&&nb.getUTCHours()>=18)?8:wd;
  const role=ROLES.find(r=>S.tk[r[0]]===todayP);
  const col=TCOL[S.tk.si];
- $('todayc').innerHTML=`<h3>ดวงวันนี้ · วัน${TDAY[todayP]}</h3><p>วันนี้ตรงกับ<b>${role?role[1]:'-'}</b>ในทักษาของคุณ ${role?TODAYT[role[0]]:''}</p><p>สีเสริมโชคส่วนตัว: <b>${col[0]}</b> · เลขนำโชค: <b>${S.tk.si}${S.tk.montri}</b> · <a href="#luck" style="color:#fff">ดูสีและเลขมงคลทั้งหมด</a></p>`;
+ {const dtk=dayTk(wd),mH=(sg(S.T.pl[1].L)-refS+12)%12,mGood=[0,2,5,6,9,10].includes(mH),dc=TCOL[dtk.det],sc2=TCOL[dtk.si],kc=TCOL[dtk.kalakini],kal2=TCOL[S.tk.kalakini];
+ $('todayc').innerHTML=`<h3>ดวงวันนี้ · วัน${TDAY[todayP]}</h3><p>วันนี้ตรงกับ<b>${role?role[1]:'-'}</b>ในทักษาของคุณ ${role?TODAYT[role[0]]:''}</p>
+ <p>จันทร์จรผ่านเรือนที่ ${mH+1} (${HSHORT[mH]}) ${mGood?'อารมณ์และจังหวะเป็นใจ เหมาะเริ่มเรื่องที่ตั้งใจ':'อารมณ์แกว่งง่าย ใจเย็นกับเรื่องนี้เป็นพิเศษ'}</p>
+ <div class="tdc"><span><i style="background:${PST(dc[1])}"></i>งาน ${dc[0]}</span><span><i style="background:${PST(sc2[1])}"></i>เงิน ${sc2[0]}</span><span><i class="x" style="background:${PST(kc[1])}"></i>เลี่ยง ${kc[0]}${kc[0]!==kal2[0]?` และ${kal2[0]}`:''}</span></div>
+ <p>เลขนำโชค: <b>${S.tk.si}${S.tk.montri}</b> · สีเสริมโชคส่วนตัว: <b>${col[0]}</b></p>
+ <div class="row3"><button type="button" class="ghost" data-dcdress="today" style="color:inherit">แต่งตัวด้วยสีวันนี้</button><a class="ghost" href="#luck" style="text-align:center;text-decoration:none;color:inherit;padding:10px">หาวันดี · ชื่อมงคล</a></div>`}
  $('quick').innerHTML=[['areas','คำทำนายรายด้าน','7 ด้านแบบละเอียด','#f08a5d'],['time','ดวงตามช่วงดาวย้าย','ไตรมาสและไทม์ไลน์','#5b8def'],['sci','วิทย์และใจ','ดวงจันทร์วันเกิด ธาตุ และแบบทดสอบ','#3fbf95'],['luck','สีและเลขมงคล','จากทักษาวันเกิด','#e0b23c'],['dress','แต่งตัวเสริมดวง','ห้องแต่งตัวเลือกสีเองได้','#b8653d'],['self','รู้จักตัวเอง','จุดแข็งและแผน 7 วัน','#9b7be8'],['love','ดวงคู่','เช็กความเข้ากัน','#f27fa5'],['chart','ผังดวง','แตะดูความหมายดาว','#4fb8b0']].map(q=>`<a href="#${q[0]}" style="--c:${q[3]}"><b>${q[1]}</b><small>${q[2]}</small></a>`).join('');
 }
 
@@ -738,7 +775,7 @@ function outfitSet(role,main,kal,sex){const sh=SHADE[main],m=metal(kal);
  const bot=nz(kal,main,['beige','warmg','choc','navy']),out=sh[0];
  return sex==='f'?{inner:['เสื้อคอกลมผ้าฝ้าย สี'+light[0],light[1]],outer:['เทรนช์โค้ตหรือเสื้อคลุมยาว สี'+out[0],out[1],'long'],bottom:['กระโปรงทรงเอยาวคลุมเข่า สี'+bot[0],bot[1],'skirt'],shoes:['รองเท้าคัทชูส้นเตี้ย สี'+leather[0],leather[1]],bag:['กระเป๋าถือทรงเหลี่ยม สี'+leather[0],leather[1]],metal:['ต่างหูมุกหรือ'+m[0],m[1]],tip:'เสื้อคลุมยาวช่วยให้ดูสุภาพ ถ้าอากาศร้อนให้เปลี่ยนเป็นคาร์ดิแกนสีเดียวกัน'}
   :{inner:['เสื้อเชิ้ตอ็อกซ์ฟอร์ด สี'+light[0],light[1]],outer:['คาร์ดิแกนหรือเสื้อกั๊กไหมพรม สี'+out[0],out[1],'short'],bottom:['กางเกงสแล็ก สี'+bot[0],bot[1],'pants'],shoes:['รองเท้าหนัง สี'+leather[0],leather[1]],bag:['เข็มขัดหนัง สี'+leather[0],leather[1]],metal:['นาฬิกาหน้าปัดเรียบ'+m[0],m[1]],tip:'สีอ่อนนุ่มดูถ่อมตัวและเข้าถึงง่าย เหมาะกับการพบผู้ใหญ่หรือสัมภาษณ์งาน'}}
-function figSvg(o,sex){const SK='#e0b996',SKD='#c99a76',HR='#33251c',st='stroke="rgb(0 0 0/.3)" stroke-width=".8"',f=sex==='f';
+function figSvg(o,sex){const skc=PCS&&PCS.skin&&PCSKINC[PCS.skin],SK=skc?skc[0]:'#e0b996',SKD=skc?skc[1]:'#c99a76',HR='#33251c',st='stroke="rgb(0 0 0/.3)" stroke-width=".8"',f=sex==='f';
  const it=o.it||(f?'เบลาส์แขนยาว':'เชิ้ตแขนยาว'),O=o.outer,ot=o.ot||(O&&O[2]==='long'?'โค้ตยาว':'เบลเซอร์'),bt=o.bottom[2],A=o.acc||{},ic=o.inner[1];
  const shortS=/แขนสั้น|เสื้อยืด|ปิเก้|ไหมพรม/.test(it)&&!/แขนยาว/.test(it),noS=/แขนกุด/.test(it),shirt=/เชิ้ต/.test(it),bd=/บัตตันดาวน์/.test(it),knit=/ไหมพรม|นิตติ้ง/.test(it),polo=/โปโล/.test(it),tee=/ยืด/.test(it),dress=bt==='dress';
  const tucked=dress?false:(o.tuck!==undefined?o.tuck:(!f&&(shirt||polo&&!knit)));
@@ -749,14 +786,14 @@ function figSvg(o,sex){const SK='#e0b996',SKD='#c99a76',HR='#33251c',st='stroke=
  if(f)g+=`<path d="M46 20q14-24 28 0l5 44q-19 8-38 0z" fill="${HR}"/>`;
  // shoes (front view, under trouser hem)
  const shC=f?(bt==='pants'?[45,75]:[51.5,68.5]):[49.5,70.5],sw=f?6.2:8.2,sc=o.shoes[1];
- const shoe=cx=>f?`<g${P('shoes')}><path d="M${cx-sw} 239.5Q${cx-sw} 231.5 ${cx} 231Q${cx+sw} 231.5 ${cx+sw} 239.5z" fill="${sc}" ${st}/><path d="M${cx-sw+.4} 239.3h${2*sw-.8}" stroke="rgb(0 0 0/.45)" stroke-width="1.3"/><path d="M${cx-3} 233.5Q${cx} 232.3 ${cx+3} 233.5" fill="none" stroke="rgb(255 255 255/.35)" stroke-width="1"/></g>`
+ const shoe=cx=>f?`<g${P('shoes')}><path d="M${cx-3} 229.5h6l1 4h-8z" fill="${SK}"/><path d="M${cx-sw} 239.6Q${cx-sw+.6} 233.2 ${cx-3.2} 233.4Q${cx} 235.6 ${cx+3.2} 233.4Q${cx+sw-.6} 233.2 ${cx+sw} 239.6Q${cx} 241.6 ${cx-sw} 239.6z" fill="${sc}" ${st}/><path d="M${cx-sw+1} 239.4Q${cx} 241 ${cx+sw-1} 239.4" fill="none" stroke="rgb(0 0 0/.4)" stroke-width="1"/><path d="M${cx-2.5} 236.6Q${cx} 236 ${cx+2.5} 236.6" fill="none" stroke="rgb(255 255 255/.35)" stroke-width=".8"/></g>`
   :`<g${P('shoes')}><path d="M${cx-sw} 239Q${cx-sw-.5} 230 ${cx} 229.5Q${cx+sw+.5} 230 ${cx+sw} 239z" fill="${sc}" ${st}/><path d="M${cx-sw-.6} 238.6h${2*sw+1.2}v2.6h-${2*sw+1.2}z" fill="rgb(0 0 0/.55)"/><path d="M${cx-sw-.6} 238.6h${2*sw+1.2}v2.6h-${2*sw+1.2}z" fill="${sc}" opacity=".45"/><path d="M${cx-3.6} 232.2Q${cx} 231 ${cx+3.6} 232.2" fill="none" stroke="rgb(255 255 255/.3)" stroke-width="1.2"/><path d="M${cx-sw+1} 235.5Q${cx} 233.3 ${cx+sw-1} 235.5" fill="none" stroke="rgb(0 0 0/.22)" stroke-width=".7"/></g>`;
  g+=shoe(shC[0])+shoe(shC[1]);
  // legs + bottoms
  if(bt==='skirt'||dress)g+=`<path d="M52 182L51.5 233M68 182L68.5 233" stroke="${SK}" stroke-width="7.5" stroke-linecap="round"/>`;
  if(bt==='pants')g+=f?`<path${P('bottom')} d="M43 104h34q5 11 6 24l4 108H63l-3-100-3 100H33l4-108q1-13 6-24z" fill="${o.bottom[1]}" ${st}/><path d="M48 130l-3 104M72 130l3 104" stroke="rgb(0 0 0/.1)" pointer-events="none"/>${SHD('M43 104h34q5 11 6 24l4 108H33l4-108q1-13 6-24z')}`
    :`<path${P('bottom')} d="M38 113h44l-.5 10-2.3 110.5q-8 1.5-15.5 0L60 135.5l-3.7 98q-7.5 1.5-15.5 0L38.5 123z" fill="${o.bottom[1]}" ${st}/>${SHD('M38 113h44l-.5 10-2.3 110.5H40.8L38.5 123z')}<path d="M48.5 128v104M71.5 128v104M60 113v20" stroke="rgb(0 0 0/.12)" pointer-events="none"/>`;
- if(bt==='skirt')g+=`<path${P('bottom')} d="M43 104h34q5 11 6 24l8 54H29l8-54q1-13 6-24z" fill="${o.bottom[1]}" ${st}/>`;
+ if(bt==='skirt')g+=`<path${P('bottom')} d="M43 104h34q5 11 6 24l8.5 52q-31 6-63 0l8.5-52q1-13 6-24z" fill="${o.bottom[1]}" ${st}/>${SHD('M43 104h34q5 11 6 24l8.5 52q-31 6-63 0l8.5-52q1-13 6-24z')}<path d="M52 112l-4 66M60 112v68M68 112l4 66" stroke="rgb(0 0 0/.1)" stroke-width=".9" pointer-events="none"/>`;
 
  // arms (skin)
  const arm=(x0,x1,x2)=>`M${x0} 56Q${x1} 70 ${x1} 90L${x2} ${f?122:126}`;
@@ -789,6 +826,7 @@ function figSvg(o,sex){const SK='#e0b996',SKD='#c99a76',HR='#33251c',st='stroke=
  if(shirt){g+=`<path d="M54.6 43L60 54.5 65.4 43z" fill="${SK}"/><path d="M55.5 45.5L60 54.5 64.5 45.5" fill="none" stroke="${SKD}" stroke-width=".5" pointer-events="none"/><path${P('inner')} d="M54.7 41.8L60 53.8 52.3 58.3 47.2 47.6Q51 45.6 54.7 41.8z" fill="${ic}" ${st}/><path${P('inner')} d="M65.3 41.8L60 53.8 67.7 58.3 72.8 47.6Q69 45.6 65.3 41.8z" fill="${ic}" ${st}/><path d="M54.7 41.8Q51 45.6 47.2 47.6" fill="none" stroke="rgb(0 0 0/.15)" stroke-width="1.4" pointer-events="none"/><path d="M65.3 41.8Q69 45.6 72.8 47.6" fill="none" stroke="rgb(0 0 0/.15)" stroke-width="1.4" pointer-events="none"/><path d="M60 52V${hemI}" stroke="rgb(0 0 0/.18)" pointer-events="none"/>`;for(let y=60;y<hemI-2;y+=11)g+=`<circle cx="61.6" cy="${y}" r=".9" fill="rgb(0 0 0/.35)" pointer-events="none"/>`;if(bd)g+=`<circle cx="50.5" cy="54.8" r=".9" fill="rgb(0 0 0/.45)"/><circle cx="69.5" cy="54.8" r=".9" fill="rgb(0 0 0/.45)"/>`}
  else if(polo){g+=`<path d="M54.6 43L60 51 65.4 43z" fill="${SK}"/><path${P('inner')} d="M54.7 41.8L60 50.4 53.6 54.8 47.6 47.5Q51.2 45.5 54.7 41.8z" fill="${ic}" ${st}/><path${P('inner')} d="M65.3 41.8L60 50.4 66.4 54.8 72.4 47.5Q68.8 45.5 65.3 41.8z" fill="${ic}" ${st}/>${knit?`<path d="M53.9 54L48.3 47.3M66.1 54L71.7 47.3" stroke="rgb(0 0 0/.22)" stroke-width="1.1" pointer-events="none"/>`:''}<path d="M60 51v15" stroke="rgb(0 0 0/.2)" pointer-events="none"/><circle cx="61.4" cy="56" r=".9" fill="rgb(0 0 0/.35)"/><circle cx="61.4" cy="62" r=".9" fill="rgb(0 0 0/.35)"/>`}
  else if(tee||knit){g+=`<path d="M52.5 45q7.5 7 15 0" fill="none" stroke="rgb(0 0 0/.25)" stroke-width="${knit?2.2:1.2}" pointer-events="none"/>`}
+ else if(f){g+=`<path d="M53 44.5Q60 55 67 44.5" fill="${SK}" stroke="rgb(0 0 0/.25)" stroke-width=".8" pointer-events="none"/><path d="M55 47.5q-2 3-4.5 4.5M65 47.5q2 3 4.5 4.5" stroke="rgb(0 0 0/.12)" fill="none" pointer-events="none"/>${!dress?`<path d="M45 ${tucked?100:96}q15 3 30 0" stroke="rgb(0 0 0/.14)" fill="none" pointer-events="none"/>`:`<path d="M44 96q16 4 32 0" stroke="rgb(0 0 0/.18)" stroke-width="2.2" fill="none" pointer-events="none"/><path d="M57 97l-3 5 3-1.5 1 3.5 2-5 2 5 1-3.5 3 1.5-3-5" fill="rgb(0 0 0/.12)" pointer-events="none"/>`}`}
  else{g+=`<path d="M53.5 45l6.5 10 6.5-10" fill="none" stroke="rgb(0 0 0/.25)" pointer-events="none"/>`}
  // belt (visible only when tucked)
  const beltC=f?A['เข็มขัด']:(o.bag[1]);
@@ -828,7 +866,7 @@ function figSvg(o,sex){const SK='#e0b996',SKD='#c99a76',HR='#33251c',st='stroke=
  g+=cov?`<clipPath id="${U}c"><rect x="0" y="${f?126.2:130.2}" width="120" height="40"/></clipPath><g clip-path="url(#${U}c)">${w}</g>`:w;
  // head
  g+=`<ellipse cx="48.5" cy="24" rx="2" ry="3" fill="${SK}"/><ellipse cx="71.5" cy="24" rx="2" ry="3" fill="${SK}"/><path d="M49.5 22c0-9 4.5-13 10.5-13s10.5 4 10.5 13c0 7-4.5 13-10.5 13s-10.5-6-10.5-13z" fill="${SK}" ${st}/>`;
- g+=f?`<path d="M48.5 21q1-15 11.5-15t11.5 15q-5-8-11.5-8t-11.5 8z" fill="${HR}"/>`:`<path d="M49.5 20q0-13 10.5-13t10.5 13q-3-6-10.5-6t-10.5 6z" fill="${HR}"/>`;
+ g+=f?`<path d="M48.5 22q0-16 11.5-16t11.5 16q-2-6-6-8.5q-6 5-15.5 5.5q-1 1-1.5 3z" fill="${HR}"/><path d="M49 23q-2.5 12-1 24q2 3 4.5 4l-1.5-9q-1-9 .5-17z" fill="${HR}"/><path d="M71 23q2.5 12 1 24q-2 3-4.5 4l1.5-9q1-9-.5-17z" fill="${HR}"/><path d="M56 9q5 1 9 6" stroke="rgb(255 255 255/.12)" fill="none"/>`:`<path d="M49.5 20q0-13 10.5-13t10.5 13q-3-6-10.5-6t-10.5 6z" fill="${HR}"/>`;
  const ER=o.acc?A['ต่างหู']:(f?o.metal[1]:'');if(ER)g+=`<circle${P('acc:ต่างหู')} cx="48.5" cy="28.5" r="1.9" fill="${ER}"/><circle${P('acc:ต่างหู')} cx="71.5" cy="28.5" r="1.9" fill="${ER}"/>`;
  if(A['แว่นตา'])g+=`<g${P('acc:แว่นตา')}><rect x="51" y="19.5" width="7.5" height="5" rx="2" fill="rgb(255 255 255/.25)" stroke="${A['แว่นตา']}" stroke-width="1.4"/><rect x="61.5" y="19.5" width="7.5" height="5" rx="2" fill="rgb(255 255 255/.25)" stroke="${A['แว่นตา']}" stroke-width="1.4"/><path d="M58.5 22h3" stroke="${A['แว่นตา']}" stroke-width="1.2"/></g>`;
  if(A['หมวก'])g+=`<g${P('acc:หมวก')}><path d="M48.5 13q0-12 11.5-12t11.5 12z" fill="${A['หมวก']}" ${st}/><path d="M42 13h36" stroke="${A['หมวก']}" stroke-width="3.5" stroke-linecap="round"/></g>`;
@@ -862,9 +900,9 @@ function isKal(h){return S&&pc(h).f===drTk().kalakini&&!pc(h).met?true:S&&pc(h).
 function pickFrom(keys){for(const k of keys){const x=NEU[k];if(x&&x[2]!==drTk().kalakini&&x[2]!==S.tk.kalakini)return x[1]}return NEU.off[1]}
 function drAuto(){const tk=drTk(),o=OCC[DRS.occ],P=DRS.p,hasOut=P.outer.t!=='ไม่ใส่',dress=P.inner.t.includes('เดรส');
  const lockedHero=['inner','outer','bottom'].map(k=>P[k].lock&&P[k].h&&!pc(P[k].h).neu?P[k].h:null).find(Boolean);
- const hero=lockedHero||SHADE[tk[o[1]]][o[2]][1];
+ const sea=PCS&&PCS.sea,shs=SHADE[tk[o[1]]];const hero=lockedHero||(sea?shs.map((x,i)=>({h:x[1],v:pcFit(x[1],sea)-.12*Math.abs(i-o[2])})).sort((a,b)=>b.v-a.v)[0].h:shs[o[2]][1]);
  const set=(k,h)=>{if(!P[k].lock)P[k].h=h};
- const light=pickFrom(['off','cream','oat']),hi=pc(hero);
+ const light=pickFrom(sea==='spring'||sea==='autumn'?['cream','oat','off']:['off','cream','oat']),hi=pc(hero);
  if(!lockedHero){if(hasOut&&o[4]==='formal'){set('outer',hero);set('inner',light)}else{set('inner',hero);if(hasOut)set('outer',pickFrom(hi.warm?['oat','cream','beige']:['off','warmg','oat']))}}
  else{const hk=['inner','outer','bottom'].find(k=>P[k].h===lockedHero);if(hk!=='inner')set('inner',light);if(hasOut&&hk!=='outer')set('outer',pickFrom(hi.warm?['oat','beige','cream']:['warmg','off','oat']))}
  if(!P.inner.h)P.inner.h=light;if(hasOut&&!P.outer.h)P.outer.h=light;
@@ -881,7 +919,7 @@ function drAuto(){const tk=drTk(),o=OCC[DRS.occ],P=DRS.p,hasOut=P.outer.t!=='ไ
   if(ty==='met')x.h=met[1];else if(ty==='neu')x.h=pickFrom(['choc','camel','char']);
   else{const heroF=pc(hero).f;const r=['si','montri','det'].map(r=>tk[r]).find(f=>f!==heroF&&f!==tk.kalakini)||tk.si;x.h=SHADE[r][1][1]}}
 }
-function drScore(){const P=DRS.p,tk=drTk(),hasOut=P.outer.t!=='ไม่ใส่',dress=P.inner.t.includes('เดรส');
+function drScore(){const P=DRS.p,sea0=PCS&&PCS.sea,tk=drTk(),hasOut=P.outer.t!=='ไม่ใส่',dress=P.inner.t.includes('เดรส');
  const ks=PIECES.map(([k])=>k).filter(k=>!(k==='outer'&&!hasOut)&&!(k==='bottom'&&dress));const accs=Object.entries(DRS.acc).map(([a,x])=>({a,c:pc(x.h)}));
  const cs=ks.map(k=>pc(P[k].h));const accents=[...new Set(cs.filter(c=>!c.neu).map(c=>c.f))];
  let m=100;const notes=[];
@@ -893,22 +931,22 @@ function drScore(){const P=DRS.p,tk=drTk(),hasOut=P.outer.t!=='ไม่ใส�
  const fam=[...cs,...accs.map(x=>x.c)].map(c=>c.f);let l=45;const lucky=[['si','ศรี'],['det','เดช'],['montri','มนตรี']].filter(([r])=>fam.includes(tk[r]));l+=lucky.length*15;
  if(fam.includes(tk[OCC[DRS.occ][1]]))l+=10;const kal=[...ks.filter(k=>pc(P[k].h).f===tk.kalakini).map(k=>PIECES.find(x=>x[0]===k)[1]),...accs.filter(x=>x.c.f===tk.kalakini).map(x=>x.a)];if(kal.length){l-=40;notes.push(`มีสีโทนกาลกิณีของคุณ (${TCOL[tk.kalakini][0]}) ที่${kal.join(' ')} ตามความเชื่อควรเปลี่ยน`)}
  if(accs.length>5)notes.push('เครื่องประดับเกิน 5 ชิ้น ลองลดลงเพื่อให้ชุดไม่รก');
- return {m:Math.max(10,m),l:Math.max(5,Math.min(100,l)),notes,lucky}}
+ const fk=['inner',hasOut?'outer':null].filter(Boolean),sk=sea0?Math.round(100*fk.reduce((a,k)=>a+pcFit(P[k].h,sea0),0)/fk.length):null;if(sk!=null&&sk<55)notes.push(`สีท่อนบนยังไม่ค่อยเข้ากับโทน ${PCSEA[sea0][0]} ลองแตะเสื้อแล้วเลือกสีที่มีจุดเขียว`);return {sk,m:Math.max(10,m),l:Math.max(5,Math.min(100,l)),notes,lucky}}
 function drFig(){const P=DRS.p,hasOut=P.outer.t!=='ไม่ใส่',dress=P.inner.t.includes('เดรส');const bt=dress?'dress':P.bottom.t.includes('กระโปรง')?'skirt':'pants';
  return figSvg({ia:true,tuck:DRS.tuck,roll:DRS.roll,it:P.inner.t,ot:P.outer.t,inner:['',P.inner.h],outer:hasOut?['',P.outer.h,P.outer.t==='โค้ตยาว'?'long':'short']:null,bottom:['',P.bottom.h||P.inner.h,bt],shoes:['',P.shoes.h],bag:['',P.bag.h],metal:['',''],acc:Object.fromEntries(Object.entries(DRS.acc).map(([a,x])=>[a,x.h])),aopt:Object.fromEntries(Object.entries(DRS.acc).map(([a,x])=>[a,accOpt(a,x)])),leather:P.bag.h||P.shoes.h},SEX)}
 
 const PGROUP=[['โทนกลาง สว่างไปเข้ม',x=>x.neu&&!x.met],['เหลืองมัสตาร์ด',x=>!x.neu&&x.f===2],['ส้มเทอร์ราคอตต้า',x=>!x.neu&&x.f===5],['แดงอิฐ',x=>!x.neu&&x.f===1],['ชมพูดัสตี้',x=>!x.neu&&x.f===3],['ม่วงหม่น',x=>!x.neu&&x.f===7],['ฟ้าเทา',x=>!x.neu&&x.f===6],['เขียวมะกอก',x=>!x.neu&&x.f===4],['เทาหิน',x=>!x.neu&&x.f===8]];
 function palHtml(k){const isA=k.startsWith('acc:'),a=isA?k.slice(4):null,cur=isA?(DRS.acc[a]||{}).h:(DRS.p[k]||{}).h,met=isA&&ACCT[a]==='met';
  const lab=isA?a:(PIECES.find(x=>x[0]===k)||[,''])[1],tk=drTk(),luck=[tk.si,tk.det,tk.montri];
- const sw=x=>`<button type="button" data-pk="${k}" data-ph="${x.h}" title="${x.n}" style="background:${x.h}" class="${x.f===tk.kalakini?'kal':''}${x.h===cur?' sel':''}"><span>${x.n}${!x.neu&&luck.includes(x.f)?' ★':''}</span></button>`;
+ const sea=PCS&&PCS.sea,sw=x=>`<button type="button" data-pk="${k}" data-ph="${x.h}" title="${x.n}" style="background:${x.h}" class="${x.f===tk.kalakini?'kal':''}${x.h===cur?' sel':''}${sea&&!x.met&&pcFit(x.h,sea)>=.72?' pcok':''}"><span>${x.n}${!x.neu&&luck.includes(x.f)?' ★':''}</span></button>`;
  const groups=met?[['โลหะ',PAL.filter(x=>x.met)]]:PGROUP.map(([n,fn])=>[n,PAL.filter(x=>!x.met&&fn(x)).sort((p,q)=>q.lum-p.lum)]).filter(g=>g[1].length);
- return `<div class="palbox"><div class="palh"><b>เลือกสี${lab}</b><button type="button" class="ghost x" data-palclose aria-label="ปิด">×</button></div>${groups.map(([n,xs])=>`<p class="small" style="margin:6px 0 4px">${n}</p><div class="pal">${xs.map(sw).join('')}</div>`).join('')}<p class="small" style="margin:6px 0 0">★ คือสีมงคลของคุณ ขีดแดงคือสีโทนกาลกิณี</p></div>`}
+ return `<div class="palbox"><div class="palh"><b>เลือกสี${lab}</b><button type="button" class="ghost x" data-palclose aria-label="ปิด">×</button></div>${groups.map(([n,xs])=>`<p class="small" style="margin:6px 0 4px">${n}</p><div class="pal">${xs.map(sw).join('')}</div>`).join('')}<p class="small" style="margin:6px 0 0">★ คือสีมงคลของคุณ ขีดแดงคือสีโทนกาลกิณี${sea?` จุดเขียวคือสีที่เข้ากับโทนผิว ${PCSEA[sea][0]}`:''}</p></div>`}
 function drRender(){const el=$('dr');if(!el||!S)return;if(!DRS)drInit('det');const P=DRS.p,sc=drScore(),dress=P.inner.t.includes('เดรส');
  const row=([k,lab])=>{if(k==='bottom'&&dress)return '';const it=P[k],c=pc(it.h),off=k==='outer'&&it.t==='ไม่ใส่';
   const inner=`${k==='bottom'&&!dress?`<div class="drr"><span class="drl"></span><button type="button" class="ghost otg${DRS.tuck?' on':''}" id="tuckb" aria-pressed="${!!DRS.tuck}">${DRS.tuck?'เก็บชายเสื้อ (เห็นเข็มขัด) · แตะเพื่อปล่อย':'ปล่อยชายเสื้อ · แตะเพื่อเก็บ'}</button></div>`:''}${k==='inner'&&/เชิ้ต/.test(DRS.p.inner.t)&&/แขนยาว/.test(DRS.p.inner.t)?`<div class="drr"><span class="drl"></span><button type="button" class="ghost otg${DRS.roll?' on':''}" id="rollb" aria-pressed="${!!DRS.roll}">${DRS.roll?'พับแขน 2 ทบ (ครึ่งแขนท่อนล่าง) · แตะเพื่อปล่อย':'แขนยาวปกติ · แตะเพื่อพับแขน'}</button></div>`:''}${k==='outer'?`<div class="drr"><span class="drl"></span><button type="button" class="ghost otg${off?'':' on'}" id="otg" aria-pressed="${!off}">${off?'ไม่ใส่เสื้อคลุม · แตะเพื่อใส่':'ใส่เสื้อคลุม · แตะเพื่อถอด'}</button></div>`:''}<div class="drr"${k==='outer'&&off?' hidden':''}><span class="drl">${lab}</span><select data-dt="${k}" aria-label="แบบ${lab}">${GT[SEX][k].filter(x=>!(k==='outer'&&x==='ไม่ใส่')).map(x=>`<option${x===it.t?' selected':''}>${x}</option>`).join('')}</select>${off?'<span class="small">—</span>':`<button type="button" class="drc${it.lock?' lk':''}" data-dc="${k}" aria-label="เลือกสี${lab}"><i style="background:${it.h}"></i><span>${c.n||'เลือกสี'}${it.lock?' · ล็อก':''}</span></button>`}</div>`;
   return `<details class="drd" data-dk="${k}"${DROP[k]?' open':''}><summary><b>${lab}</b>${off?'':`<i class="sws" style="background:${it.h}"></i>`}<span class="small">${off?'ไม่ใส่':it.t+(c.n?' · '+c.n:'')}</span></summary>${inner}</details>`};
  el.innerHTML=`<div class="drtop"><label>โอกาส<select id="drocc">${Object.entries(OCC).map(([k,v])=>`<option value="${k}"${k===DRS.occ?' selected':''}>${v[0]}</option>`).join('')}</select></label><label>อิงสีมงคลจาก<select id="drbase"><option value="natal"${DRBASE==='natal'?' selected':''}>ดวงกำเนิด (วัน${TDAY[S.tk.boriwan]})</option><option value="today"${DRBASE==='today'?' selected':''}>สีประจำวันนี้ (วัน${TDAY[todayP()]})</option>${[1,2,3,4,5,6,7].map(d=>`<option value="${d}"${DRBASE===String(d)?' selected':''}>สีประจำวัน${TDAY[d]}</option>`).join('')}</select></label></div>${DRBASE!=='natal'&&drTk().kalakini!==S.tk.kalakini?`<p class="small" style="margin:4px 0 0">ระบบเลี่ยงทั้งสี${TCOL[drTk().kalakini][0]} (กาลกิณีของวัน) และสี${TCOL[S.tk.kalakini][0]} (กาลกิณีประจำตัว) ให้</p>`:''}
-<div class="drg"><div class="drfig">${drFig()}<div class="drs"><div><span>ความแมทของสี</span><b>${sc.m}</b></div><div><span>ความเป็นมงคล</span><b>${sc.l}</b></div></div><p class="small" style="margin:0;text-align:center">แตะชิ้นบนหุ่นเพื่อเปลี่ยนสี</p>${DROPEN?palHtml(DROPEN):''}</div>
+<div class="drg"><div class="drfig">${drFig()}<div class="drs"><div><span>ความแมทของสี</span><b>${sc.m}</b></div><div><span>ความเป็นมงคล</span><b>${sc.l}</b></div>${sc.sk!=null?`<div><span>เข้ากับผิว</span><b>${sc.sk}</b></div>`:''}</div><p class="small" style="margin:0;text-align:center">แตะชิ้นบนหุ่นเพื่อเปลี่ยนสี</p>${DROPEN?palHtml(DROPEN):''}</div>
 <div class="drlist"><div class="drtools"><button type="button" class="ghost" data-drall="1">ขยายทั้งหมด</button><button type="button" class="ghost" data-drall="0">ย่อทั้งหมด</button></div>${PIECES.map(row).join('')}<details class="drd" data-dk="acc"${DROP.acc?' open':''}><summary><b>เครื่องประดับ</b>${Object.values(DRS.acc).slice(0,5).map(x=>`<i class="sws" style="background:${x.h}"></i>`).join('')}<span class="small">${Object.keys(DRS.acc).length?Object.keys(DRS.acc).join(' · '):'ยังไม่ได้เลือก'}</span></summary><div class="drr"><span class="drl"></span><div class="accs" style="grid-column:2/-1">${ACCL[SEX].map(a=>`<button type="button" class="ghost acb${DRS.acc[a]?' on':''}" data-acc="${a}" aria-pressed="${!!DRS.acc[a]}">${a}</button>`).join('')}</div></div>${Object.entries(DRS.acc).map(([a,x])=>{const k='acc:'+a,c=pc(x.h);return `<div class="drr"><span class="drl"></span><span class="small">${a}</span><button type="button" class="drc${x.lock?' lk':''}" data-dc="${k}"><i style="background:${x.h}"></i><span>${a==='นาฬิกา'?'ตัวเรือน ':a==='กำไลหิน'?'หิน ':''}${c.n||'เลือกสี'}${x.lock?' · ล็อก':''}</span></button></div>${(()=>{const o=accOpt(a,x),sel=(key,list,lab)=>`<div class="drr"><span class="drl"></span><label class="small aopt">${lab}<select data-aopt="${key}" data-aa="${a}">${list.map(v=>`<option${v===o[key]?' selected':''}>${v}</option>`).join('')}</select></label></div>`;return a==='นาฬิกา'?sel('dial',WDIAL,'ทรงหน้าปัด')+sel('strap',WSTRAP,'สาย'):a==='แหวน'?sel('ring',RTYPE,'แบบแหวน'):''})()}`}).join('')}</details><div class="row3"><button type="button" class="go" id="drauto">จับคู่สีให้</button><button type="button" class="ghost" id="drclear">ล้างการล็อก</button></div><button type="button" class="ghost" data-story="outfit" style="width:100%">แชร์ชุดนี้ลง Instagram Story</button>
 <p class="small" style="margin:0">${sc.lucky.length?`ชุดนี้มีสีมงคลของดาว${sc.lucky.map(x=>x[1]).join(' ')} `:'ชุดนี้ยังไม่มีสีมงคล '}${sc.notes.length?'· '+sc.notes.join(' · '):'· สีเข้ากันดี สัดส่วนสีกลางกับสีเด่นสมดุล'}</p></div></div>`;
  TW(el)}
@@ -933,6 +971,38 @@ function outfitHtml(tk){const OC=[['det','ชุดทำงาน ประช�
   return `<div class="out">${figSvg(o,SEX)}<div><b>${occ}</b><p class="small" style="margin:2px 0 6px">${why} · ใช้สี${TCOL[tk[r]][0]}โทนเอิร์ธ</p><ul class="items">${rows.map(([l,x])=>`<li><i style="background:${x[1]}"></i><span><small class="small">${l}</small> ${x[0]}</span></li>`).join('')}</ul><p class="small" style="margin:6px 0 0">${o.tip}</p></div></div>`}).join('')}</div>
 <div class="rule"><div class="r6">สีกลางเอิร์ธโทน 60%</div><div class="r3">สีมงคล 30%</div><div class="r1">10%</div></div><p class="small">ใช้หลัก 60-30-10: สีกลางโทนดินอย่างครีม เบจ กากี คาเมล และน้ำตาลเป็นพื้นราว 60% สีมงคลในเฉดหม่นแบบเอิร์ธโทนเป็นสีรองราว 30% และโลหะหรือเครื่องหนังราว 10% วันทางการให้สีมงคลอยู่ที่เสื้อคลุม วันลำลองให้อยู่ที่ตัวใน ทุกชิ้นตัดสีกาลกิณี (${TCOL[tk.kalakini][0]}) และโทนใกล้เคียงออกแล้ว</p>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sex]');if(!b||!S)return;SEX=b.dataset.sex;try{localStorage.setItem('thai-horo-sex',SEX)}catch(e){}const oc=DRS?DRS.occ:'det';renderDress();drInit(oc);drRender();TW($('dressc'))});
+
+// ---------- หาวันดี ----------
+const GDP={gen:['งานทั่วไป',['det','si','montri']],money:['เงิน การค้า',['si']],work:['งาน เจรจา ขอตำแหน่ง',['det','montri']],love:['ความรัก ขอแต่งงาน',['si','boriwan']],health:['สุขภาพ เริ่มดูแลตัวเอง',['ayu']]};
+let GDPK='gen';
+function goodDays(){const [lab,want]=GDP[GDPK],base=nowBkk(),m0=S.T.pl[1].L,out=[];
+ for(let i=0;i<45;i++){const dt=new Date(base.getTime()+i*864e5),wd=dt.getUTCDay()+1,role=ROLES.find(r=>S.tk[r[0]]===wd)[0],ml=(m0+13.18*i)%360,mh=(sg(ml)-S.refS+12)%12,dk=dayTk(wd);
+  let sc=0;const why=[];if(want.includes(role)){sc+=3;why.push(`เป็นวัน${ROLES.find(r=>r[0]===role)[1]}ของคุณ`)}else if(['si','det','montri'].includes(role)){sc+=1.5;why.push(`วัน${ROLES.find(r=>r[0]===role)[1]}ของคุณ`)}else if(role==='kalakini'){sc-=5}
+  if([0,2,5,6,9,10].includes(mh)){sc+=1.5;why.push(`จันทร์จรเรือนที่ ${mh+1} ดี`)}else if([7,11].includes(mh))sc-=1.5;
+  if(GDPK==='love'&&[4,6].includes(mh)){sc+=1.5;why.push('จันทร์ผ่านเรือนความรักหรือคู่ครอง')}
+  if(GDPK==='money'&&[1,10].includes(mh)){sc+=1.5;why.push('จันทร์ผ่านเรือนเงินหรือลาภ')}
+  if(GDPK==='work'&&[9].includes(mh)){sc+=1.5;why.push('จันทร์ผ่านเรือนการงาน')}
+  out.push({dt,wd,sc,why,col:TCOL[dk.si][0]})}
+ return out.filter(x=>x.sc>=3).sort((a,b)=>b.sc-a.sc||a.dt-b.dt).slice(0,6).sort((a,b)=>a.dt-b.dt)}
+function renderGood(){const el=$('goodc');if(!el||!S)return;const l=goodDays();
+ el.innerHTML=`<h3>หาวันดี 45 วันข้างหน้า</h3><p class="small">เลือกเรื่องที่จะทำ ระบบจะดูวันในทักษาของคุณ ร่วมกับตำแหน่งจันทร์จร แล้วเลือกวันที่เด่นที่สุดให้</p><div class="dchips">${Object.entries(GDP).map(([k,v])=>`<button type="button" class="chip${k===GDPK?' on':''}" data-gdp="${k}" style="--c:#5b8def">${v[0]}</button>`).join('')}</div>
+ ${l.length?`<div class="gdl">${l.map(x=>`<div class="blk"><b>วัน${TDAY[x.wd]}ที่ ${x.dt.getUTCDate()} ${MONTHS[x.dt.getUTCMonth()]}</b><p class="small" style="margin:2px 0">${x.why.join(' · ')}</p><p class="small" style="margin:0">ใส่สี${x.col}เสริมโชค</p></div>`).join('')}</div>`:'<p>ช่วงนี้ไม่มีวันที่เด่นชัดสำหรับเรื่องนี้ ลองเลือกเรื่องอื่น</p>'}
+ <p class="note">สูตรของแอปนี้ใช้วันในทักษาและจันทร์จรเป็นหลัก ไม่ใช่การหาฤกษ์เต็มรูปแบบ งานสำคัญมาก เช่น แต่งงาน ขึ้นบ้านใหม่ ควรให้โหรดูฤกษ์ละเอียดอีกครั้ง</p>`;TW(el)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gdp]');if(!b)return;GDPK=b.dataset.gdp;renderGood()});
+// ---------- ชื่อมงคล (ทักษา) ----------
+const LGRP=[[1,'ะาิีึืุูเแโใไำัอฤฦ็ๅ'],[2,'กขฃคฅฆง'],[3,'จฉชซฌญ'],[4,'ฎฏฐฑฒณ'],[7,'ดตถทธน'],[5,'บปผฝพฟภม'],[8,'ยรลว'],[6,'ศษสหฬฮ']];
+const LMAP={};LGRP.forEach(([n,s])=>[...s].forEach(c=>LMAP[c]=n));
+function nameRead(nm){const tk=S.tk,role=n=>ROLES.find(r=>tk[r[0]]===n),letters=[...nm].filter(c=>LMAP[c]);
+ const per=letters.map(c=>({c,n:LMAP[c],r:role(LMAP[c])}));const kal=per.filter(x=>x.r&&x.r[0]==='kalakini');const good=per.filter(x=>x.r&&['si','det','montri'].includes(x.r[0]));
+ const first=per.find(x=>x.n!==1)||per[0];return {per,kal,good,first}}
+function renderName(){const el=$('namec');if(!el||!S)return;const v=$('nmin')?$('nmin').value:S.name;
+ const r=nameRead(v||'');const kl=LGRP.find(g=>g[0]===S.tk.kalakini);
+ el.innerHTML=`<h3>วิเคราะห์ชื่อตามทักษา</h3><p class="small">อักษรแต่ละตัวมีดาวประจำ ระบบดูว่าอักษรในชื่อตกที่ตำแหน่งไหนในทักษาวันเกิดของคุณ (วัน${TDAY[S.tk.boriwan]})</p>
+ <label>ชื่อหรือนามสกุลที่จะดู<input id="nmin" value="${esc(v||'')}" placeholder="พิมพ์ชื่อภาษาไทย"></label>
+ ${r.per.length?`<div class="nml">${r.per.map(x=>`<span class="nmc ${x.r&&x.r[0]==='kalakini'?'bad':x.r&&['si','det','montri'].includes(x.r[0])?'good':''}"><b>${x.c}</b><small>${x.r?x.r[1]:''}</small></span>`).join('')}</div>
+ <p>${r.kal.length?`มีอักษรกาลกิณี <b>${[...new Set(r.kal.map(x=>x.c))].join(' ')}</b> ตามตำราไม่ควรมีในชื่อ ถ้าตั้งชื่อใหม่ควรเลี่ยง`:'<b>ไม่มีอักษรกาลกิณี</b> ใช้ได้ตามหลักทักษา'} · อักษรเสริมโชค (ศรี เดช มนตรี) ${r.good.length} ตัว${r.first&&r.first.r?` · อักษรนำเป็น${r.first.r[1]} (${r.first.r[2]})`:''}</p>`:'<p class="small">พิมพ์ชื่อภาษาไทยเพื่อดูผล</p>'}
+ <p class="small">อักษรกาลกิณีของคนเกิดวัน${TDAY[S.tk.boriwan]}คือ ${kl?[...kl[1]].filter(c=>!'ะาิีึืุูเแโใไำั็ๅ'.includes(c)).join(' '):'-'}${kl&&kl[0]===1?' (สระทั้งหมด)':''}</p>`;
+ const inp=$('nmin');inp.addEventListener('input',()=>{const pos=inp.selectionStart;renderName();const n2=$('nmin');n2.focus();try{n2.setSelectionRange(pos,pos)}catch(e){}})}
 function renderLuck(){
  const {tk}=S;const c=r=>TCOL[tk[r]];
  const sw=(t,r,sub)=>`<div class="sw" style="--c:${c(r)[1]}"><i></i><div><b>${c(r)[0]}</b><small>${t} · ${sub}</small></div></div>`;
@@ -940,9 +1010,12 @@ function renderLuck(){
 <div class="card lkc"><h3>สีมงคลประจำตัว</h3>${sw('เสริมเงินและเสน่ห์','si','สีของดาวศรี')}${sw('เสริมการงานและอำนาจ','det','สีของดาวเดช')}${sw('เสริมผู้ใหญ่อุปถัมภ์','montri','สีของดาวมนตรี')}${sw('ควรเลี่ยง','kalakini','สีของดาวกาลกิณี')}</div>
 
 <div class="card lkc" id="daycol"></div>
+<div class="card lkc" id="goodc"></div>
+<div class="card lkc" id="namec"></div>
 <div class="card lkc"><h3>เลขมงคล</h3><div class="num"><span>${tk.si}</span><span>${tk.det}</span><span>${tk.montri}</span></div><p>เลขของดาวศรี เดช และมนตรี ใช้เลือกเลขที่ชอบ เช่น ทะเบียนรถหรือเบอร์โทร ตามความเชื่อ คู่เลขแนะนำ <b>${tk.si}${tk.montri}</b> · <b>${tk.det}${tk.si}</b> · <b>${tk.si}${tk.det}${tk.montri}</b></p>${(()=>{const part=(n,r)=>{const k=RELP[r].find(x=>x.includes(String(n)));return k?+k.replace(String(n),''):null};const out=[];for(const [nm,n] of [['ศรี',tk.si],['เดช',tk.det],['มนตรี',tk.montri]]){for(const r of ['mitr','sompon']){const m=part(n,r);if(m&&m!==tk.kalakini)out.push(`<b>${n}${m}</b> (${nm}กับ${RELN[r][0]})`)}}return out.length?`<p>คู่เลขที่เป็นคู่มิตรหรือคู่สมพลกับเลขมงคลของคุณ: ${out.join(' · ')}</p>`:''})()}<p class="small">ควรเลี่ยงเลข ${tk.kalakini} (กาลกิณี)</p></div>
 <div class="card lkc"><h3>วันและทิศมงคล</h3><p>วันเสริมโชคเงิน: <b>วัน${TDAY[tk.si]}</b></p><p>วันขอความช่วยเหลือ: <b>วัน${TDAY[tk.montri]}</b></p><p>วันที่ควรเลี่ยงเริ่มเรื่องใหญ่: <b>วัน${TDAY[tk.kalakini]}</b></p><p>ทิศเสริมโชค: <b>${TDIR[tk.si]}</b> (ทิศของดาวศรี) เหมาะวางโต๊ะทำงานหรือหันหน้าตอนเจรจา</p></div>
 <div class="card lkc"><h3>ผังทักษาของคุณ</h3><div class="tk">${[['utsaha'],['montri'],['kalakini'],['mula'],[null],['boriwan'],['si'],['det'],['ayu']].map(([r])=>{if(!r)return `<div class="ctr"><b style="font-size:15px">${S.bd[0]}</b>เกิดวัน</div>`;const R0=ROLES.find(x=>x[0]===r);return `<div style="--c:${TCOL[tk[r]][1]}"><b>${thn(tk[r])}</b>${R0[1]}</div>`}).join('')}</div><p class="small">${ROLES.map(r=>`${r[1]} = ${TPN[tk[r[0]]]} (${r[2]})`).join(' · ')}</p></div>`;
+ renderGood();renderName();
  renderDayCol();
 }
 
@@ -1017,7 +1090,78 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-stor
  catch(err){openDlg('สร้างภาพไม่สำเร็จ','#c2366b','<p>ลองใหม่อีกครั้ง</p>')}finally{b.disabled=false;b.textContent=old}});
 document.addEventListener('click',async e=>{if(e.target.id==='shgo'&&STORYFILE){try{await navigator.clipboard.writeText(SITE)}catch(err){}try{await navigator.share({files:[STORYFILE]})}catch(err){}}
  if(e.target.id==='shcp'){try{await navigator.clipboard.writeText(SITE);e.target.textContent='คัดลอกลิงก์แล้ว'}catch(err){e.target.textContent=SITE}}});
-function renderDress(){const tk=S.tk;$('dressc').innerHTML=`<div class="card lkc" ><h3>ชุดแต่งตัวเสริมดวง</h3>${outfitHtml(tk)}</div>
+
+// ---------- เข้าใจศัพท์ ----------
+const STDPOS={'เกษตร':d=>KSET[d].map(x=>SIGNS[x]).join(' '),'ประ (ประเกษตร)':d=>KSET[d].map(x=>SIGNS[(x+6)%12]).join(' '),'อุจจ์':d=>SIGNS[UCH[d]],'มหาอุจจ์':d=>MAHAU[d]!=null?`${SIGNS[UCH[d]]} ${MAHAU[d]}°`:'-','นิจ':d=>SIGNS[(UCH[d]+6)%12],'อุจจาวิลาส':d=>SIGNS[(UCH[d]+11)%12],'อุจจาภิมุข':d=>SIGNS[(UCH[d]+1)%12],'มหาจักร':d=>SIGNS[MCHK[d]],'มูลเกษตร':d=>MULA[d]!=null?SIGNS[MULA[d]]:'-','อุดมเกณฑ์':d=>{const lk=LAGK(S.refS);return UDOM[lk][0].includes(d)?UDOM[lk][1].map(h=>'เรือน'+(h+1)).join(' '):'-'},'เรือนเกณฑ์':d=>'เรือน 1 4 7 10','ฆาต':d=>KHAT[LAGK(S.refS)]===d?'ดาวฆาตของลัคนาคุณ':'-','จุลจักร':d=>SIGNS[(MCHK[d]+6)%12],'ราชาโชค':d=>SIGNS[RAJA[d]],'เทวีโชค':d=>SIGNS[(RAJA[d]+6)%12]};
+const STD=[
+ ['เกษตร','บ้านของดาว','ราศีที่ดาวเป็นเจ้าของ เหมือนอยู่บ้านตัวเอง รู้ทางหนีทีไล่ จึงทำงานได้เต็มกำลังและให้ผลดีตามธรรมชาติของดาว',4,'คำนวณให้'],
+ ['ประ (ประเกษตร)','ราศีตรงข้ามบ้าน','ราศีที่อยู่ตรงข้ามกับบ้านของดาว เหมือนต้องไปอยู่บ้านคนที่ไม่ถูกกัน อึดอัด ต้องพยายามมากกว่าปกติ ดาวจึงอ่อนกำลังและให้ผลไม่เต็มที่',1,'คำนวณให้'],
+ ['อุจจ์','ราศีที่ดาวแรงที่สุด','เหมือนนักกีฬาได้ลงสนามที่ถนัดที่สุด ดาวแสดงพลังด้านดีได้สูงสุด เรื่องที่ดาวดวงนั้นดูแลมักโดดเด่น',5,'คำนวณให้'],
+ ['มหาอุจจ์','จุดพีคในราศีอุจจ์','องศาเฉพาะจุดเดียวในราศีอุจจ์ที่ดาวแรงที่สุด เป็นยอดสูงสุดของอุจจ์อีกชั้นหนึ่ง',5,'คำนวณให้'],
+ ['นิจ','ราศีที่ดาวอ่อนแรงที่สุด','ราศีตรงข้ามกับอุจจ์ เหมือนนักกีฬาต้องเล่นนอกตำแหน่ง พลังด้านดีของดาวตกต่ำสุด เรื่องที่ดาวดูแลต้องใช้ความอดทนและการฝึกฝนชดเชย',0,'คำนวณให้'],
+ ['อุจจาวิลาส','กำลังไต่ขึ้นสู่ยอด','ราศีก่อนถึงราศีอุจจ์ ดาวกำลังไต่ขึ้นสู่จุดสูงสุด เริ่มให้คุณ มีแรงมาก เด่นเรื่องการขยับขยายและยกระดับฐานะ',4,'คำนวณให้'],
+ ['อุจจาภิมุข','กำลังลงจากยอด','ราศีถัดจากราศีอุจจ์ ดาวเพิ่งผ่านจุดสูงสุดมา ยังให้คุณอยู่ แต่หย่อนลง ได้มาแบบต้องเหนื่อยก่อน',3,'คำนวณให้'],
+ ['มูลเกษตร','บ้านที่ดาวชอบที่สุด','ในบ้านของดาวเองยังมีราศีที่ดาวทำงานได้ดีเป็นพิเศษ เหมือนห้องทำงานส่วนตัวในบ้าน ดาวมีกำลังมั่นคงและให้ผลดีสม่ำเสมอ',4,'คำนวณให้'],
+ ['อุดมเกณฑ์','เรื่องนั้นจะมีมาก','ดาวบางดวงอยู่ในเรือนที่กำหนดตามประเภทราศีลัคนา (ปัศวะ นระ อัมพุ กีฏะ) ทำให้เรื่องที่ดาวเป็นเจ้าเรือนมีมาก เช่น เจ้าเรือนเงินได้อุดมเกณฑ์ ทายว่ามีเงินมาก ถ้าเป็นเรือนร้ายก็ทายว่าเรื่องร้ายนั้นมากขึ้น',4,'คำนวณให้'],
+ ['เรือนเกณฑ์','อยู่เรือนหลักของชีวิต','ดาวที่อยู่เรือนที่ 1 4 7 หรือ 10 นับจากลัคนา คือเรื่องตัวเอง บ้าน คู่ครอง และการงาน ซึ่งเป็นเสาหลักของชีวิต ดาวในเรือนเหล่านี้จึงส่งผลชัดและเห็นเป็นรูปธรรม',3,'คำนวณให้'],
+ ['ฆาต','ดาวที่ต้องระวังของลัคนานี้','แต่ละประเภทลัคนามีดาวฆาตประจำ ปัศวะคือพฤหัส นระคือเสาร์ อัมพุคืออังคาร กีฏะคือราหู ดาวดวงนี้มักนำเรื่องท้าทายมา โดยเฉพาะเรื่องที่ดาวนั้นเป็นเจ้าเรือน',1,'คำนวณให้'],
+ ['มหาจักร','ดาวโลดโผน แคล้วคลาด','ตำแหน่งที่ให้ผลแบบพลิกแพลง ไม่ธรรมดา ฝ่าอุปสรรคเก่ง แคล้วคลาด มีไหวพริบ ให้ผลเต็มที่เมื่อดาวอยู่ราศีเดียวกับลัคนา',4,'คำนวณให้'],
+ ['จุลจักร','ฝั่งตรงข้ามมหาจักร','อยู่ราศีตรงข้ามกับมหาจักร ให้คุณน้อยกว่ามหาจักร จะเด่นจริงเมื่ออยู่ราศีเดียวกับลัคนาและมีดาวเจ้าบ้านช่วยหนุน',2,'คำนวณให้'],
+ ['ราชาโชค','โชคแบบพระราชา','ได้มาโดยไม่ต้องวิ่งเต้นมาก ผู้ใหญ่เมตตา มีเสน่ห์ เป็นที่นิยม ได้คบคนมีฐานะ',4,'คำนวณให้'],
+ ['เทวีโชค','ฝั่งตรงข้ามราชาโชค','อยู่ราศีตรงข้ามกับราชาโชค ตำรายังตีความต่างกัน บางสายว่าให้คุณน้อยกว่าราชาโชค บางสายว่าโอกาสมักมาช้า ต้องรอจังหวะ',2,'คำนวณให้']];
+const HOUSE_EX=['ตัวคุณ รูปร่าง บุคลิก สุขภาพพื้นฐาน','เงินในกระเป๋า ทรัพย์สิน รายได้ประจำ','พี่น้อง เพื่อน การพูดคุย การเดินทางใกล้','บ้าน ครอบครัว แม่ ที่ดิน รถ','ลูก ความรัก ความสร้างสรรค์ การลงทุน','คู่แข่ง ลูกน้อง หนี้ โรคภัย','คู่ครอง คู่ค้า หุ้นส่วน','การเปลี่ยนแปลงใหญ่ เรื่องที่ทำให้กังวล','โชค ผู้ใหญ่ ศาสนา การเรียนสูง การเดินทางไกล','การงาน ตำแหน่ง ชื่อเสียง','ลาภผล รายได้พิเศษ ความสำเร็จ','รายจ่าย เรื่องลับ ต่างประเทศ การปล่อยวาง'];
+function stdList(d,L){if(UCH[d]==null)return [];const s=sg(L),deg=L-Math.floor(L/30)*30,u=UCH[d],o=[];
+ if(s===u){o.push(MAHAU[d]!=null&&Math.abs(deg-MAHAU[d])<=1?'มหาอุจจ์':'อุจจ์')}
+ if(s===(u+6)%12)o.push('นิจ');if(KSET[d]&&KSET[d].includes(s))o.push('เกษตร');if(KSET[d]&&KSET[d].includes((s+6)%12))o.push('ประ');
+ if(s===(u+11)%12)o.push('อุจจาวิลาส');if(s===(u+1)%12)o.push('อุจจาภิมุข');
+ if(MULA[d]===s)o.push('มูลเกษตร');{const lk=LAGK(CURREF),h=(s-CURREF+12)%12;if(UDOM[lk][0].includes(d)&&UDOM[lk][1].includes(h))o.push('อุดมเกณฑ์');if([0,3,6,9].includes(h))o.push('เรือนเกณฑ์');if(KHAT[lk]===d)o.push('ฆาต')}
+ if(MCHK[d]===s)o.push('มหาจักร');if((MCHK[d]+6)%12===s)o.push('จุลจักร');if(RAJA[d]===s)o.push('ราชาโชค');if((RAJA[d]+6)%12===s)o.push('เทวีโชค');return o}
+function stdOf(d,s){return null}
+function meter(n){return `<span class="mtr" aria-label="กำลัง ${n} จาก 5">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`}
+function renderLearn(){const el=$('learnc');if(!el||!S)return;const pl=S.N.pl.filter(p=>UCH[p.d]!=null);
+ const mine=pl.map(p=>{const s=sg(p.L),st=stdList(p.d,p.L),h=(s-S.refS+12)%12,deg=Math.floor(p.L-s*30);return `<tr><td><b style="color:${PC[p.d]}">${p.n}</b></td><td>${SIGNS[s]} ${deg}°</td><td>${h+1} · ${HOUSES[h]}</td><td>${st.length?`<b>${st.join(' · ')}</b>`:'<span class="small">ปกติ</span>'}</td></tr>`}).join('');
+ el.innerHTML=`
+<div class="card"><h3>อ่านดวงไทยใน 4 ขั้น</h3>
+<p><b>1. ราศี</b> คือท้องฟ้าที่แบ่งเป็น 12 ช่อง เหมือนหน้าปัดนาฬิกา ดาวแต่ละดวงจะอยู่ในช่องใดช่องหนึ่ง</p>
+<p><b>2. ลัคนา</b> คือราศีที่กำลังขึ้นขอบฟ้าทิศตะวันออกตอนคุณเกิด ใช้แทนตัวคุณ เป็นจุดเริ่มนับเรือนทั้ง 12</p>
+<p><b>3. ภพหรือเรือน</b> คือเรื่องในชีวิต 12 เรื่อง นับจากลัคนาเป็นเรือนที่ 1 วนไปตามราศี เช่น เรือนที่ 10 คือการงาน</p>
+<p><b>4. ดาว</b> คือผู้เล่นแต่ละตัว ดาวไปอยู่เรือนไหนก็ส่งผลกับเรื่องนั้น และดาวจะแรงหรืออ่อนขึ้นกับตำแหน่ง ดูหัวข้อมาตรฐานดาวด้านล่าง</p></div>
+<div class="card"><h3>มาตรฐานดาว คือดาวแรงหรืออ่อนแค่ไหน</h3><p class="small">จุดยิ่งเยอะ ดาวยิ่งแสดงด้านดีได้มาก ส่วนด้านที่ดาวดูแลดูได้จากหัวข้อดาวในหน้าผังดวง</p>
+<div class="stdg">${STD.map(([n,sh,ex,lv,c])=>`<div class="blk"><div class="stdh"><b>${n}</b>${meter(lv)}</div><p class="small" style="margin:2px 0 6px"><b>${sh}</b></p><p>${ex}</p><details class="stdt"><summary class="small">ดาวแต่ละดวงได้ตำแหน่งนี้ที่ราศีไหน</summary><p class="small" style="margin:6px 0 0">${['๑','๒','๓','๔','๕','๖','๗','๘'].map(d=>`${P.find(x=>x.d===d).n} ${STDPOS[n](d)}`).join(' · ')}</p></details></div>`).join('')}</div></div>
+<div class="card"><h3>ดาวในดวงของคุณอยู่ตำแหน่งไหน</h3><div class="scroll"><table class="lt"><thead><tr><th>ดาว</th><th>ราศี</th><th>เรือน</th><th>มาตรฐาน</th></tr></thead><tbody>${mine}</tbody></table></div>
+<p class="small">"ปกติ" คือไม่ได้อยู่ตำแหน่งพิเศษ ดาวให้ผลตามธรรมชาติของมันเอง ตารางนี้คำนวณครบทุกตำแหน่งของดาว ๑–๘ ดาวดวงเดียวอาจได้หลายตำแหน่งพร้อมกัน เช่น เกษตรและมหาจักร มหาอุจจ์นับเมื่อดาวอยู่ห่างองศามหาอุจจ์ไม่เกิน 1 องศา</p></div>
+<div class="card"><h3>12 เรือน (ภพ) คือ 12 เรื่องในชีวิต</h3><div class="scroll"><table class="lt"><thead><tr><th>เรือน</th><th>ชื่อ</th><th>เรื่องที่ดู</th><th>ของคุณ</th></tr></thead><tbody>${HOUSES.map((h,i)=>`<tr><td>${i+1}</td><td><b>${h}</b></td><td>${HOUSE_EX[i]}</td><td>${SIGNS[(S.refS+i)%12]}</td></tr>`).join('')}</tbody></table></div></div>
+<div class="card"><h3>ดาว 10 ดวง</h3><div class="stdg">${P.map(p=>`<div class="blk"><b style="color:${PC[p.d]||'inherit'}">${p.d} ${p.n}</b><p>${p.f}</p></div>`).join('')}</div></div>
+<div class="card"><h3>อภิธานศัพท์</h3><dl class="gls">${GLOSS.slice().sort((a,b)=>a[0].localeCompare(b[0],'th')).map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('')}<dt>สมผุส</dt><dd>ตำแหน่งของดาวเป็นองศา เช่น ราศีมีน 22 องศา</dd><dt>ดวงจร</dt><dd>ตำแหน่งดาวบนฟ้า ณ วันที่ดู ใช้ทายช่วงเวลา</dd><dt>อันโตนาที</dt><dd>วิธีคำนวณลัคนาแบบไทย จากเวลาดวงอาทิตย์ขึ้นและเวลาที่แต่ละราศีใช้ขึ้นขอบฟ้า</dd></dl></div>
+<p class="note">คำอธิบายมาตรฐานดาวเรียบเรียงจากตำราโหราศาสตร์ไทยหลายสำนัก บางตำแหน่งแต่ละสำนักตีความต่างกัน</p>`;
+ TW(el)}
+document.addEventListener('click',e=>{const a=e.target.closest('dialog a[href^="#"]');if(a&&dlg.open)dlg.close()});
+
+// ---------- Personal Color ----------
+const PCSEA={spring:['Spring','ฤดูใบไม้ผลิ','ผิวโทนอุ่น สว่างสดใส เหมาะกับสีอุ่นที่สว่างและสด เช่น พีช คอรัล เหลืองครีม เขียวอ่อน'],summer:['Summer','ฤดูร้อนแบบยุโรป','ผิวโทนเย็น นุ่มนวล เหมาะกับสีเย็นที่อ่อนและหม่น เช่น ชมพูดัสตี้ ลาเวนเดอร์ ฟ้าเทา เทาอ่อน'],autumn:['Autumn','ฤดูใบไม้ร่วง','ผิวโทนอุ่น ลึกและนุ่ม เหมาะกับสีอุ่นที่เข้มและหม่น เช่น มัสตาร์ด เทอร์ราคอตต้า มะกอก น้ำตาล อูฐ'],winter:['Winter','ฤดูหนาว','ผิวโทนเย็น คอนทราสต์สูง เหมาะกับสีเย็นที่ชัดหรือเข้ม เช่น กรมท่า ขาวสะอาด ดำ แดงไวน์ น้ำเงินเข้ม']};
+const PCSKINC={1:['#f2d6c2','#dcb59c'],2:['#e8c39e','#cfa47f'],3:['#d0a07a','#b4825e'],4:['#a87652','#8a5d3e']};
+let PCS=null;try{PCS=JSON.parse(localStorage.getItem('chmn-pc')||'null')}catch(e){}
+function pcFit(h,sea){if(!sea)return .5;const i=hexInfo(h),L=i.lum,S2=i.s,wm=i.s<.12?.5:(i.hu<75||i.hu>320)?1:(i.hu>150&&i.hu<300)?0:.5;
+ const T={spring:[1,.68,.6],summer:[0,.62,.28],autumn:[1,.35,.35],winter:[0,.3,.7]}[sea];
+ const w=1-Math.abs(wm-T[0]),l=1-Math.min(1,Math.abs(L-T[1])/.45),c=i.s<.12?.7:1-Math.min(1,Math.abs(S2-T[2])/.6);
+ return Math.max(0,Math.min(1,(i.s<.12?.25:.45)*w+(i.s<.12?.5:.3)*l+.25*c))}
+function pcSeason(a){let warm=0;warm+={warm:1,cool:-1,neu:0}[a.vein]||0;warm+={gold:1,silver:-1,both:0}[a.metal]||0;warm+={burn:-1,mid:0,tan:1}[a.sun]||0;
+ const deep=(+a.skin>=3?1:0)+(a.sun==='tan'?.5:0),con={high:1,mid:0,low:-1}[a.con]||0;
+ if(warm>0)return (deep<1&&con>=0)?'spring':'autumn';if(warm<0)return (con>0||deep>=1)?'winter':'summer';
+ return deep>=1?(con>0?'winter':'autumn'):(con>0?'spring':'summer')}
+function pcCard(){const a=PCS||{},Q=[['vein','เส้นเลือดที่ข้อมือดูเป็นสีอะไร',[['warm','เขียว'],['cool','ม่วงหรือน้ำเงิน'],['neu','ปนกัน บอกไม่ได้']]],['metal','ใส่เครื่องประดับแบบไหนแล้วหน้าดูสว่าง',[['gold','ทอง'],['silver','เงิน'],['both','ได้ทั้งคู่']]],['sun','ผิวโดนแดดแล้วเป็นอย่างไร',[['burn','แดง ไหม้ง่าย'],['mid','ไหม้นิดหน่อยแล้วคล้ำ'],['tan','คล้ำง่าย ไม่ค่อยไหม้']]],['skin','ระดับสีผิว',[['1','ขาว'],['2','ขาวเหลือง'],['3','สองสี'],['4','ผิวเข้ม']]],['con','สีผมและสีตาตัดกับผิวแค่ไหน',[['high','ตัดกันชัด'],['mid','ปานกลาง'],['low','กลมกลืนกับผิว']]]];
+ const done=Q.every(q=>a[q[0]]);const sea=PCS&&PCS.sea;
+ const best=sea?PAL.filter(x=>!x.met).map(x=>({x,f:pcFit(x.h,sea)})).sort((p,q)=>q.f-p.f):[];
+ return `<div class="card lkc" id="pcc"><h3>Personal Color สีที่เข้ากับผิวคุณ</h3><p class="small">ตอบ 5 ข้อ ระบบจะหาโทนสีที่ทำให้หน้าดูสว่าง แล้วนำไปใช้คู่กับสีมงคลในห้องแต่งตัว เช่น สีมงคลเป็นเขียว คนโทน Autumn จะได้เขียวมะกอก ส่วนคนโทน Summer จะได้เขียวเซจ</p>
+ ${Q.map(([k,q,opts])=>`<div class="pcq"><b>${q}</b><div class="dchips">${opts.map(([v,l])=>`<button type="button" class="chip${a[k]===v?' on':''}" data-pcq="${k}" data-pcv="${v}" style="--c:#b8653d">${l}</button>`).join('')}</div></div>`).join('')}
+ <div class="pcq"><b>หรือรู้โทนของตัวเองอยู่แล้ว</b><div class="dchips">${Object.entries(PCSEA).map(([k,v])=>`<button type="button" class="chip${sea===k?' on':''}" data-pcs="${k}" style="--c:#8f7ad8">${v[0]}</button>`).join('')}${sea?'<button type="button" class="chip" data-pcs="" style="--c:#999">ไม่ใช้</button>':''}</div></div>
+ ${sea?`<div class="blk" style="margin-top:10px"><b>คุณเป็นโทน ${PCSEA[sea][0]} (${PCSEA[sea][1]})</b><p>${PCSEA[sea][2]}</p><p class="small" style="margin:8px 0 4px">สีที่เข้ากับผิวคุณที่สุด</p><div class="pcsw">${best.slice(0,10).map(({x})=>`<span title="${x.n}" style="background:${x.h}"><i>${x.n}</i></span>`).join('')}</div><p class="small" style="margin:8px 0 4px">สีที่ควรเลี่ยงใกล้หน้า (ใช้เป็นกางเกงหรือรองเท้าได้)</p><div class="pcsw">${best.slice(-6).map(({x})=>`<span title="${x.n}" style="background:${x.h}"><i>${x.n}</i></span>`).join('')}</div></div>`:(done?'':'<p class="small">ตอบให้ครบ 5 ข้อเพื่อดูผล</p>')}
+ <p class="note">Personal Color เป็นแนวทางเลือกสีจากโทนผิว ผลจากแบบสอบถามเป็นการประมาณ ถ้าลองผ้าสีจริงข้างหน้าใต้แสงธรรมชาติจะแม่นที่สุด</p></div>`}
+function pcSave(){try{localStorage.setItem('chmn-pc',JSON.stringify(PCS))}catch(e){}}
+document.addEventListener('click',e=>{const q=e.target.closest('[data-pcq]'),s=e.target.closest('[data-pcs]');if(!q&&!s)return;
+ PCS=PCS||{};if(q){PCS[q.dataset.pcq]=q.dataset.pcv;const ks=['vein','metal','sun','skin','con'];if(ks.every(k=>PCS[k]))PCS.sea=pcSeason(PCS)}else{PCS.sea=s.dataset.pcs||null}
+ pcSave();const c=$('pcc');if(c){c.outerHTML=pcCard();TW($('pcc'))}if(DRS){drAuto();drRender()}});
+function renderDress(){const tk=S.tk;$('dressc').innerHTML=`${pcCard()}<div class="card lkc" ><h3>ชุดแต่งตัวเสริมดวง</h3>${outfitHtml(tk)}</div>
 <div class="card lkc" ><h3>ห้องแต่งตัว เลือกสีเองได้ทีละชิ้น</h3><p class="small">เลือกโอกาส แบบ และสีของแต่ละชิ้นได้เอง ชิ้นที่เลือกสีเองจะถูกล็อกไว้ แล้วกด "จับคู่สีให้" ระบบจะเลือกสีชิ้นที่เหลือให้เข้ากัน โดยดูความสว่าง โทนร้อนเย็น สีกลางเอิร์ธโทน และเลี่ยงสีกาลกิณี</p><div id="dr"></div></div>`}
 function renderSelf(){
  const {R,refS,refName,moonS}=S,wk=S.worst,best=S.best;
@@ -1059,11 +1203,12 @@ function renderChart(){
  $('chart').innerHTML=`<svg viewBox="-205 -205 410 410" role="img" aria-label="ผังดวงวงกลม">${g}</svg>`;
  renderConj();
  $('legend').innerHTML=`<span>ตัวดำ = ดาวกำเนิด</span><span class="t">ตัวน้ำเงิน = ดาวจร</span><span class="l">ล = ลัคนา</span><span>${P.map(p=>p.d+' '+p.n).join(' · ')}</span>`;
- const tbl=(el,res,withAsc)=>{const rows=[];if(withAsc&&!unk)rows.push(`<tr data-k="ล" data-w="n" tabindex="0"><td><span class="pn" style="color:var(--acc)">ล</span>ลัคนา</td><td>${SIGNS[lagS]}</td><td>${dm(res.asc)}</td><td>ตนุ</td><td>${nav(res.asc)}</td><td>${nak(res.asc)}</td></tr>`);
-  res.pl.forEach(p=>{const s=sg(p.L);rows.push(`<tr data-k="${p.d}" data-w="${el.id==='tn'?'n':'t'}" tabindex="0"><td><span class="pn" style="color:${PC[p.d]}">${p.d}</span>${p.n}${p.rx?' <span class="rx">(พ)</span>':''}</td><td>${SIGNS[s]}</td><td>${dm(p.L)}</td><td>${HOUSES[(s-refS+12)%12]}</td><td>${nav(p.L)}</td><td>${esc(p.nk||nak(p.L))}</td></tr>`)});
-  el.innerHTML='<thead><tr><th>ดาว</th><th>ราศี</th><th>องศา</th><th>ภพ</th><th>นวางค์</th><th>ฤกษ์</th></tr></thead><tbody>'+rows.join('')+'</tbody>'};
+ const tbl=(el,res,withAsc)=>{const rows=[];if(withAsc&&!unk)rows.push(`<tr data-k="ล" data-w="n" tabindex="0"><td><span class="pn" style="color:var(--acc)">ล</span>ลัคนา</td><td>${SIGNS[lagS]}</td><td>${dm(res.asc)}</td><td>ตนุ</td><td></td><td>${nav(res.asc)}</td><td>${nak(res.asc)}</td></tr>`);
+  res.pl.forEach(p=>{const s=sg(p.L);rows.push(`<tr data-k="${p.d}" data-w="${el.id==='tn'?'n':'t'}" tabindex="0"><td><span class="pn" style="color:${PC[p.d]}">${p.d}</span>${p.n}${p.rx?' <span class="rx">(พ)</span>':''}</td><td>${SIGNS[s]}</td><td>${dm(p.L)}</td><td>${HOUSES[(s-refS+12)%12]}</td><td class="stdc">${stdList(p.d,p.L).join(' ')}</td><td>${nav(p.L)}</td><td>${esc(p.nk||nak(p.L))}</td></tr>`)});
+  el.innerHTML='<thead><tr><th>ดาว</th><th>ราศี</th><th>องศา</th><th>ภพ</th><th>มาตรฐาน</th><th>นวางค์</th><th>ฤกษ์</th></tr></thead><tbody>'+rows.join('')+'</tbody>'};
  tbl($('tn'),N,true);tbl($('tt'),T,false);
- $('gal').innerHTML=N.pl.map(p=>{const s=sg(p.L),h=(s-refS+12)%12;return `<button type="button" class="pbtn2" data-k="${p.d}" data-w="n" style="border:1px solid ${PC[p.d]}"><img src="${pimg(p.d)}" alt="${p.n}" loading="lazy"><b style="color:${PC[p.d]}">${p.d} ${p.n}</b><small>ราศี${SIGNS[s]} ภพ${HOUSES[h]}<br>สี${PREF[p.d][2]}</small></button>`}).join('');
+ $('gal').innerHTML=N.pl.map(p=>{const s=sg(p.L),h=(s-refS+12)%12;return `<button type="button" class="pbtn2" data-k="${p.d}" data-w="n" style="border:1px solid ${PC[p.d]}"><img src="${pimg(p.d)}" alt="${p.n}" loading="lazy"><b style="color:${PC[p.d]}">${p.d} ${p.n}</b><small>ราศี${SIGNS[s]} ภพ${HOUSES[h]}<br>สี${PREF[p.d][2]}</small>${stdList(p.d,p.L).length?`<span class="gstd">${stdList(p.d,p.L).join(' · ')}</span>`:''}</button>`}).join('');
+ $('stdchart').innerHTML=`<b>มาตรฐานดาวในดวงคุณ</b> <a href="#learn" class="small">ความหมาย</a><div class="stdchips">${N.pl.filter(p=>stdList(p.d,p.L).length).map(p=>{const v=stdScore(p.d,p.L);return `<button type="button" class="sch ${v>=1?'g':v<=-1?'b':''}" data-k="${p.d}" data-w="n" style="--c:${PC[p.d]}"><b>${p.d} ${p.n}</b> ${stdList(p.d,p.L).join(' · ')}</button>`}).join('')}</div>`;
 }
 
 
@@ -1088,6 +1233,7 @@ function showPlanet(k,w){
  openDlg(`${k} ${p.n}${w==='t'?' (จร)':''}`,isA?'#ec6f9b':PC[k],
   (isA?'':`<img src="${pimg(k)}" alt="ภาพดาว${p.n}" style="width:100%;max-height:260px;object-fit:contain;border-radius:14px;background:#120f1c">`)+blk('ดาวนี้หมายถึง',isA?info[0]:`${PREF[k][3]}${PREF[k][1]?' · ธาตุ'+PREF[k][1]:''} · สีประจำดาว${PREF[k][2]} · ชื่อเดิม ${PREF[k][0]}`)+blk('ตำแหน่งในดวง',mine)+blk('แปลผล',interp,1)+
   blk('มุมจิตวิทยา',`${info[1]} ในดวงคุณแสดงออกผ่านเรื่อง${HDOM[h]}`)+
+  (!isA&&stdList(k,p.L).length?blk('มาตรฐานดาว',stdList(k,p.L).map(x=>{const it=STD.find(y=>y[0].startsWith(x));return `<strong>${x}</strong> (${it?it[1]:''})`}).join('<br>')+'<br><a href="#learn" class="small">อ่านความหมายที่แถบเข้าใจศัพท์</a>'):'')+
   (!isA&&ruled(k).length?blk('เป็นเจ้าเรือน',ruled(k).map(x=>`ภพ${HOUSES[x]} (${HDOM[x]})`).join(' และ ')+` ดาวนี้จึงนำเรื่องเหล่านี้ไปแสดงผลที่ภพ${HOUSES[h]}`):'')+
   (()=>{if(isA)return '';const o=src.pl.filter(x=>x.d!==k&&sg(x.L)===s);return o.length?blk('กุมกับ',o.map(x=>`${x.n}: ${CJ[cjKey(k,x.d)]||'พลังสองดาวผสมกัน'}`).join(' · ')):''})()+
   blk('รู้ไหม (ดาราศาสตร์)',info[2])+
@@ -1119,7 +1265,7 @@ function showSign(i){
   blk('เจ้าเรือน',`ดาว${lp.n} ไปอยู่ภพ${HOUSES[lh]} เรื่อง${HDOM[h]}จึงเชื่อมกับ${HDOM[lh]}`)+
   (nat.length>1?conjCard({s:i,ps:nat}).replace('class="card cj"','class="blk"'):'')+`<div class="blk"><b>ดาวในช่องนี้ (แตะเพื่อดูความหมาย)</b><p>${[...nat.map(p=>btn(p,'n')),...tr.map(p=>btn(p,'t'))].join(' ')||'ไม่มีดาว'}</p></div>`);
 }
-document.addEventListener('click',e=>{if(!S)return;const r=e.target.closest('tr[data-k],.pbtn,.pbtn2');if(r){showPlanet(r.dataset.k,r.dataset.w);return}const c=e.target.closest('.cell[data-s],.wedge[data-s]');if(c)showSign(+c.dataset.s)});
+document.addEventListener('click',e=>{if(!S)return;const r=e.target.closest('tr[data-k],.pbtn,.pbtn2,button.sch[data-k]');if(r){showPlanet(r.dataset.k,r.dataset.w);return}const c=e.target.closest('.cell[data-s],.wedge[data-s]');if(c)showSign(+c.dataset.s)});
 document.addEventListener('keydown',e=>{if(!S||(e.key!=='Enter'&&e.key!==' '))return;const r=e.target.closest&&e.target.closest('tr[data-k]');if(r){e.preventDefault();showPlanet(r.dataset.k,r.dataset.w)}const c=e.target.closest&&e.target.closest('.cell[data-s],.wedge[data-s]');if(c){e.preventDefault();showSign(+c.dataset.s)}});
 
 
@@ -1312,11 +1458,30 @@ const TH=/[฀-๿]/;
 function chunks(ph){if(!SEG)return [ph];let w;try{w=[...SEG.segment(ph)].map(s=>s.segment)}catch(e){return [ph]}if(w.join('')!==ph)return [ph];let ch=true;
  while(ch){ch=false;for(let i=0;i<w.length-1;i++){const j=w[i]+w[i+1];if(COMP.has(j)||(TPRE.has(w[i])&&TH.test(w[i+1]))){w.splice(i,2,j);ch=true;break}}}
  return w.join('')===ph?w:[ph]}
-function TW(root){if(!root)return;const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||!TH.test(n.data))return NodeFilter.FILTER_REJECT;if(p.closest('script,style,svg,select,option,textarea,.nw,.tw'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT}});
+
+const HSHORT=['ตัวตน','เงินทอง','พี่น้อง เพื่อน การสื่อสาร','บ้าน ครอบครัว','ลูก ความรัก การลงทุน','คู่แข่ง ลูกน้อง สุขภาพ','คู่ครอง หุ้นส่วน','ความเปลี่ยนแปลง','โชค ผู้ใหญ่ การเดินทาง','การงาน ชื่อเสียง','ลาภ รายได้','รายจ่าย เรื่องลับ'];
+const GLOSS=[...HOUSES.map((h,i)=>['ภพ'+h,`เรือนที่ ${i+1} เรื่อง${HSHORT[i]}`,HSHORT[i].split(' ')[0]]),
+ ['ศุภเคราะห์','ดาวฝ่ายให้คุณ'],['บาปเคราะห์','ดาวฝ่ายให้โทษ'],['ดาวจร','ตำแหน่งดาวบนฟ้าตอนนี้'],['ดาวกำเนิด','ตำแหน่งดาวตอนเกิด'],['ดาวกุม','ดาวอยู่ราศีเดียวกัน'],
+ ['เจ้าเรือนลัคนา','ดาวที่ดูแลราศีลัคนา'],['เจ้าเรือน','ดาวที่ดูแลราศีนั้น'],['ลัคนา','ราศีที่ขึ้นขอบฟ้าตอนเกิด ใช้แทนตัวคุณ'],['ทักษา','การจัดดาว 8 ดวงตามวันเกิด'],['กาลกิณี','สิ่งที่ควรเลี่ยง'],
+ ['สมผุส','ตำแหน่งองศาของดาว'],['นวางค์','ราศีย่อย 1 ใน 9 ส่วน'],['ฤกษ์','กลุ่มดาวที่จันทร์อยู่ตอนเกิด'],['ดาวพักร์','ดาวที่ดูเหมือนเดินถอยหลัง'],['เล็ง','ดาวอยู่ตรงข้ามกัน'],['ตรีโกณ','ดาวทำมุมส่งเสริมกัน'],
+ ['คู่มิตร','เลขที่เข้ากันดี'],['คู่สมพล','เลขที่ส่งเสริมกัน'],['คู่ธาตุ','เลขธาตุเดียวกัน'],['คู่ศัตรู','เลขที่ขัดกัน']].sort((a,b)=>b[0].length-a[0].length);
+const GLRE=new RegExp(GLOSS.map(g=>g[0]).join('|'),'g'),GLM=Object.fromEntries(GLOSS.map(g=>[g[0],g]));
+let GLSEEN=new WeakMap();
+function glossSegs(n){const s=n.data,p=n.parentElement;if(!p||p.closest('h1,h2,h3,h4,th,td,button,label,summary,.tag,.chip,.gl,nav,header,.drs,.sc,[data-page=learn]'))return [[s]];
+ const sec=p.closest('section.page,dialog')||document.body;let seen=GLSEEN.get(sec);if(!seen){seen=new Set();GLSEEN.set(sec,seen)}
+ const out=[];let last=0,m;GLRE.lastIndex=0;
+ while((m=GLRE.exec(s))){const term=m[0],g=GLM[term],end=m.index+term.length,after=s.slice(end,end+40);
+  if(seen.has(term))continue;seen.add(term);
+  if(/^\s*\(/.test(after)||(g[2]&&after.includes(g[2])))continue;
+  out.push([s.slice(last,end)]);out.push([g[1],'gl']);if(s[end]&&!/\s/.test(s[end]))out.push([' ']);last=end}
+ out.push([s.slice(last)]);return out}
+function wrapInto(frag,text,cls){const parts=text.split(/(\s+)/);
+ for(const part of parts){if(!part)continue;if(/^\s+$/.test(part)||!TH.test(part)){frag.append(part);continue}
+  let cs=part.length<=16?[part]:chunks(part);if(cs.join('')!==part)cs=[part];cs.forEach((c,i)=>{const s=document.createElement('span');s.className='nw';s.textContent=c;frag.append(s);if(i<cs.length-1)frag.append(document.createElement('wbr'))})}}
+function TW(root){if(!root)return;GLSEEN=new WeakMap();const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||!TH.test(n.data))return NodeFilter.FILTER_REJECT;if(p.closest('script,style,svg,select,option,textarea,.nw,.tw'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT}});
  const ns=[];while(tw.nextNode())ns.push(tw.currentNode);
- for(const n of ns){const frag=document.createDocumentFragment();const parts=n.data.split(/(\s+)/);
-  for(const part of parts){if(!part)continue;if(/^\s+$/.test(part)||!TH.test(part)){frag.append(part);continue}
-   let cs=part.length<=16?[part]:chunks(part);if(cs.join('')!==part)cs=[part];cs.forEach((c,i)=>{const s=document.createElement('span');s.className='nw';s.textContent=c;frag.append(s);if(i<cs.length-1)frag.append(document.createElement('wbr'))})}
+ for(const n of ns){const frag=document.createDocumentFragment();
+  for(const [txt,cls] of glossSegs(n)){if(!txt)continue;if(cls){const g=document.createElement('span');g.className='gl';frag.append(' ');g.append('(');wrapInto(g,txt);g.append(')');frag.append(g)}else wrapInto(frag,txt)}
   const w=document.createElement('span');w.className='tw';w.append(frag);n.replaceWith(w)}}
 
 // ---------- ช่วงดาวย้าย ----------
@@ -1351,7 +1516,9 @@ async function startScan(){
 function periods(p){const out=[];let cur={s:START[p].s,from:null};for(const c of CH[p]){out.push({...cur,to:c.n-1});cur={s:c.s,from:c.n}}out.push({...cur,to:null});return out}
 const prange=(f,t)=>`${f==null?'ก่อนหน้านี้':tdate(...fromN(f))} – ${t==null?'หลังจากนี้':tdate(...fromN(t))}`;
 function signOn(p,n){let s=START[p].s;for(const c of CH[p]){if(c.n<=n)s=c.s;else break}return s}
-function segScore(n){const items=[];let sc=0;for(const p of SCAN){const h=(signOn(p,n)-S.refS+12)%12,g=GOODH[p].includes(h);const w=WT[p][g?0:1];sc+=w;items.push({p,h,g,w})}return {sc,items}}
+function trStd(p,s){return UCH[p]==null?[]:stdList(p,s*30+15).filter(x=>!['มหาอุจจ์','ฆาต','อุดมเกณฑ์'].includes(x))}
+function trStdW(p,s){const l=trStd(p,s);return l.length?Math.max(-1,Math.min(1.2,l.reduce((a,x)=>a+(STDW[x]||0),0)*.4)):0}
+function segScore(n){const items=[];let sc=0;for(const p of SCAN){const s=signOn(p,n),h=(s-S.refS+12)%12,g=GOODH[p].includes(h);const w=WT[p][g?0:1]+trStdW(p,s);sc+=w;items.push({p,h,g,w,st:trStd(p,s)})}return {sc,items}}
 const sc5=sc=>sc>=3?4:sc>=1?3:sc>=-1?2:sc>=-3?1:0;const s1=sc=>Math.max(5,Math.min(98,Math.round(50+sc*8)));
 const SCOL=['#f4a259','#f6c177','#b8b8c8','#7fd1ae','#4fb88a'];
 const SLBL=['ต้องระวัง','ต้องใส่ใจ','ทรงตัว','ดี','ดีมาก'];
@@ -1381,7 +1548,7 @@ function renderTime(){
  $('qs').innerHTML=qs.map(q=>{const t=sc5(q.sc);return `<div class="card q" style="--c:${SCOL[t]}"><small class="small">${TMON[q.qm-1]}–${TMON[q.qm+1]} ${q.qy+543}</small><span class="sc">${s1(q.sc)}</span><b>${SLBL[t]}</b><p><b>เด่น:</b> ${q.best?`${pName(q.best.p)}จรภพ${HOUSES[q.best.h]} ${trText(q.best.p,q.best.h,q.best.g)}`:''}</p><p><b>ระวัง:</b> ${q.worst&&q.worst.w<0?`${pName(q.worst.p)}จรภพ${HOUSES[q.worst.h]} ${trText(q.worst.p,q.worst.h,q.worst.g)}`:'ไม่มีดาวร้ายเด่นในช่วงนี้'}</p></div>`}).join('');
  // big planets
  $('pls').innerHTML=['๕','๗','๘','๙','๐','๓'].map(p=>{const ps=periods(p).filter(x=>(x.to==null||x.to>=today-1)&&(x.from==null||x.from<=today+730)).slice(0,p==='๓'?6:4);
-  return `<div class="card pl" style="--c:${PC[p]}"><h3><span class="pn2">${p}</span>${pName(p)}ย้ายราศี</h3>${ps.map(x=>{const h=(x.s-S.refS+12)%12,g=GOODH[p].includes(h),now=(x.from==null||x.from<=today)&&(x.to==null||x.to>=today);return `<div class="per${now?' now':''}"><span class="dt">${prange(x.from,x.to)}${now?' · ตอนนี้':''}</span><p><b>ราศี${SIGNS[x.s]} ภพ${HOUSES[h]}</b> <span class="tag ${g?'g':'b'}">${g?'ส่งเสริม':'ระวัง'}</span> ${trText(p,h,g)}</p></div>`}).join('')}</div>`}).join('');
+  return `<div class="card pl" style="--c:${PC[p]}"><h3><span class="pn2">${p}</span>${pName(p)}ย้ายราศี</h3>${ps.map(x=>{const h=(x.s-S.refS+12)%12,g=GOODH[p].includes(h),now=(x.from==null||x.from<=today)&&(x.to==null||x.to>=today);return `<div class="per${now?' now':''}"><span class="dt">${prange(x.from,x.to)}${now?' · ตอนนี้':''}</span><p><b>ราศี${SIGNS[x.s]} ภพ${HOUSES[h]}</b> <span class="tag ${g?'g':'b'}">${g?'ส่งเสริม':'ระวัง'}</span>${trStd(p,x.s).length?` <span class="tag n">${trStd(p,x.s).join(' · ')}</span>`:''} ${trText(p,h,g)}${trStd(p,x.s).length?` ดาวได้ตำแหน่ง${trStd(p,x.s).map(y=>`${y} (${STDSH[y]})`).join(' ')}`:''}</p></div>`}).join('')}</div>`}).join('');
 }
 
 let WK=[];
@@ -1399,7 +1566,7 @@ function drawEgy(){if(!WK.length)return;
 }
 document.getElementById('egy').addEventListener('click',e=>{const r=e.target.closest('rect[data-wi]');if(!r)return;const w=WK[+r.dataset.wi],seg=segScore(w.n),t=sc5(w.sc);
  const items=[...seg.items].sort((a,b)=>Math.abs(b.w)-Math.abs(a.w));
- openDlg(`${tdate(...fromN(w.n))} – ${tdate(...fromN(w.n+2))}`,SCOL[t],blk('คะแนนช่วงนี้',`${s1(w.sc)}/100 · ${SLBL[t]}`,1)+items.map(it=>blk(`${pName(it.p)}จรราศี${SIGNS[signOn(it.p,w.n)]} ภพ${HOUSES[it.h]} · ${it.g?'ส่งเสริม':'ระวัง'}`,trText(it.p,it.h,it.g))).join(''))});
+ openDlg(`${tdate(...fromN(w.n))} – ${tdate(...fromN(w.n+2))}`,SCOL[t],blk('คะแนนช่วงนี้',`${s1(w.sc)}/100 · ${SLBL[t]}`,1)+items.map(it=>blk(`${pName(it.p)}จรราศี${SIGNS[signOn(it.p,w.n)]} ภพ${HOUSES[it.h]} · ${it.g?'ส่งเสริม':'ระวัง'}`,trText(it.p,it.h,it.g)+(it.st&&it.st.length?` ช่วงนี้ดาวได้ตำแหน่ง${it.st.map(x=>`${x} (${STDSH[x]})`).join(' ')}`:''))).join(''))});
 function fillWhen(){
  if(!SCANNED||!S)return;const today=TODAYN;
  for(const a of AREAS){const el=$('when-'+a.id);if(!el)continue;
@@ -1423,6 +1590,9 @@ function runLove(){
  const md=(m2-m1+12)%12;
  if([0].includes(md)){sc+=10;pos.push('จันทร์อยู่ราศีเดียวกัน อารมณ์และความรู้สึกไปในทางเดียวกัน')}else if([4,8].includes(md)){sc+=15;pos.push('จันทร์เป็นตรีโกณกัน อยู่ด้วยกันแล้วสบายใจ')}else if([2,10].includes(md)){sc+=8;pos.push('จันทร์เป็นโยคกัน คุยกันรู้เรื่อง')}else if(md===6){sc+=3;pos.push('จันทร์เล็งกัน ดึงดูดกันแรงแต่มองต่างมุม')}else if([5,7].includes(md)){sc-=8;neg.push('จันทร์อยู่ในตำแหน่งหกแปดกัน อารมณ์มักสวนทาง ต้องใช้ความเข้าใจมาก')}else{neg.push('จันทร์ทำมุมฉากกัน มีเรื่องให้ปรับตัวเป็นระยะ')}
  const v2=sg(Q.pl[5].L);if((v2-a1+12)%12===6||v2===a1){sc+=8;pos.push('ศุกร์ของอีกฝ่ายตกภพที่สำคัญต่อคุณ มีแรงดึงดูดทางใจชัดเจน')}
+ {const me=S.N.pl.find(p=>p.d==='๖'),ot=Q.pl.find(p=>p.d==='๖'),cr=CURREF;const l1=stdList('๖',me.L),v1=stdScore('๖',me.L);CURREF=a2;const l2=stdList('๖',ot.L),v2s=stdScore('๖',ot.L);CURREF=cr;
+  const say=(who,l,v)=>{if(!l.length)return;if(v>=1){sc+=4;pos.push(`ดาวศุกร์ (ความรัก) ของ${who}ได้ตำแหน่ง${l.join(' ')} มีเสน่ห์และให้ความรักได้ดี`)}else if(v<=-1){sc-=4;neg.push(`ดาวศุกร์ (ความรัก) ของ${who}ได้ตำแหน่ง${l.join(' ')} แสดงความรักไม่ค่อยเก่ง อีกฝ่ายต้องใจเย็นและพูดกันตรง ๆ`)}};
+  say('คุณ',l1,v1);say(esc(pn),l2,v2s)}
  const role=ROLES.find(r=>S.tk[r[0]]===(Q.H.taksa.boriwan));
  const brs=relOf(S.tk.boriwan,Q.H.taksa.boriwan);
  if(brs.length){const bad=brs.includes('satru');sc+=bad?(brs.length>1?-3:-8):8;(bad?neg:pos).push(`ดาวประจำวันเกิดของคุณ (${TPN[S.tk.boriwan]}) กับของ${esc(pn)} (${TPN[Q.H.taksa.boriwan]}) เป็น${relText(brs)}`)}else if(S.tk.boriwan===Q.H.taksa.boriwan){sc+=5;pos.push('เกิดวันเดียวกัน จังหวะชีวิตคล้ายกัน')}
@@ -1438,12 +1608,34 @@ ${unk?'<p class="small">ไม่ทราบเวลาเกิดของ�
  TW($('lv'));$('lring').style.setProperty('--p',sc);animNum($('lpct'),sc);
 }
 
+
+// ---------- profiles & personal link ----------
+const PKEY='chmn-profiles';
+function getForm(){return {n:$('name').value.trim(),y:$('y').value,m:$('m').value,d:$('d').value,t:$('bt').value,u:$('unk').checked?1:0,p:$('prov').value,a:$('amp').value,s:SEX}}
+function setForm(o){if(!o)return;if(o.n!=null)$('name').value=o.n;if(o.y)$('y').value=o.y;if(o.m!=null)$('m').value=o.m;if(o.d!=null)$('d').value=o.d;if(o.t)$('bt').value=o.t;$('unk').checked=!!+o.u;$('bt').disabled=!!+o.u;
+ if(o.p&&AMP[o.p]){$('prov').value=o.p;fillAmp(o.a)}if(o.s==='m'||o.s==='f'){SEX=o.s;try{localStorage.setItem('thai-horo-sex',SEX)}catch(e){}}}
+function loadProfs(){try{return JSON.parse(localStorage.getItem(PKEY)||'[]')}catch(e){return []}}
+function saveProfs(l){try{localStorage.setItem(PKEY,JSON.stringify(l))}catch(e){}}
+function profLabel(o){return `${o.n||'ไม่ระบุชื่อ'} · ${+o.d+1} ${MONTHS[+o.m]} ${o.y}`}
+function renderProfs(){const l=loadProfs(),h='<option value="">— เลือกดวงที่บันทึกไว้ —</option>'+l.map((o,i)=>`<option value="${i}">${esc(profLabel(o))}</option>`).join('');$('profs').innerHTML=h;$('pprofs').innerHTML='<option value="">— หรือกรอกเองด้านล่าง —</option>'+l.map((o,i)=>`<option value="${i}">${esc(profLabel(o))}</option>`).join('');$('pdel').disabled=!l.length}
+$('psave').addEventListener('click',()=>{const o=getForm(),l=loadProfs(),i=l.findIndex(x=>x.n===o.n&&x.y===o.y&&x.m===o.m&&x.d===o.d);if(i>=0)l[i]=o;else l.push(o);saveProfs(l);renderProfs();$('profs').value=String(i>=0?i:l.length-1);$('psave').textContent='บันทึกแล้ว';setTimeout(()=>$('psave').textContent='บันทึกดวงนี้',1500)});
+$('pdel').addEventListener('click',()=>{const v=$('profs').value;if(v==='')return;const l=loadProfs();l.splice(+v,1);saveProfs(l);renderProfs()});
+$('profs').addEventListener('change',()=>{const v=$('profs').value;if(v==='')return;setForm(loadProfs()[+v]);$('sample').hidden=true;if(A){try{run();route()}catch(e){}}});
+$('pprofs').addEventListener('change',()=>{const v=$('pprofs').value;if(v==='')return;const o=loadProfs()[+v];$('pname').value=o.n||'';$('py').value=o.y;$('pm').value=o.m;$('pd').value=o.d;$('pt').value=o.t||'12:00';$('punk').checked=!!+o.u;$('pt').disabled=!!+o.u;if(AMP[o.p])$('pprov').value=o.p});
+function myLink(){const o=getForm(),q=new URLSearchParams({n:o.n,y:o.y,m:o.m,d:o.d,t:o.u?'':o.t,p:o.p,a:o.a,s:o.s});return `${SITE}/?${q}`}
+function fromURL(){const q=new URLSearchParams(location.search);if(!q.get('y'))return false;setForm({n:q.get('n')||'',y:q.get('y'),m:q.get('m'),d:q.get('d'),t:q.get('t')||'12:00',u:q.get('t')?0:1,p:q.get('p'),a:q.get('a'),s:q.get('s')});return true}
+function saveLast(){try{localStorage.setItem('chmn-last',JSON.stringify(getForm()))}catch(e){}}
+function loadLast(){try{const o=JSON.parse(localStorage.getItem('chmn-last')||'null');if(o){setForm(o);return true}}catch(e){}return false}
+document.addEventListener('click',async e=>{if(!e.target.closest('#mylink'))return;const url=myLink();try{if(navigator.share){await navigator.share({title:'ดวงของฉันบน ChmnAstro',url});return}}catch(er){if(er&&er.name==='AbortError')return}try{await navigator.clipboard.writeText(url);openDlg('คัดลอกลิงก์ดวงแล้ว','#c2366b',`<p class="small" style="word-break:break-all">${esc(url)}</p><p class="small">ลิงก์นี้มีวันเวลาเกิดอยู่ในลิงก์ ส่งให้เฉพาะคนที่ไว้ใจ</p>`)}catch(er){openDlg('ลิงก์ดวงของคุณ','#c2366b',`<p class="small" style="word-break:break-all">${esc(url)}</p>`)}});
+renderProfs();
+
 $('f').addEventListener('submit',e=>{e.preventDefault();$('sample').hidden=true;if(A){try{run();location.hash='#home';window.scrollTo(0,0)}catch(er){$('err').textContent='คำนวณไม่สำเร็จ: '+er.message}}});
 $('pf').addEventListener('submit',e=>{e.preventDefault();if(A)runLove()});
 $('showT').addEventListener('change',()=>{if(S)renderChart()});
-const start=()=>{A=window.ThaiAstro;route();if(!A||!A.calculateThaiHoroscope){$('err').textContent='โหลดชุดคำนวณโหราศาสตร์ไม่สำเร็จ ลองเปิดหน้าใหม่อีกครั้ง';return}try{run();route()}catch(e){$('err').textContent='คำนวณไม่สำเร็จ: '+e.message}};
+const start=()=>{A=window.ThaiAstro;if(fromURL()||loadLast())$('sample').hidden=true;route();if(!A||!A.calculateThaiHoroscope){$('err').textContent='โหลดชุดคำนวณโหราศาสตร์ไม่สำเร็จ ลองเปิดหน้าใหม่อีกครั้ง';return}try{run();route()}catch(e){$('err').textContent='คำนวณไม่สำเร็จ: '+e.message}};
 if(document.readyState==='complete')start();else window.addEventListener('load',start);
 }
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
